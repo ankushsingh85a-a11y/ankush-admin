@@ -149,12 +149,10 @@
   <nav id="tabs">
     <button data-t="dash" class="on">Dashboard</button>
     <button data-t="users">Users</button>
-    <button data-t="chats">Chats</button>
     <button data-t="fb">Feedback</button>
     <button data-t="err">Errors</button>
     <button data-t="abuse">Abuse</button>
     <button data-t="ctrl">Controls</button>
-    <button data-t="del">Deleted</button>
     <button data-t="exp">Export</button>
   </nav>
 
@@ -176,13 +174,7 @@
         <div class="stat"><b id="sLike">-</b><span>Like</span></div>
         <div class="stat"><b id="sDislike" style="color:var(--bad)">-</b><span>Dislike</span></div>
       </div>
-      <div class="card">
-        <div class="row" style="justify-content:space-between">
-          <h3>Live: log kya puch rahe hain</h3>
-          <label class="switch" style="margin:0"><input type="checkbox" id="showModel"> AI ke jawab bhi dikhao</label>
-        </div>
-        <div id="feed"></div>
-      </div>
+      <div class="card"><h3>Privacy</h3><div class="note" style="margin-top:6px">Users ki chat ka backup (naye phone par history wapas laane ke liye) taale mein rakha jaata hai: yahan nahi dikhta aur Firebase mein bhi bekaar akshar dikhte hain. Sirf jab koi malik ko gaali deta hai, tab gaali wala sandesh aur usse pehle ke 2 sandesh "Abuse" tab mein saboot ke roop mein aate hain. Har user ka sirf aakhri baar kab aaya aur app kitni der khula, ye dikhta hai.</div></div>
     </section>
 
     <!-- Users -->
@@ -204,19 +196,6 @@
           </table>
         </div>
       </div>
-    </section>
-
-    <!-- Chats -->
-    <section id="t-chats" class="hidden">
-      <div class="card">
-        <div class="row">
-          <div class="grow"><label>Kis email ki chats</label><select id="chatEmail"></select></div>
-          <div class="grow"><label>Text dhoondho</label><input id="chatSearch" type="search" placeholder="koi shabd ya email"></div>
-          <button id="btnLoadChats" style="margin-top:22px">LOAD KARO</button>
-        </div>
-        <div class="note" style="margin-top:8px">"Sab" chunne par sabse naye 500 messages aate hain. Email chunne par us email ke 1500 tak.</div>
-      </div>
-      <div id="chatList"></div>
     </section>
 
     <!-- Feedback (like / dislike) -->
@@ -280,6 +259,9 @@
         <input id="cfgUpd" type="text" placeholder="https://...">
         <label class="switch"><input type="checkbox" id="cfgAttach"> Attachments (+ button) chalu</label>
         <label class="switch"><input type="checkbox" id="cfgVoice"> Voice (mic aur bolna) chalu</label>
+        <label class="switch"><input type="checkbox" id="cfgLiveA"> Live awaaz-chat chalu (band karo to sabke liye band)</label>
+        <label class="switch"><input type="checkbox" id="cfgMicA"> Mic (bolkar likhna) chalu</label>
+        <label class="switch"><input type="checkbox" id="cfgEditA"> Photo banana / edit chalu (app ka editor bhi)</label>
         <label class="switch"><input type="checkbox" id="cfgReqVer"> Sirf pakka (verified) Google login chalega, nakli email band</label>
         <div class="row" style="margin-top:12px"><button id="btnForce" class="small bad">SABKO LOGOUT KARAO</button></div>
         <label>Gemini models (comma se alag, pehla sabse pehle try hota hai, khaali = app wale)</label>
@@ -423,22 +405,12 @@
       </div>
     </section>
 
-    <!-- Deleted chats -->
-    <section id="t-del" class="hidden">
-      <div class="card">
-        <h3>User ne jo chats delete ki</h3>
-        <div class="note">Kaun tha, kis waqt mitayi, aur kya mitayi. Chat kholne ke liye dabao.</div>
-      </div>
-      <div id="delList"></div>
-    </section>
-
     <!-- Export -->
     <section id="t-exp" class="hidden">
       <div class="card">
         <h3>Export</h3>
         <div class="row" style="margin-top:10px">
           <button id="btnCsv">USERS CSV</button>
-          <button id="btnMsgJson">MESSAGES JSON (naye 5000)</button>
           <button id="btnFbJson">FEEDBACK JSON</button>
         </div>
         <p class="note">Download seedhe aapke device mein hota hai.</p>
@@ -601,7 +573,7 @@ $("#btnCheckVerify").onclick = async () => {
 $("#tabs").onclick = (e) => {
   const b = e.target.closest("button"); if (!b) return;
   document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
-  ["dash", "users", "chats", "fb", "err", "abuse", "ctrl", "del", "exp"].forEach(t => $("#t-" + t).classList.toggle("hidden", t !== b.dataset.t));
+  ["dash", "users", "fb", "err", "abuse", "ctrl", "exp"].forEach(t => $("#t-" + t).classList.toggle("hidden", t !== b.dataset.t));
   if (b.dataset.t === "ctrl") loadControls();
 };
 
@@ -610,18 +582,10 @@ function start() {
   db.ref("config").on("value", s => { cfgLive = s.val() || {}; renderLimitBar(); renderUsers(); }, showPerm);
   db.ref("usage").on("value", s => { usageRaw = s.val() || {}; renderUsers(); }, showPerm);
   db.ref("userCfg").on("value", s => { userCfgRaw = s.val() || {}; renderUsers(); }, showPerm);
-  db.ref("users").on("value", s => { usersRaw = s.val() || {}; aggregate(); renderStats(); renderUsers(); fillEmailSelect(); }, showPerm);
-  db.ref("deletedChats").orderByChild("at").limitToLast(300).on("value", s => {
-    delRaw = []; s.forEach(c => { delRaw.push(Object.assign({ id: c.key }, c.val())); });
-    delRaw.sort((a, b) => (b.at || 0) - (a.at || 0)); renderDel();
-  }, err => { $("#delList").innerHTML = '<div class="err">Padh nahi sake: ' + esc(err.message) + ' (rules check karo)</div>'; showPerm(err); });
+  db.ref("users").on("value", s => { usersRaw = s.val() || {}; aggregate(); renderStats(); renderUsers(); }, showPerm);
   db.ref("brain").on("value", s => { brainRaw = s.val() || {}; renderBrain(); }, showPerm);
   db.ref("locks").on("value", s => { locksRaw = s.val() || {}; renderLocks(); }, showPerm);
   db.ref("blocked").on("value", s => { blocked = s.val() || {}; renderStats(); renderUsers(); renderBlocked(); }, showPerm);
-  db.ref("messages").orderByChild("t").limitToLast(100).on("value", s => {
-    feed = []; s.forEach(c => { feed.push(Object.assign({ id: c.key }, c.val())); });
-    feed.sort((a, b) => b.t - a.t); renderFeed();
-  }, err => { $("#feed").innerHTML = '<div class="err">Messages nahi padh sake: ' + esc(err.message) + ' (upar ka laal dabba dekho)</div>'; showPerm(err); });
   try { watchAbuse(); } catch (e) {}
   try { watchLockMsgs(); } catch (e) {}
   db.ref("errlog").orderByChild("t").limitToLast(150).on("value", s => {
@@ -646,6 +610,7 @@ function aggregate() {
     if (u.firstSeen && (!a.first || u.firstSeen < a.first)) a.first = u.firstSeen;
     if ((u.lastSeen || 0) > a.last) a.last = u.lastSeen;
     a.count += u.msgCount || 0;
+    a.secs = (a.secs || 0) + (u.secs || 0);
     if (u.age) a.age = u.age;
     if (u.src !== "verified") a.src = u.src || "typed";
   });
@@ -658,15 +623,6 @@ function renderStats() {
   $("#sActive").textContent = agg.filter(a => Date.now() - a.last < 86400000).length;
   $("#sBlocked").textContent = Object.keys(blocked).length;
 }
-
-function renderFeed() {
-  const showModel = $("#showModel").checked;
-  const list = feed.filter(m => showModel || m.role === "user").slice(0, 60);
-  $("#feed").innerHTML = list.length ? list.map(m =>
-    '<div class="item"><div class="meta">' + esc(m.email) + ' &middot; ' + fmt(m.t) + ' &middot; <span class="tag">' + (m.role === "user" ? "sawal" : "AI jawab") + '</span></div>' +
-    '<div class="txt">' + esc(short(m.text, 400)) + '</div></div>').join("") : '<div class="note">Abhi koi message nahi.</div>';
-}
-$("#showModel").onchange = renderFeed;
 
 /* ---------- app ki galtiyan ---------- */
 let errRaw = [];
@@ -699,8 +655,7 @@ function renderFb() {
       '<details><summary>Sawal aur AI ka jawab dekho</summary>' +
       '<div class="qa"><b>Sawal:</b>\n' + esc(f.q || "-") + '</div>' +
       '<div class="qa"><b>AI ka jawab:</b>\n' + esc(f.a || "-") + '</div></details>' +
-      '<div class="row" style="margin-top:10px"><button class="small bad" data-a="fbdel" data-id="' + esc(f.id) + '">HATAO</button>' +
-      '<button class="small" data-a="fbuser" data-e="' + esc(f.email) + '">IS USER KI CHATS</button></div></div>';
+      '<div class="row" style="margin-top:10px"><button class="small bad" data-a="fbdel" data-id="' + esc(f.id) + '">HATAO</button>' + '</div></div>';
   }).join("") : '<div class="note">Abhi koi feedback nahi.</div>';
 }
 $("#fbFilter").onclick = (e) => {
@@ -713,13 +668,16 @@ $("#fbList").onclick = async (e) => {
   const b = e.target.closest("button"); if (!b) return;
   try {
     if (b.dataset.a === "fbdel" && confirm("Ye feedback hata dun?")) await db.ref("feedback/" + b.dataset.id).remove();
-    if (b.dataset.a === "fbuser") {
-      document.querySelector('#tabs button[data-t="chats"]').click();
-      $("#chatEmail").value = b.dataset.e; loadChats();
-    }
   } catch (err) { alert("Error: " + err.message); }
 };
 
+function fmtDur(s) {
+  s = Math.floor(s || 0);
+  if (s < 60) return s + " sec";
+  const m = Math.floor(s / 60);
+  if (m < 60) return m + " min";
+  return Math.floor(m / 60) + " ghanta " + (m % 60) + " min";
+}
 function renderUsers() {
   const term = ($("#uSearch").value || "").toLowerCase();
   const rows = agg.filter(a => !term || a.email.includes(term)).map(a => {
@@ -728,10 +686,10 @@ function renderUsers() {
     const ini = esc((shown || "?").charAt(0).toUpperCase());
     return "<tr><td><div class='who'><span class='av'>" + ini + "</span><div><b>" + esc(shown) + "</b>" + (a.src === "verified" ? ' <span class="tag">verified</span>' : ' <span class="tag warn">unverified</span>') +
       "<div class='note'>" + esc(a.email) + (a.age ? " &middot; umar " + esc(a.age) : "") + "</div><div class='note'>ID: " + esc(a.uids.map(x => x.slice(0, 8)).join(", ")) + "</div></div></div></td>" +
-      "<td>" + esc(a.devices.join(", ")) + "</td><td>" + fmt(a.first) + "</td><td>" + fmt(a.last) + "</td><td>" + a.count + "</td>" +
+      "<td>" + esc(a.devices.join(", ")) + "</td><td>" + fmt(a.first) + "</td><td>" + fmt(a.last) + "<div class='note'>App chala: " + fmtDur(a.secs || 0) + "</div></td><td>" + a.count + "</td>" +
       "<td>" + (function () { const L = limitFor(a.email), u = usedFor(a); return "<b>" + u + "</b> / " + (L.n > 0 ? L.n : "bina limit") + (L.own ? ' <span class="tag warn">alag</span>' : ""); })() + "</td>" +
       "<td>" + (isB ? '<span class="tag bad">blocked</span>' : '<span class="tag">ok</span>') + "</td>" +
-      '<td style="white-space:nowrap"><button class="small" data-a="chats" data-e="' + esc(a.email) + '">Chats</button> ' +
+      '<td style="white-space:nowrap">' +
       '<button class="small ' + (isB ? "" : "bad") + '" data-a="' + (isB ? "unblock" : "block") + '" data-e="' + esc(a.email) + '">' + (isB ? "Unblock" : "Block") + "</button> " +
       '<button class="small" data-a="msg" data-e="' + esc(a.email) + '">Message</button> ' +
       '<button class="small" data-a="ctl" data-e="' + esc(a.email) + '">Control</button> ' +
@@ -767,7 +725,6 @@ $("#btnLimitSet").onclick = async () => {
 $("#uBody").onclick = async (e) => {
   const b = e.target.closest("button"); if (!b) return;
   const email = b.dataset.e, a = b.dataset.a;
-  if (a === "chats") { document.querySelector('#tabs button[data-t="chats"]').click(); $("#chatEmail").value = email; loadChats(); }
   if (a === "block") await db.ref("blocked/" + ek(email)).set(true);
   if (a === "unblock") await db.ref("blocked/" + ek(email)).remove();
   if (a === "msg") openMsgForm(email);
@@ -776,121 +733,18 @@ $("#uBody").onclick = async (e) => {
 };
 
 async function deleteUserData(email) {
-  if (!confirm(email + " ka saara data (users + messages) hamesha ke liye hata dun?")) return;
-  const snap = await db.ref("messages").orderByChild("email").equalTo(email).once("value");
+  if (!confirm(email + " ka saara data hamesha ke liye hata dun?")) return;
   const upd = {};
-  snap.forEach(c => { upd["messages/" + c.key] = null; });
   const a = agg.find(x => x.email === email);
   if (a) a.uids.forEach(uid => { upd["users/" + uid] = null; });
   await db.ref().update(upd);
   alert("Data hata diya gaya.");
 }
 
-/* ---------- deleted chats ---------- */
-function renderDel() {
-  $("#delList").innerHTML = delRaw.length ? delRaw.map((d, i) =>
-    '<div class="card chatcard" data-d="' + i + '"><div class="meta note">' + esc(d.email) + " &middot; delete kiya: " + fmt(d.at) + " &middot; " + (d.count || 0) + " messages</div>" +
-    "<b>" + esc(short(d.title || "(bina naam)", 90)) + "</b></div>").join("") : '<div class="note">Abhi kisi ne chat delete nahi ki.</div>';
-}
-$("#delList").onclick = (e) => {
-  const c = e.target.closest(".chatcard"); if (!c) return;
-  const d = delRaw[+c.dataset.d]; if (!d) return;
-  delOpen = d.id; stopLive();
-  $("#mTitle").textContent = short(d.title || "(bina naam)", 60);
-  $("#mSub").textContent = d.email + " - " + fmt(d.at) + " ko delete hui";
-  const ms = Array.isArray(d.msgs) ? d.msgs : Object.keys(d.msgs || {}).map(k => d.msgs[k]);
-  $("#mBody").innerHTML = '<div class="row" style="margin-bottom:8px"><button class="small bad" data-m="deldel">YE RECORD HATAO</button></div>' +
-    ms.map(m => '<div class="bub ' + (m.role === "user" ? "user" : "model") + '">' + esc(m.text) + "</div>").join("");
-  $("#modal").classList.remove("hidden");
-};
-
-/* ---------- chats ---------- */
-function fillEmailSelect() {
-  const cur = $("#chatEmail").value;
-  $("#chatEmail").innerHTML = '<option value="">Sab</option>' + agg.map(a => '<option value="' + esc(a.email) + '">' + esc(a.email) + "</option>").join("");
-  $("#chatEmail").value = cur;
-}
-$("#btnLoadChats").onclick = loadChats;
-$("#chatSearch").oninput = renderChats;
-
-async function loadChats() {
-  const email = $("#chatEmail").value;
-  let q = db.ref("messages");
-  q = email ? q.orderByChild("email").equalTo(email).limitToLast(1500) : q.orderByChild("t").limitToLast(500);
-  $("#chatList").innerHTML = '<div class="note">Load ho raha hai...</div>';
-  try {
-    const snap = await q.once("value");
-    chatMsgs = []; snap.forEach(c => { chatMsgs.push(Object.assign({ id: c.key }, c.val())); });
-    chatMsgs.sort((a, b) => a.t - b.t);
-    renderChats();
-  } catch (e) { $("#chatList").innerHTML = '<div class="err">' + esc(e.message) + "</div>"; }
-}
-
-let groupsCache = [];
-function renderChats() {
-  const term = ($("#chatSearch").value || "").toLowerCase();
-  const g = {};
-  chatMsgs.forEach(m => { const k = (m.email || "") + "|" + (m.chat || "-"); (g[k] = g[k] || []).push(m); });
-  let list = Object.keys(g).map(k => {
-    const msgs = g[k];
-    return { k: k, msgs: msgs, last: msgs[msgs.length - 1].t, first: msgs.find(x => x.role === "user") || msgs[0] };
-  });
-  if (term) list = list.filter(x => x.msgs.some(m => (m.text || "").toLowerCase().includes(term) || (m.email || "").includes(term)));
-  list.sort((a, b) => b.last - a.last);
-  groupsCache = list;
-  $("#chatList").innerHTML = list.length ? list.map((x, i) =>
-    '<div class="card chatcard" data-i="' + i + '"><div class="meta note">' + esc(x.first.email) + " &middot; " + fmt(x.last) + " &middot; " + x.msgs.length + " messages</div>" +
-    "<b>" + esc(short(x.first.text, 90)) + "</b></div>").join("") : '<div class="note">Koi chat nahi mili.</div>';
-}
-$("#chatList").onclick = (e) => {
-  const c = e.target.closest(".chatcard"); if (!c) return;
-  openConv(groupsCache[+c.dataset.i]);
-};
 let liveQ = null, liveCb = null, liveKey = null, liveMsgs = [];
 function stopLive() { if (liveQ && liveCb) liveQ.off("value", liveCb); liveQ = liveCb = liveKey = null; }
 function closeModal() { stopLive(); $("#modal").classList.add("hidden"); }
 $("#mClose").onclick = closeModal;
-function renderConv() {
-  const b = $("#mBody"), st = b.scrollTop;
-  $("#mSub").textContent = liveKey.email + " - " + liveMsgs.length + " messages (live)";
-  b.innerHTML = '<div class="row" style="margin-bottom:8px"><button class="small bad" data-m="delchat">POORI CHAT HATAO</button></div>' +
-    liveMsgs.map(m => '<div class="bub ' + (m.role === "user" ? "user" : "model") + '">' + esc(m.text) + "<small>" + fmt(m.t) +
-      ' &middot; <a data-m="edit" data-id="' + esc(m.id) + '">EDIT</a> &middot; <a data-m="del" data-id="' + esc(m.id) + '">HATAO</a></small></div>').join("");
-  b.scrollTop = st;
-}
-function openConv(x) {
-  stopLive();
-  liveKey = { email: x.first.email, chat: x.first.chat || "-" };
-  $("#mTitle").textContent = short(x.first.text, 60);
-  liveMsgs = x.msgs.slice();
-  renderConv();
-  $("#modal").classList.remove("hidden");
-  liveQ = db.ref("messages").orderByChild("email").equalTo(x.first.email).limitToLast(1500);
-  liveCb = (s) => {
-    const arr = [];
-    s.forEach(c => { const v = c.val(); if ((v.chat || "-") === liveKey.chat) arr.push(Object.assign({ id: c.key }, v)); });
-    arr.sort((p, q) => p.t - q.t); liveMsgs = arr; renderConv();
-  };
-  liveQ.on("value", liveCb);
-}
-$("#mBody").onclick = async (e) => {
-  const a = e.target.closest("[data-m]"); if (!a) return;
-  try {
-    if (a.dataset.m === "deldel" && delOpen && confirm("Ye delete-record admin se bhi hata dun?")) { await db.ref("deletedChats/" + delOpen).remove(); closeModal(); return; }
-    if (a.dataset.m === "del" && confirm("Ye message server se hata dun?")) await db.ref("messages/" + a.dataset.id).remove();
-    if (a.dataset.m === "edit") {
-      const m = liveMsgs.find(z => z.id === a.dataset.id);
-      const t = prompt("Naya text (sirf server ki copy badlegi, user ke phone ki nahi)", m ? m.text : "");
-      if (t !== null && t.trim()) await db.ref("messages/" + a.dataset.id + "/text").set(t);
-    }
-    if (a.dataset.m === "delchat" && confirm("Poori chat server se aur user ke phone se bhi hata dun?")) {
-      const lk = liveKey;
-      const u = {}; liveMsgs.forEach(z => { u["messages/" + z.id] = null; });
-      if (lk && lk.chat && lk.chat !== "-") u["userCfg/" + ek(lk.email) + "/deletedChats/" + lk.chat] = Date.now();
-      await db.ref().update(u);
-    }
-  } catch (err) { alert("Error: " + err.message); }
-};
 async function openUserCtl(email) {
   stopLive();
   const k = ek(email);
@@ -900,15 +754,20 @@ async function openUserCtl(email) {
   $("#mBody").innerHTML =
     '<label>Is user par roz ki limit</label><select id="uc_mode"><option value="same">Sabke jaisa (jo sab par lagi hai)</option><option value="none">Koi limit nahi (sirf is user par hatao)</option><option value="custom">Alag limit (neeche number likho)</option></select>' +
     '<input id="uc_lim" type="number" min="1" placeholder="roz ke sawal" value="' + esc(c.dailyLimit > 0 ? c.dailyLimit : "") + '" style="margin-top:8px">' +
+    '<div class="note" id="uc_time" style="margin-top:8px"></div>' +
     '<div class="row" style="margin-top:8px"><span class="note" id="uc_used"></span><button class="small bad" id="ucReset">AAJ KA COUNT ZERO KARO</button></div>' +
     '<label class="switch"><input type="checkbox" id="uc_att"' + (c.allowAttach === false ? "" : " checked") + '> Attachments chalu</label>' +
-    '<label class="switch"><input type="checkbox" id="uc_voice"' + (c.allowVoice === false ? "" : " checked") + '> Voice chalu</label>' +
+    '<label class="switch"><input type="checkbox" id="uc_voice"' + (c.allowVoice === false ? "" : " checked") + '> Voice chalu (bolna + sunna sab)</label>' +
+    '<label class="switch"><input type="checkbox" id="uc_live"' + (c.allowLive === false ? "" : " checked") + '> Live awaaz-chat chalu</label>' +
+    '<label class="switch"><input type="checkbox" id="uc_mic"' + (c.allowMic === false ? "" : " checked") + '> Mic (bolkar likhna) chalu</label>' +
+    '<label class="switch"><input type="checkbox" id="uc_edit"' + (c.allowEdit === false ? "" : " checked") + '> Photo banana / edit chalu</label>' +
     '<label>Sirf is user ke liye AI ke extra niyam</label><textarea id="uc_extra">' + esc(c.extraPrompt || "") + '</textarea>' +
     '<div class="row" style="margin-top:12px"><button id="ucSave">SAVE</button><button id="ucOut" class="small bad">IS USER KO LOGOUT KARAO</button><button id="ucWipe" class="small bad">USKE PHONE KI SAARI CHATS MITAO</button></div><div class="note" id="ucMsg"></div>';
   $("#modal").classList.remove("hidden");
   $("#uc_mode").value = c.dailyLimit == null ? "same" : (c.dailyLimit === 0 ? "none" : "custom");
   const ag = agg.find(x => x.email === email);
   $("#uc_used").textContent = "Aaj ke sawal: " + (ag ? usedFor(ag) : 0);
+  $("#uc_time").textContent = ag ? ("Pehli baar: " + fmt(ag.first) + " | Aakhri baar: " + fmt(ag.last) + " | App kul chala: " + fmtDur(ag.secs || 0) + " | Kul sawal: " + ag.count) : "";
   $("#ucReset").onclick = async () => {
     if (!confirm(email + " ka aaj ka count zero kar dun?")) return;
     try {
@@ -926,6 +785,9 @@ async function openUserCtl(email) {
         dailyLimit: md === "same" ? null : (md === "none" ? 0 : lv),
         allowAttach: $("#uc_att").checked ? null : false,
         allowVoice: $("#uc_voice").checked ? null : false,
+        allowLive: $("#uc_live").checked ? null : false,
+        allowMic: $("#uc_mic").checked ? null : false,
+        allowEdit: $("#uc_edit").checked ? null : false,
         extraPrompt: nz($("#uc_extra").value)
       });
       $("#ucMsg").textContent = "Save ho gaya (user ke app mein ~1 minute mein lagega).";
@@ -972,6 +834,7 @@ async function loadControls() {
   $("#cfgContact").value = c.contactUrl || "";
   $("#cfgAttach").checked = c.allowAttach !== false;
   $("#cfgVoice").checked = c.allowVoice !== false;
+  $("#cfgLiveA").checked = c.allowLive !== false; $("#cfgMicA").checked = c.allowMic !== false; $("#cfgEditA").checked = c.allowEdit !== false;
   $("#cfgReqVer").checked = c.requireVerified === true;
   let of = {};
   try { of = JSON.parse(c.ownerFields || "{}"); } catch (e) { of = {}; }
@@ -1043,6 +906,9 @@ $("#btnSaveCfg").onclick = async () => {
       contactUrl: nz($("#cfgContact").value),
       allowAttach: $("#cfgAttach").checked,
       allowVoice: $("#cfgVoice").checked,
+      allowLive: $("#cfgLiveA").checked,
+      allowMic: $("#cfgMicA").checked,
+      allowEdit: $("#cfgEditA").checked,
       requireVerified: $("#cfgReqVer").checked,
       geminiKey: null,
       ownerInfo: nz(ownerText(ownerObj())),
@@ -1339,18 +1205,26 @@ function watchLockMsgs() {
 
 
 /* ---------- gaali ki report ---------- */
-let abuseRaw = {}, abuseSeen = {}, abuseFirst = true;
+let abuseRaw = {}, abuseSeen = {}, abuseFirst = true, evRaw = [];
 function renderAbuse() {
   const ks = Object.keys(abuseRaw).sort((a, b) => (abuseRaw[b].t || 0) - (abuseRaw[a].t || 0));
   $("#abuseList").innerHTML = ks.length ? ks.map(k => {
     const a = abuseRaw[k] || {};
     return '<div class="card"><div class="row" style="justify-content:space-between"><div><b>' + esc(a.email || k) + '</b> <span class="tag ' + ((a.n || 0) >= 3 ? "bad" : "warn") + '">n = ' + esc(a.n || 0) + ((a.n || 0) >= 3 ? " &middot; PERMANENT" : ((a.n || 0) === 2 ? " &middot; 30 din" : " &middot; 7 din")) + '</span></div><span class="note">' + fmt(a.t) + '</span></div>' +
       '<div class="reason" style="word-break:break-word;white-space:pre-wrap;margin:8px 0">' + esc(a.q || "") + '</div>' +
+      (function () {
+        const ev = evRaw.filter(x => (x.email || "").toLowerCase() === (a.email || "").toLowerCase()).slice(0, 3);
+        return ev.length ? '<details><summary>Saboot: gaali se pehle kya hua (' + ev.length + ')</summary>' + ev.map(x => '<div class="qa"><b>' + fmt(x.t) + '</b>\n' + esc(x.txt || "") + '</div>').join("") + '</details>' : '<div class="note">Saboot abhi nahi aaya.</div>';
+      })() +
       '<div class="row"><button class="small" data-ab="' + esc(k) + '">RESET (0)</button></div></div>';
   }).join("") : '<div class="note">Abhi kisi ne gaali nahi di.</div>';
 }
 $("#abuseList").onclick = (e) => { const b = e.target.closest("button[data-ab]"); if (b && confirm("Is user ki gaali ginti 0 kar dun?")) db.ref("abuse/" + b.dataset.ab).remove(); };
 function watchAbuse() {
+  db.ref("evidence").orderByChild("t").limitToLast(100).on("value", (snap) => {
+    evRaw = []; snap.forEach(c => { evRaw.push(Object.assign({ id: c.key }, c.val())); });
+    evRaw.sort((x, y) => (y.t || 0) - (x.t || 0)); renderAbuse();
+  }, () => {});
   db.ref("abuse").on("value", (snap) => {
     abuseRaw = snap.val() || {};
     let fresh = null;
@@ -1421,11 +1295,6 @@ $("#btnCsv").onclick = () => {
   const rows = [["email", "source", "devices", "first_seen", "last_seen", "questions", "blocked"]].concat(
     agg.map(a => [a.email, a.src, a.devices.join(" | "), fmt(a.first), fmt(a.last), a.count, blocked[ek(a.email)] ? "yes" : "no"]));
   download("users.csv", rows.map(r => r.map(q).join(",")).join("\n"), "text/csv");
-};
-$("#btnMsgJson").onclick = async () => {
-  const snap = await db.ref("messages").orderByChild("t").limitToLast(5000).once("value");
-  const arr = []; snap.forEach(c => { arr.push(Object.assign({ id: c.key }, c.val())); });
-  download("messages.json", JSON.stringify(arr, null, 2), "application/json");
 };
 $("#btnFbJson").onclick = async () => {
   const snap = await db.ref("feedback").orderByChild("t").limitToLast(5000).once("value");
