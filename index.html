@@ -263,6 +263,10 @@
         <label class="switch"><input type="checkbox" id="cfgLiveA"> Live awaaz-chat chalu (band karo to sabke liye band)</label>
         <label class="switch"><input type="checkbox" id="cfgMicA"> Mic (bolkar likhna) chalu</label>
         <label class="switch"><input type="checkbox" id="cfgEditA"> Photo banana / edit chalu (app ka editor bhi)</label>
+        <label>TIMER: sabke liye app kuch der roko</label><select id="cfgPauseSel"><option value="keep">Jaise hai waise rakho</option><option value="off">Pause hatao (chalne do)</option><option value="15">15 minute ke liye roko</option><option value="30">30 minute ke liye roko</option><option value="60">1 ghante ke liye roko</option><option value="180">3 ghante ke liye roko</option><option value="720">12 ghante ke liye roko</option><option value="1440">1 din ke liye roko</option><option value="10080">7 din ke liye roko</option></select>
+        <div class="note" id="cfgPauseNow"></div>
+        <label>TIMER: roz ke kitne minute app chale (khaali = koi seema nahi)</label><input id="cfgDailyMin" type="number" min="1" max="1440" placeholder="jaise 60">
+        <label>Timer ke time user ko dikhne wala sandesh (khaali = default)</label><input id="cfgPauseMsg" type="text" maxlength="190">
         <label class="switch"><input type="checkbox" id="cfgReqVer"> Sirf pakka (verified) Google login chalega, nakli email band</label>
         <div class="row" style="margin-top:12px"><button id="btnForce" class="small bad">SABKO LOGOUT KARAO</button></div>
         <label>Gemini models (comma se alag, pehla sabse pehle try hota hai, khaali = app wale)</label>
@@ -765,6 +769,10 @@ async function openUserCtl(email) {
     '<label class="switch"><input type="checkbox" id="uc_live"' + (c.allowLive === false ? "" : " checked") + '> Live awaaz-chat chalu</label>' +
     '<label class="switch"><input type="checkbox" id="uc_mic"' + (c.allowMic === false ? "" : " checked") + '> Mic (bolkar likhna) chalu</label>' +
     '<label class="switch"><input type="checkbox" id="uc_edit"' + (c.allowEdit === false ? "" : " checked") + '> Photo banana / edit chalu</label>' +
+    '<label>TIMER: sirf is user ka app kuch der roko</label><select id="uc_pause"><option value="keep">Jaise hai waise rakho</option><option value="off">Pause hatao (chalne do)</option><option value="15">15 minute ke liye roko</option><option value="30">30 minute ke liye roko</option><option value="60">1 ghante ke liye roko</option><option value="180">3 ghante ke liye roko</option><option value="720">12 ghante ke liye roko</option><option value="1440">1 din ke liye roko</option><option value="10080">7 din ke liye roko</option></select>' +
+    '<div class="note" id="uc_pauseNow">' + (c.pauseUntil > Date.now() ? "Abhi pause chalu: " + fmt(c.pauseUntil) + " tak" : "Abhi koi pause nahi.") + '</div>' +
+    '<label>TIMER: is user ke liye roz ke minute (khaali = sabke jaisa, 0 = koi seema nahi)</label><input id="uc_dmin" type="number" min="0" max="1440" value="' + esc(c.dailyMin != null ? c.dailyMin : "") + '">' +
+    '<label>Is user ko timer par dikhne wala sandesh (khaali = default)</label><input id="uc_pmsg" type="text" maxlength="190" value="' + esc(c.pauseMsg || "") + '">' +
     '<label>Sirf is user ke liye AI ke extra niyam</label><textarea id="uc_extra">' + esc(c.extraPrompt || "") + '</textarea>' +
     '<div class="row" style="margin-top:12px"><button id="ucSave">SAVE</button><button id="ucOut" class="small bad">IS USER KO LOGOUT KARAO</button><button id="ucWipe" class="small bad">USKE PHONE KI SAARI CHATS MITAO</button></div><div class="note" id="ucMsg"></div>';
   $("#modal").classList.remove("hidden");
@@ -792,6 +800,9 @@ async function openUserCtl(email) {
         allowLive: $("#uc_live").checked ? null : false,
         allowMic: $("#uc_mic").checked ? null : false,
         allowEdit: $("#uc_edit").checked ? null : false,
+        pauseUntil: pauseVal($("#uc_pause").value, c.pauseUntil),
+        dailyMin: ($("#uc_dmin").value.trim() === "" ? null : Math.max(0, Math.min(1440, parseInt($("#uc_dmin").value, 10) || 0))),
+        pauseMsg: nz($("#uc_pmsg").value),
         extraPrompt: nz($("#uc_extra").value)
       });
       $("#ucMsg").textContent = "Save ho gaya (user ke app mein ~1 minute mein lagega).";
@@ -841,6 +852,11 @@ async function loadControls() {
   $("#cfgVoice").checked = c.allowVoice !== false;
   $("#cfgLiveA").checked = c.allowLive !== false; $("#cfgMicA").checked = c.allowMic !== false; $("#cfgEditA").checked = c.allowEdit !== false;
   $("#cfgReqVer").checked = c.requireVerified === true;
+  cfgPauseCur = c.pauseUntil || 0;
+  $("#cfgPauseSel").value = "keep";
+  $("#cfgPauseNow").textContent = c.pauseUntil > Date.now() ? ("Abhi pause chalu hai, " + fmt(c.pauseUntil) + " tak (sab users ke liye, owner ko chhodkar)") : "Abhi koi pause nahi.";
+  $("#cfgDailyMin").value = c.dailyMin > 0 ? c.dailyMin : "";
+  $("#cfgPauseMsg").value = c.pauseMsg || "";
   let of = {};
   try { of = JSON.parse(c.ownerFields || "{}"); } catch (e) { of = {}; }
   if (!c.ownerFields && c.ownerInfo) of.extra = c.ownerInfo;
@@ -884,6 +900,8 @@ $("#btnOwnerClear").onclick = async () => {
 };
 const num = (v) => { v = parseInt(v, 10); return isFinite(v) && v > 0 ? v : null; };
 const nz = (v) => { v = (v || "").trim(); return v ? v : null; };
+let cfgPauseCur = 0;
+const pauseVal = (sel, cur) => sel === "keep" ? (cur > Date.now() ? cur : null) : (sel === "off" ? null : Date.now() + parseInt(sel, 10) * 60000);
 $("#btnSaveCfg").onclick = async () => {
   try {
     await db.ref("config").update({
@@ -915,6 +933,9 @@ $("#btnSaveCfg").onclick = async () => {
       allowLive: $("#cfgLiveA").checked,
       allowMic: $("#cfgMicA").checked,
       allowEdit: $("#cfgEditA").checked,
+      pauseUntil: pauseVal($("#cfgPauseSel").value, cfgPauseCur),
+      dailyMin: num($("#cfgDailyMin").value),
+      pauseMsg: nz($("#cfgPauseMsg").value),
       requireVerified: $("#cfgReqVer").checked,
       geminiKey: null,
       ownerInfo: nz(ownerText(ownerObj())),
