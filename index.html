@@ -228,7 +228,7 @@
     <section id="t-abuse" class="hidden">
       <div class="card">
         <div class="row" style="justify-content:space-between"><b>Gaali ki report</b></div>
-        <div class="note" style="margin-top:6px">Jisne malik ko gaali di: kitni baar (n), kya likha, kab. Seedha ban lagta hai: pehli baar (n=1) <b>7 din</b>, doosri baar (n=2) <b>30 din</b>, teesri baar (n=3) <b>PERMANENT</b>. Ban Controls &gt; Locked users mein dikhega, wahin se hata sakte ho. "RESET" dabane par ginti 0 ho jaati hai (ban nahi hatta).</div>
+        <div class="note" style="margin-top:6px">Jisne malik ko gaali di: kitni baar (n), kya likha, kab. Seedhi sidhi: 1st baar (n=1) <b>salah</b>, 2nd baar (n=2) <b>notice</b>, 3rd baar (n=3) <b>7 din ban</b>, 4th baar (n=4) <b>30 din ban</b>, 5th baar (n=5) <b>PERMANENT</b>. Ban ID par lagta hai (phone par nahi), isliye app delete karne se nahi hatta. Ban Controls &gt; Locked users mein dikhega, wahin se hata sakte ho. "RESET" dabane par ginti 0 ho jaati hai (ban nahi hatta).</div>
       </div>
       <div id="abuseList"></div>
     </section>
@@ -250,10 +250,11 @@
           <div><label>Har user ke liye roz ke sawal ki limit</label><input id="cfgLimit" type="number" min="0" placeholder="jaise 20"></div>
           <div><label class="switch" style="margin-top:34px"><input type="checkbox" id="cfgLimitOn"> Sab par limit ON</label></div>
           <div><label>Minimum app version code (isse purane ko update karna padega, 0 = koi nahi)</label><input id="cfgMinV" type="number" min="0" placeholder="0"></div>
+          <div><label>Naya version code (isse purane ko "Update available" ek baar poochta hai, zabardasti nahi)</label><input id="cfgLatestV" type="number" min="0" placeholder="0"></div>
         </div>
         <label>Limit poori hone par user ko ye message dikhe (khaali = app ka apna message)</label>
         <input id="cfgLimitMsg" type="text" placeholder="Aaj ki limit poori ho gayi. Kal aao.">
-        <label>Admin se sampark ka link (permanent ban wale user ko "CONTACT ADMIN" button par khulega, jaise Telegram link; khaali = button nahi)</label>
+        <label>Admin se sampark ka link (ban wale user ko "CONTACT ADMIN" button par khulega, jaise Telegram link; khaali = button nahi)</label>
         <input id="cfgContact" type="text" placeholder="https://t.me/...">
         <label>Update ka link (Play Store ya download link)</label>
         <input id="cfgUpd" type="text" placeholder="https://...">
@@ -671,6 +672,9 @@ $("#fbList").onclick = async (e) => {
   } catch (err) { alert("Error: " + err.message); }
 };
 
+function ladderTxt(n) {
+  return n >= 5 ? " &middot; PERMANENT BAN" : n === 4 ? " &middot; 30 din ban" : n === 3 ? " &middot; 7 din ban" : n === 2 ? " &middot; notice" : " &middot; salah";
+}
 function fmtDur(s) {
   s = Math.floor(s || 0);
   if (s < 60) return s + " sec";
@@ -830,6 +834,7 @@ async function loadControls() {
   $("#cfgLimitOn").checked = c.limitOn === true || (c.limitOn == null && c.dailyLimit > 0);
   $("#cfgLimitMsg").value = c.limitMsg || "";
   $("#cfgMinV").value = c.minVersion || "";
+  $("#cfgLatestV").value = c.latestVersion || "";
   $("#cfgUpd").value = c.updateUrl || "";
   $("#cfgContact").value = c.contactUrl || "";
   $("#cfgAttach").checked = c.allowAttach !== false;
@@ -902,6 +907,7 @@ $("#btnSaveCfg").onclick = async () => {
       limitOn: $("#cfgLimitOn").checked,
       limitMsg: nz($("#cfgLimitMsg").value),
       minVersion: num($("#cfgMinV").value),
+      latestVersion: num($("#cfgLatestV").value),
       updateUrl: nz($("#cfgUpd").value),
       contactUrl: nz($("#cfgContact").value),
       allowAttach: $("#cfgAttach").checked,
@@ -1210,7 +1216,7 @@ function renderAbuse() {
   const ks = Object.keys(abuseRaw).sort((a, b) => (abuseRaw[b].t || 0) - (abuseRaw[a].t || 0));
   $("#abuseList").innerHTML = ks.length ? ks.map(k => {
     const a = abuseRaw[k] || {};
-    return '<div class="card"><div class="row" style="justify-content:space-between"><div><b>' + esc(a.email || k) + '</b> <span class="tag ' + ((a.n || 0) >= 3 ? "bad" : "warn") + '">n = ' + esc(a.n || 0) + ((a.n || 0) >= 3 ? " &middot; PERMANENT" : ((a.n || 0) === 2 ? " &middot; 30 din" : " &middot; 7 din")) + '</span></div><span class="note">' + fmt(a.t) + '</span></div>' +
+    return '<div class="card"><div class="row" style="justify-content:space-between"><div><b>' + esc(a.email || k) + '</b> <span class="tag ' + ((a.n || 0) >= 3 ? "bad" : "warn") + '">n = ' + esc(a.n || 0) + ladderTxt(a.n || 0) + '</span></div><span class="note">' + fmt(a.t) + '</span></div>' +
       '<div class="reason" style="word-break:break-word;white-space:pre-wrap;margin:8px 0">' + esc(a.q || "") + '</div>' +
       (function () {
         const ev = evRaw.filter(x => (x.email || "").toLowerCase() === (a.email || "").toLowerCase()).slice(0, 3);
@@ -1232,7 +1238,7 @@ function watchAbuse() {
     renderAbuse();
     if (fresh) {
       const b = document.createElement("div");
-      b.textContent = "Gaali: " + (fresh.email || "?") + " (n=" + (fresh.n || 0) + ")" + ((fresh.n || 0) >= 3 ? " - PERMANENT BAN" : ((fresh.n || 0) === 2 ? " - 30 DIN BAN" : " - 7 DIN BAN"));
+      b.textContent = "Gaali: " + (fresh.email || "?") + " (n=" + (fresh.n || 0) + ")" + ladderTxt(fresh.n || 0).replace(" &middot;", " -").toUpperCase();
       b.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#ff5c5c;color:#000;padding:12px 14px;border-radius:12px;font-weight:700;text-align:center";
       document.body.appendChild(b); setTimeout(() => b.remove(), 8000);
       try { navigator.vibrate && navigator.vibrate([300, 100, 300]); } catch (e) {}
