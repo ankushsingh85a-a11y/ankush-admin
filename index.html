@@ -249,7 +249,7 @@
     <section id="t-abuse" class="hidden">
       <div class="card">
         <div class="row" style="justify-content:space-between"><b>Gaali ki report</b></div>
-        <div class="note" style="margin-top:6px">Jisne malik ko gaali di: kitni baar (n), kya likha, kab. n = 1 aur 2 par chetavani gayi, 3 par ID ban (Controls &gt; Locked users mein dikhega). "RESET" dabane par ginti 0 ho jaati hai.</div>
+        <div class="note" style="margin-top:6px">Jisne malik ko gaali di: kitni baar (n), kya likha, kab. Seedha ban lagta hai: pehli baar (n=1) <b>7 din</b>, doosri baar (n=2) <b>30 din</b>, teesri baar (n=3) <b>PERMANENT</b>. Ban Controls &gt; Locked users mein dikhega, wahin se hata sakte ho. "RESET" dabane par ginti 0 ho jaati hai (ban nahi hatta).</div>
       </div>
       <div id="abuseList"></div>
     </section>
@@ -274,6 +274,8 @@
         </div>
         <label>Limit poori hone par user ko ye message dikhe (khaali = app ka apna message)</label>
         <input id="cfgLimitMsg" type="text" placeholder="Aaj ki limit poori ho gayi. Kal aao.">
+        <label>Admin se sampark ka link (permanent ban wale user ko "CONTACT ADMIN" button par khulega, jaise Telegram link; khaali = button nahi)</label>
+        <input id="cfgContact" type="text" placeholder="https://t.me/...">
         <label>Update ka link (Play Store ya download link)</label>
         <input id="cfgUpd" type="text" placeholder="https://...">
         <label class="switch"><input type="checkbox" id="cfgAttach"> Attachments (+ button) chalu</label>
@@ -364,8 +366,8 @@
 
       <div class="card">
         <h3>Locked users (malik ko gaali dene wale)</h3>
-        <div class="note">AI ya app ne jise lock kiya wo yahan dikhega, uski maafi ke saath. "MAAF KIYA" dabane par uska app khul jaata hai. Haath se lock sirf pakke (verified) Google login wale par chalta hai.</div>
-        <div class="row" style="margin-top:8px"><input class="grow" id="lockEmail" type="email" placeholder="email@gmail.com"><button id="btnLock" class="small bad">LOCK KARO</button></div>
+        <div class="note">Jise app ne ban kiya wo yahan dikhega: kitne din ka ban, kab khatam hoga, aur uska maafi / admin ko bheja sandesh. Aap kabhi bhi ban hata sakte ho. Haath se ban sirf pakke (verified) Google login wale par chalta hai.</div>
+        <div class="row" style="margin-top:8px"><input class="grow" id="lockEmail" type="email" placeholder="email@gmail.com"><select id="lockDur" style="width:auto"><option value="7">7 din</option><option value="30">30 din</option><option value="0">Permanent</option></select><button id="btnLock" class="small bad">BAN KARO</button></div>
         <div id="lockList" style="margin-top:10px"></div>
       </div>
 
@@ -621,6 +623,7 @@ function start() {
     feed.sort((a, b) => b.t - a.t); renderFeed();
   }, err => { $("#feed").innerHTML = '<div class="err">Messages nahi padh sake: ' + esc(err.message) + ' (upar ka laal dabba dekho)</div>'; showPerm(err); });
   try { watchAbuse(); } catch (e) {}
+  try { watchLockMsgs(); } catch (e) {}
   db.ref("errlog").orderByChild("t").limitToLast(150).on("value", s => {
     errRaw = []; s.forEach(c => { errRaw.push(Object.assign({ id: c.key }, c.val())); });
     errRaw.sort((a, b) => (b.t || 0) - (a.t || 0)); renderErr();
@@ -966,6 +969,7 @@ async function loadControls() {
   $("#cfgLimitMsg").value = c.limitMsg || "";
   $("#cfgMinV").value = c.minVersion || "";
   $("#cfgUpd").value = c.updateUrl || "";
+  $("#cfgContact").value = c.contactUrl || "";
   $("#cfgAttach").checked = c.allowAttach !== false;
   $("#cfgVoice").checked = c.allowVoice !== false;
   $("#cfgReqVer").checked = c.requireVerified === true;
@@ -1036,6 +1040,7 @@ $("#btnSaveCfg").onclick = async () => {
       limitMsg: nz($("#cfgLimitMsg").value),
       minVersion: num($("#cfgMinV").value),
       updateUrl: nz($("#cfgUpd").value),
+      contactUrl: nz($("#cfgContact").value),
       allowAttach: $("#cfgAttach").checked,
       allowVoice: $("#cfgVoice").checked,
       requireVerified: $("#cfgReqVer").checked,
@@ -1274,21 +1279,63 @@ $("#btnBrainAdd").onclick = async () => {
 $("#brainList").onclick = (e) => { const b = e.target.closest("button[data-bd]"); if (b && confirm("Ye baat bhulwa dun?")) db.ref("brain/" + b.dataset.bd).remove(); };
 
 /* ---------- locked users ---------- */
+function lockInfo(l) {
+  if (l.perm) return '<span class="tag bad">PERMANENT BAN</span>';
+  if (l.until) {
+    const left = l.until - Date.now();
+    return left > 0
+      ? '<span class="tag warn">BAN: ' + Math.ceil(left / 86400000) + ' din baaki</span> <span class="note">khatam: ' + fmt(l.until) + '</span>'
+      : '<span class="tag good">miyaad poori (ban khatam)</span>';
+  }
+  return '<span class="tag bad">BAN (jab tak aap na hataye)</span>';
+}
 function renderLocks() {
   const ks = Object.keys(locksRaw);
   $("#lockList").innerHTML = ks.length ? ks.map(k => {
     const l = locksRaw[k] || {}, a = l.apology;
     return '<div class="card chatcard"><div class="meta note"><b>' + esc((l.email || k).replace(/,/g, ".")) + '</b> &middot; ' + fmt(l.t) + ' &middot; ' + esc(l.why || "") + '</div>' +
+      '<div style="margin:4px 0">' + lockInfo(l) + '</div>' +
       (l.q ? '<div class="note">Usne likha: ' + esc(l.q) + '</div>' : '') +
-      (a ? '<div style="margin-top:6px"><b>Maafi:</b> ' + esc(a.text) + ' <span class="note">(' + fmt(a.t) + ')</span></div>' : '<div class="note" style="margin-top:6px">Abhi maafi nahi aayi.</div>') +
-      '<div class="row" style="margin-top:8px"><button class="small" data-ul="' + esc(k) + '">MAAF KIYA, KHOL DO</button></div></div>';
-  }).join("") : '<span class="note">Koi lock nahi.</span>';
+      (a ? '<div style="margin-top:6px"><b>Uska sandesh / maafi:</b> ' + esc(a.text) + ' <span class="note">(' + fmt(a.t) + ')</span></div>' : '<div class="note" style="margin-top:6px">Abhi uska koi sandesh nahi aaya.</div>') +
+      '<div class="row" style="margin-top:8px"><button class="small" data-ul="' + esc(k) + '">BAN HATAO (ginti rakho)</button>' +
+      '<button class="small" data-ul0="' + esc(k) + '">BAN HATAO + GINTI ZERO</button>' +
+      '<button class="small bad" data-ulp="' + esc(k) + '">PERMANENT KARO</button></div></div>';
+  }).join("") : '<span class="note">Koi ban nahi.</span>';
 }
-$("#lockList").onclick = (e) => { const b = e.target.closest("button[data-ul]"); if (b && confirm("Is user ka app khol dun?")) { db.ref("locks/" + b.dataset.ul).remove(); db.ref("abuse/" + b.dataset.ul).remove(); } };
+$("#lockList").onclick = async (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  try {
+    if (b.dataset.ul && confirm("Ban hata dun? (uski gaali ki ginti rahegi: agli galti par ban lamba hoga)")) await db.ref("locks/" + b.dataset.ul).remove();
+    if (b.dataset.ul0 && confirm("Ban bhi hata dun aur gaali ki ginti bhi zero kar dun? (naya mauka)")) { await db.ref("locks/" + b.dataset.ul0).remove(); await db.ref("abuse/" + b.dataset.ul0).remove(); }
+    if (b.dataset.ulp && confirm("Is user ko PERMANENT ban kar dun?")) { await db.ref("locks/" + b.dataset.ulp + "/perm").set(true); await db.ref("locks/" + b.dataset.ulp + "/until").remove(); }
+  } catch (err) { alert("Error: " + err.message); }
+};
 $("#btnLock").onclick = async () => {
   const em = $("#lockEmail").value.trim().toLowerCase(); if (!em) return;
-  try { await db.ref("locks/" + ek(em)).set({ t: Date.now(), why: "malik ne app band kiya", email: em }); $("#lockEmail").value = ""; } catch (e) { alert("Error: " + e.message); }
+  const d = parseInt($("#lockDur").value, 10);
+  const o = { t: Date.now(), why: d === 0 ? "malik ne permanent ban kiya" : "malik ne " + d + " din ka ban kiya", email: em, lv: 0 };
+  if (d === 0) o.perm = true; else o.until = Date.now() + d * 86400000;
+  try { await db.ref("locks/" + ek(em)).set(o); $("#lockEmail").value = ""; } catch (e) { alert("Error: " + e.message); }
 };
+/* ban wale user ka naya sandesh aaye to peela banner */
+let lockMsgSeen = {}, lockMsgFirst = true;
+function watchLockMsgs() {
+  db.ref("locks").on("value", (snap) => {
+    const v = snap.val() || {};
+    Object.keys(v).forEach(k => {
+      const t = v[k] && v[k].apology ? (v[k].apology.t || 0) : 0;
+      if (!lockMsgFirst && t && lockMsgSeen[k] !== t) {
+        const b = document.createElement("div");
+        b.textContent = "Ban wale user ka sandesh: " + ((v[k].email || k) + "").replace(/,/g, ".");
+        b.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#ffd84d;color:#000;padding:12px 14px;border-radius:12px;font-weight:700;text-align:center";
+        document.body.appendChild(b); setTimeout(() => b.remove(), 7000);
+        try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+      }
+      if (t) lockMsgSeen[k] = t;
+    });
+    lockMsgFirst = false;
+  }, () => {});
+}
 
 
 /* ---------- gaali ki report ---------- */
@@ -1297,7 +1344,7 @@ function renderAbuse() {
   const ks = Object.keys(abuseRaw).sort((a, b) => (abuseRaw[b].t || 0) - (abuseRaw[a].t || 0));
   $("#abuseList").innerHTML = ks.length ? ks.map(k => {
     const a = abuseRaw[k] || {};
-    return '<div class="card"><div class="row" style="justify-content:space-between"><div><b>' + esc(a.email || k) + '</b> <span class="tag ' + ((a.n || 0) >= 3 ? "bad" : "warn") + '">n = ' + esc(a.n || 0) + '</span></div><span class="note">' + fmt(a.t) + '</span></div>' +
+    return '<div class="card"><div class="row" style="justify-content:space-between"><div><b>' + esc(a.email || k) + '</b> <span class="tag ' + ((a.n || 0) >= 3 ? "bad" : "warn") + '">n = ' + esc(a.n || 0) + ((a.n || 0) >= 3 ? " &middot; PERMANENT" : ((a.n || 0) === 2 ? " &middot; 30 din" : " &middot; 7 din")) + '</span></div><span class="note">' + fmt(a.t) + '</span></div>' +
       '<div class="reason" style="word-break:break-word;white-space:pre-wrap;margin:8px 0">' + esc(a.q || "") + '</div>' +
       '<div class="row"><button class="small" data-ab="' + esc(k) + '">RESET (0)</button></div></div>';
   }).join("") : '<div class="note">Abhi kisi ne gaali nahi di.</div>';
@@ -1311,7 +1358,7 @@ function watchAbuse() {
     renderAbuse();
     if (fresh) {
       const b = document.createElement("div");
-      b.textContent = "Gaali: " + (fresh.email || "?") + " (n=" + (fresh.n || 0) + ")" + ((fresh.n || 0) >= 3 ? " - ID BAN" : "");
+      b.textContent = "Gaali: " + (fresh.email || "?") + " (n=" + (fresh.n || 0) + ")" + ((fresh.n || 0) >= 3 ? " - PERMANENT BAN" : ((fresh.n || 0) === 2 ? " - 30 DIN BAN" : " - 7 DIN BAN"));
       b.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#ff5c5c;color:#000;padding:12px 14px;border-radius:12px;font-weight:700;text-align:center";
       document.body.appendChild(b); setTimeout(() => b.remove(), 8000);
       try { navigator.vibrate && navigator.vibrate([300, 100, 300]); } catch (e) {}
