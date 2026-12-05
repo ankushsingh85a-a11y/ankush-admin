@@ -1199,7 +1199,7 @@ $("#lockList").onclick = async (e) => {
   const b = e.target.closest("button"); if (!b) return;
   try {
     if (b.dataset.ul && confirm("Ban hata dun? (uski gaali ki ginti rahegi: agli galti par ban lamba hoga)")) await db.ref("locks/" + b.dataset.ul).remove();
-    if (b.dataset.ul0 && confirm("Ban bhi hata dun aur gaali ki ginti bhi zero kar dun? (naya mauka)")) { await db.ref("locks/" + b.dataset.ul0).remove(); await db.ref("abuse/" + b.dataset.ul0).remove(); }
+    if (b.dataset.ul0 && confirm("Ban bhi hata dun aur gaali ki ginti bhi zero kar dun? (naya mauka)")) { await db.ref("locks/" + b.dataset.ul0).remove(); await db.ref("abuse/" + b.dataset.ul0).remove(); await db.ref("abuseSrv/" + b.dataset.ul0).remove(); }
     if (b.dataset.ulp && confirm("Is user ko PERMANENT ban kar dun?")) { await db.ref("locks/" + b.dataset.ulp + "/perm").set(true); await db.ref("locks/" + b.dataset.ulp + "/until").remove(); }
   } catch (err) { alert("Error: " + err.message); }
 };
@@ -1246,7 +1246,7 @@ function renderAbuse() {
       '<div class="row"><button class="small" data-ab="' + esc(k) + '">RESET (0)</button></div></div>';
   }).join("") : '<div class="note">Abhi kisi ne gaali nahi di.</div>';
 }
-$("#abuseList").onclick = (e) => { const b = e.target.closest("button[data-ab]"); if (b && confirm("Is user ki gaali ginti 0 kar dun?")) db.ref("abuse/" + b.dataset.ab).remove(); };
+$("#abuseList").onclick = (e) => { const b = e.target.closest("button[data-ab]"); if (b && confirm("Is user ki gaali ginti 0 kar dun?")) { db.ref("abuse/" + b.dataset.ab).remove(); db.ref("abuseSrv/" + b.dataset.ab).remove(); } };
 function watchAbuse() {
   db.ref("evidence").orderByChild("t").limitToLast(100).on("value", (snap) => {
     evRaw = []; snap.forEach(c => { evRaw.push(Object.assign({ id: c.key }, c.val())); });
