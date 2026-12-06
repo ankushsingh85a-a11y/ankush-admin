@@ -153,6 +153,7 @@
     <button data-t="err">Errors</button>
     <button data-t="abuse">Abuse</button>
     <button data-t="ctrl">Controls</button>
+    <button data-t="upd">Update</button>
     <button data-t="exp">Export</button>
   </nav>
 
@@ -411,6 +412,39 @@
     </section>
 
     <!-- Export -->
+    <!-- Update (APK) -->
+    <section id="t-upd" class="hidden">
+      <div class="card">
+        <h3>App update (APK)</h3>
+        <div class="note">APK private storage (Cloudflare KV) mein tukdon mein rehti hai, public link nahi banta. User ke app mein "UPDATE" dabane par app khud download karke SHA-256 aur signature jaanchti hai, phir install ke liye phone ka confirm poochta hai. Naya update dene ke liye <b>versionCode</b> pichle se bada rakho (module.toml mein).</div>
+        <div id="relStatus" class="note" style="margin-top:10px">Load ho raha hai...</div>
+        <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px">
+          <button class="small" id="relPause">PAUSE</button>
+          <button class="small" id="relMand">ZABARDASTI ON/OFF</button>
+          <button class="small" id="relRoll">ROLLOUT %</button>
+          <button class="small" id="relRefresh">REFRESH</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Naya update publish karo</h3>
+        <label>APK file (signed, 150 MB se chhoti)</label>
+        <input id="relFile" type="file" accept=".apk,application/vnd.android.package-archive">
+        <div class="grid2">
+          <div><label>versionName (jaise 1.1)</label><input id="relVn" type="text" placeholder="1.1"></div>
+          <div><label>versionCode (module.toml wala, number)</label><input id="relVc" type="number" min="1" placeholder="2"></div>
+          <div><label>Rollout % (kitne % users ko dikhe)</label><input id="relRo" type="number" min="0" max="100" value="100"></div>
+        </div>
+        <label>Naya kya hai (What's New)</label>
+        <textarea id="relNotes" placeholder="- Photo edit behtar\n- Bugs theek kiye"></textarea>
+        <label>Disclaimer (update window mein dikhega, khaali = koi nahi)</label>
+        <textarea id="relDisc" placeholder="Update ke liye internet chahiye. Aapka chat data safe rahega."></textarea>
+        <label class="switch"><input type="checkbox" id="relMandChk"> Zabardasti update (bina update ke app nahi chalegi: sirf UPDATE ya CANCEL=app band)</label>
+        <label class="switch"><input type="checkbox" id="relEnChk" checked> Publish hote hi chalu</label>
+        <div class="row" style="margin-top:10px"><button id="relGo">UPLOAD + PUBLISH</button></div>
+        <div id="relProg" class="note" style="margin-top:8px"></div>
+      </div>
+    </section>
+
     <section id="t-exp" class="hidden">
       <div class="card">
         <h3>Export</h3>
@@ -578,8 +612,9 @@ $("#btnCheckVerify").onclick = async () => {
 $("#tabs").onclick = (e) => {
   const b = e.target.closest("button"); if (!b) return;
   document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
-  ["dash", "users", "fb", "err", "abuse", "ctrl", "exp"].forEach(t => $("#t-" + t).classList.toggle("hidden", t !== b.dataset.t));
+  ["dash", "users", "fb", "err", "abuse", "ctrl", "upd", "exp"].forEach(t => $("#t-" + t).classList.toggle("hidden", t !== b.dataset.t));
   if (b.dataset.t === "ctrl") loadControls();
+  if (b.dataset.t === "upd") loadRelease();
 };
 
 /* ---------- data ---------- */
@@ -1327,6 +1362,80 @@ $("#btnFbJson").onclick = async () => {
   const snap = await db.ref("feedback").orderByChild("t").limitToLast(5000).once("value");
   const arr = []; snap.forEach(c => { arr.push(Object.assign({ id: c.key }, c.val())); });
   download("feedback.json", JSON.stringify(arr, null, 2), "application/json");
+};
+
+/* ---------- APK update ---------- */
+function relBase() { return String(cfgLive.proxyUrl || "").trim().replace(/\/+$/, ""); }
+async function relCall(path, method, body) {
+  const base = relBase(); if (!base) throw new Error("Pehle Controls mein Proxy (Worker) URL daalo");
+  const tok = await auth.currentUser.getIdToken();
+  const r = await fetch(base + path, { method: method || "GET", headers: Object.assign({ Authorization: "Bearer " + tok }, body ? { "Content-Type": "application/json" } : {}), body: body ? JSON.stringify(body) : undefined });
+  const o = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((o.error && (o.error.message || o.error)) || ("error " + r.status));
+  return o;
+}
+let relCur = null;
+async function loadRelease() {
+  const box = $("#relStatus");
+  try {
+    const o = await relCall("/admin/release/status");
+    relCur = o.current;
+    if (!relCur) { box.innerHTML = "Abhi koi update publish nahi hua."; return; }
+    const c = relCur;
+    box.innerHTML = "Abhi chalu: <b>v" + esc(c.vn) + "</b> (code " + esc(c.vc) + ") &middot; " + (c.enabled ? '<span class="tag">ON</span>' : "<b>PAUSE</b>") +
+      " &middot; " + (c.mandatory ? "<b>ZABARDASTI</b>" : "optional") + " &middot; rollout " + esc(c.rollout == null ? 100 : c.rollout) + "% &middot; " +
+      (c.size / 1048576).toFixed(1) + " MB &middot; storage mein " + esc(o.files) + " APK<br>SHA-256: " + esc(String(c.sha256).slice(0, 16)) + "...";
+    $("#relPause").textContent = c.enabled ? "PAUSE" : "RESUME";
+  } catch (e) { box.textContent = "Error: " + e.message; }
+}
+async function relUpd(o) { try { await relCall("/admin/release/update", "POST", o); await loadRelease(); } catch (e) { alert(e.message); } }
+$("#relRefresh").onclick = loadRelease;
+$("#relPause").onclick = () => { if (relCur) relUpd({ enabled: !relCur.enabled }); };
+$("#relMand").onclick = () => { if (relCur) relUpd({ mandatory: !relCur.mandatory }); };
+$("#relRoll").onclick = () => { if (!relCur) return; const v = prompt("Kitne % users ko update dikhe? (0-100)", relCur.rollout == null ? 100 : relCur.rollout); if (v !== null) relUpd({ rollout: parseInt(v, 10) || 0 }); };
+$("#relGo").onclick = async () => {
+  const f = $("#relFile").files[0], vc = parseInt($("#relVc").value, 10), vn = $("#relVn").value.trim(), pr = $("#relProg");
+  if (!f) return alert("APK file chuno");
+  if (!(vc >= 1) || !vn) return alert("versionName aur versionCode daalo");
+  if (f.size > 150 * 1048576) return alert("APK 150 MB se badi hai");
+  const btn = $("#relGo"); btn.disabled = true;
+  try {
+    pr.textContent = "SHA-256 nikal raha hoon...";
+    const buf = await f.arrayBuffer();
+    const sha = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buf))].map(b => b.toString(16).padStart(2, "0")).join("");
+    const base = relBase(); if (!base) throw new Error("Pehle Controls mein Proxy (Worker) URL daalo");
+    const tok = await auth.currentUser.getIdToken();
+    const CS = 20 * 1048576, n = Math.ceil(f.size / CS);
+    const id = Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+    for (let i = 0; i < n; i++) {
+      const part = f.slice(i * CS, Math.min(f.size, (i + 1) * CS));
+      let ok = false, lastErr = "";
+      for (let tr = 0; tr < 3 && !ok; tr++) {
+        try {
+          await new Promise((res, rej) => {
+            const x = new XMLHttpRequest();
+            x.open("PUT", base + "/admin/release/chunk?id=" + encodeURIComponent(id) + "&i=" + i);
+            x.setRequestHeader("Authorization", "Bearer " + tok);
+            x.upload.onprogress = (e) => { if (e.lengthComputable) pr.textContent = "Upload: tukda " + (i + 1) + "/" + n + " - " + Math.round(e.loaded * 100 / e.total) + "%"; };
+            x.onload = () => { let o = {}; try { o = JSON.parse(x.responseText); } catch (e) {} x.status < 300 ? res() : rej(new Error((o.error && o.error.message) || ("upload error " + x.status))); };
+            x.onerror = () => rej(new Error("network error (upload)"));
+            x.send(part);
+          });
+          ok = true;
+        } catch (e) { lastErr = e.message; }
+      }
+      if (!ok) throw new Error(lastErr);
+    }
+    const up = { key: id };
+    pr.textContent = "Publish ho raha hai...";
+    let body = { key: up.key, size: f.size, sha256: sha, vc, vn, notes: $("#relNotes").value, disclaimer: $("#relDisc").value, mandatory: $("#relMandChk").checked, enabled: $("#relEnChk").checked, rollout: parseInt($("#relRo").value, 10) };
+    try { await relCall("/admin/release/publish", "POST", body); }
+    catch (e) { if (/chhota/.test(e.message) && confirm(e.message + "\n\nPhir bhi publish karun (purane version par wapas jaana)?")) await relCall("/admin/release/publish", "POST", Object.assign(body, { force: true })); else throw e; }
+    pr.textContent = "Ho gaya. v" + vn + " (code " + vc + ") publish ho gaya.";
+    $("#relFile").value = "";
+    loadRelease();
+  } catch (e) { pr.textContent = "Fail: " + e.message; }
+  btn.disabled = false;
 };
 </script>
 </body>
