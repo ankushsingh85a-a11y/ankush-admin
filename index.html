@@ -250,6 +250,7 @@
         <div class="grid2">
           <div><label>Har user ke liye roz ke sawal ki limit</label><input id="cfgLimit" type="number" min="0" placeholder="jaise 20"></div>
           <div><label class="switch" style="margin-top:34px"><input type="checkbox" id="cfgLimitOn"> Sab par limit ON</label></div>
+          <div><label>Limit poori hone par kitne ghante baad khule (pehle sawal se ginti shuru; khaali ya 0 = roz raat 12 baje, India samay). Jaise 5, 10, 12</label><input id="cfgLimitHours" type="number" min="0" max="720" placeholder="jaise 5"></div>
           <div><label>Minimum app version code (isse purane ko update karna padega, 0 = koi nahi)</label><input id="cfgMinV" type="number" min="0" placeholder="0"></div>
           <div><label>Naya version code (isse purane ko "Update available" ek baar poochta hai, zabardasti nahi)</label><input id="cfgLatestV" type="number" min="0" placeholder="0"></div>
         </div>
@@ -416,7 +417,7 @@
     <section id="t-upd" class="hidden">
       <div class="card">
         <h3>App update (APK)</h3>
-        <div class="note">APK private storage (Cloudflare KV) mein tukdon mein rehti hai, public link nahi banta. User ke app mein "UPDATE" dabane par app khud download karke SHA-256 aur signature jaanchti hai, phir install ke liye phone ka confirm poochta hai. Naya update dene ke liye <b>versionCode</b> pichle se bada rakho (module.toml mein).</div>
+        <div class="note">APK private storage (Cloudflare KV) mein tukdon mein rehti hai, public link nahi banta. User ke app mein "UPDATE" dabane par app khud download karke SHA-256 aur signature jaanchti hai, phir install ke liye phone ka confirm poochta hai. Naya update dene ke liye <b>versionCode</b> pichle se bada rakho (module.toml mein). Purani APK apne aap hat jaati hai (sirf nayi 2 rehti hain).</div>
         <div id="relStatus" class="note" style="margin-top:10px">Load ho raha hai...</div>
         <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px">
           <button class="small" id="relPause">PAUSE</button>
@@ -435,7 +436,7 @@
           <div><label>Rollout % (kitne % users ko dikhe)</label><input id="relRo" type="number" min="0" max="100" value="100"></div>
         </div>
         <label>Naya kya hai (What's New)</label>
-        <textarea id="relNotes" placeholder="- Photo edit behtar\n- Bugs theek kiye"></textarea>
+        <textarea id="relNotes" placeholder="- Photo edit behtar&#10;- Bugs theek kiye"></textarea>
         <label>Disclaimer (update window mein dikhega, khaali = koi nahi)</label>
         <textarea id="relDisc" placeholder="Update ke liye internet chahiye. Aapka chat data safe rahega."></textarea>
         <label class="switch"><input type="checkbox" id="relMandChk"> Zabardasti update (bina update ke app nahi chalegi: sirf UPDATE ya CANCEL=app band)</label>
@@ -511,7 +512,8 @@ function limitFor(email) {      // {n: limit (0 = koi nahi), own: true agar is u
 function usedFor(a) {
   const keys = [ek(a.email)].concat(a.uids || []);
   let best = 0;
-  keys.forEach(k => { const u = usageRaw[k]; if (u && u.d === dayIdx() && u.n > best) best = u.n; });
+  const lh = cfgLive.limitHours > 0 ? cfgLive.limitHours * 3600000 : 0;
+  keys.forEach(k => { const u = usageRaw[k]; if (!u) return; const live = lh ? (u.d > 1000000 && Date.now() < u.d * 60000 + lh) : (u.d === dayIdx()); if (live && u.n > best) best = u.n; });
   return best;
 }
 function renderLimitBar() {
@@ -879,6 +881,7 @@ async function loadControls() {
   $("#cfgLimit").value = c.dailyLimit || "";
   $("#cfgLimitOn").checked = c.limitOn === true || (c.limitOn == null && c.dailyLimit > 0);
   $("#cfgLimitMsg").value = c.limitMsg || "";
+  $("#cfgLimitHours").value = c.limitHours > 0 ? c.limitHours : "";
   $("#cfgMinV").value = c.minVersion || "";
   $("#cfgLatestV").value = c.latestVersion || "";
   $("#cfgUpd").value = c.updateUrl || "";
@@ -980,7 +983,10 @@ $("#btnSaveCfg").onclick = async () => {
     if ($("#cfgOwnerEmail").value.trim()) { ownerHashLive = sha256hex($("#cfgOwnerEmail").value.trim().toLowerCase()); $("#cfgOwnerEmail").value = ""; $("#ownerHashState").textContent = "Owner email set ho gaya (hash save)."; }
     $("#cfgOwner").value = ownerText(ownerObj());
     await db.ref("private").update({ extraPrompt: nz($("#cfgExtra").value) });
-    $("#saveMsg").textContent = "Save ho gaya: " + new Date().toLocaleTimeString("hi-IN");
+    let lhMsg = "";
+    try { await db.ref("config/limitHours").set(num($("#cfgLimitHours").value)); }
+    catch (e) { lhMsg = "  (Limit ke ghante save nahi hue: pehle naya firebase_rules.json Publish karo)"; }
+    $("#saveMsg").textContent = "Save ho gaya: " + new Date().toLocaleTimeString("hi-IN") + lhMsg;
   } catch (e) { $("#saveMsg").textContent = "Error: " + e.message; }
 };
 $("#btnForce").onclick = async () => {
@@ -1364,7 +1370,7 @@ $("#btnFbJson").onclick = async () => {
   download("feedback.json", JSON.stringify(arr, null, 2), "application/json");
 };
 
-/* ---------- APK update ---------- */
+/* ---------- APK update (Cloudflare KV) ---------- */
 function relBase() { return String(cfgLive.proxyUrl || "").trim().replace(/\/+$/, ""); }
 async function relCall(path, method, body) {
   const base = relBase(); if (!base) throw new Error("Pehle Controls mein Proxy (Worker) URL daalo");
