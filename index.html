@@ -69,6 +69,7 @@
   th { color:var(--mute); font-weight:600; font-size:12px; text-transform:uppercase; }
   .tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid #2a4a3c; color:var(--mute); }
   .tag.bad { border-color:var(--bad); color:var(--bad); }
+  .tag.ok { border-color:#4dff9a; color:#4dff9a; }
   .tag.warn { border-color:#ffb84d; color:#ffb84d; }
   .tag.good { border-color:var(--line); color:var(--line); }
 
@@ -151,6 +152,7 @@
     <button data-t="users">Users</button>
     <button data-t="fb">Feedback</button>
     <button data-t="err">Errors</button>
+    <button data-t="mdl">Models</button>
     <button data-t="abuse">Abuse</button>
     <button data-t="ctrl">Controls</button>
     <button data-t="upd">Update</button>
@@ -223,6 +225,21 @@
         <div class="note" style="margin-top:6px">Users ke phone se aayi takneeki galtiyan (sirf aap yahan dekh sakte ho). Sabse nayi sabse upar, aakhri 150.</div>
       </div>
       <div id="errList"></div>
+    </section>
+
+    <!-- Models -->
+    <section id="t-mdl" class="hidden">
+      <div class="card">
+        <b>MODEL ANALYSIS</b>
+        <div class="note" style="margin-top:6px">Har model ka asli haal (users ke phone se aaya, koi chat / key nahi). Net dheema hone par model ko doshi nahi maana jaata. Aapka manual DISABLE kabhi apne-aap nahi hatta.</div>
+      </div>
+      <div id="mdlBody"></div>
+      <div class="card" style="margin-top:14px">
+        <div class="row" style="justify-content:space-between"><b>PERFORMANCE (aakhri 100 jawab)</b>
+          <button class="small bad" id="perfClear">SAB HATAO</button></div>
+        <div class="note" style="margin-top:6px">Samay milliseconds (ms) mein. CONN = server se connection, HDR = pehla reply-byte, FIRST = pehla shabd, TOTAL = poora jawab. CAT: OK / NETWORK / MODEL / UNKNOWN.</div>
+      </div>
+      <div id="perfList"></div>
     </section>
 
     <!-- Abuse -->
@@ -614,14 +631,14 @@ $("#btnCheckVerify").onclick = async () => {
 $("#tabs").onclick = (e) => {
   const b = e.target.closest("button"); if (!b) return;
   document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
-  ["dash", "users", "fb", "err", "abuse", "ctrl", "upd", "exp"].forEach(t => $("#t-" + t).classList.toggle("hidden", t !== b.dataset.t));
+  ["dash", "users", "fb", "err", "mdl", "abuse", "ctrl", "upd", "exp"].forEach(t => $("#t-" + t).classList.toggle("hidden", t !== b.dataset.t));
   if (b.dataset.t === "ctrl") loadControls();
   if (b.dataset.t === "upd") loadRelease();
 };
 
 /* ---------- data ---------- */
 function start() {
-  db.ref("config").on("value", s => { cfgLive = s.val() || {}; renderLimitBar(); renderUsers(); }, showPerm);
+  db.ref("config").on("value", s => { cfgLive = s.val() || {}; renderLimitBar(); renderUsers(); try { renderMdl(); } catch (e) {} }, showPerm);
   db.ref("usage").on("value", s => { usageRaw = s.val() || {}; renderUsers(); }, showPerm);
   db.ref("userCfg").on("value", s => { userCfgRaw = s.val() || {}; renderUsers(); }, showPerm);
   db.ref("users").on("value", s => { usersRaw = s.val() || {}; aggregate(); renderStats(); renderUsers(); }, showPerm);
@@ -634,6 +651,11 @@ function start() {
     errRaw = []; s.forEach(c => { errRaw.push(Object.assign({ id: c.key }, c.val())); });
     errRaw.sort((a, b) => (b.t || 0) - (a.t || 0)); renderErr();
   }, err => { $("#errList").innerHTML = '<div class="err">Errors nahi padh sake: ' + esc(err.message) + ' (firebase_rules.json Publish kiya?)</div>'; });
+  db.ref("modelhealth").on("value", s => { mhRaw = s.val() || {}; renderMdl(); }, err => { $("#mdlBody").innerHTML = '<div class="err">Model data nahi padh sake: ' + esc(err.message) + ' (firebase_rules.json Publish kiya?)</div>'; });
+  db.ref("perf").orderByChild("t").limitToLast(100).on("value", s => {
+    perfRaw = []; s.forEach(c => { perfRaw.push(c.val()); });
+    perfRaw.sort((a, b) => (b.t || 0) - (a.t || 0)); renderPerf();
+  }, () => {});
   db.ref("feedback").orderByChild("t").limitToLast(300).on("value", s => {
     fbRaw = []; s.forEach(c => { fbRaw.push(Object.assign({ id: c.key }, c.val())); });
     fbRaw.sort((a, b) => (b.t || 0) - (a.t || 0)); renderFb();
@@ -678,6 +700,97 @@ function renderErr() {
 $("#errClear").onclick = async () => {
   if (!confirm("Saari galtiyon ki list hata dun?")) return;
   try { await db.ref("errlog").remove(); } catch (err) { alert("Error: " + err.message); }
+};
+
+
+/* ---------- MODEL ANALYSIS ---------- */
+let mhRaw = {}, perfRaw = [], mdlOpen = {};
+const mkey = (m) => String(m || "").replace(/[.#$\/\[\]]/g, "_");
+function mdlNames() {
+  const set = {};
+  String((cfgLive && cfgLive.models) || "").split(",").map(x => x.trim()).filter(x => x && !/^(AQ\.|AIza)/.test(x)).forEach(x => set[x] = 1);
+  Object.keys(mhRaw).forEach(k => Object.keys(mhRaw[k] || {}).forEach(u => { const m = (mhRaw[k][u] || {}).m; if (m) set[m] = 1; }));
+  return Object.keys(set);
+}
+function mdlInfo(m) {
+  const k = mkey(m), ctl = ((cfgLive && cfgLive.modelCtl) || {})[k] || {}, clr = ctl.clr || 0, now = Date.now();
+  const reps = Object.keys(mhRaw[k] || {}).map(u => Object.assign({ uid: u }, mhRaw[k][u])).filter(r => (r.t || 0) > clr);
+  const all = Object.keys(mhRaw[k] || {}).map(u => mhRaw[k][u]);
+  let qc = 0, okT = 0, okMs = 0, failT = 0, failWhy = "", review = false, quar = 0, until = 0, ev = [];
+  reps.forEach(r => {
+    qc = Math.max(qc, r.qc || 0);
+    if (r.st === "review") review = true;
+    if (r.st === "quarantine" && (r.since || 0) + 21600000 > now) { quar++; until = Math.max(until, (r.since || 0) + 21600000); }
+    try { JSON.parse(r.log || "[]").forEach(e => ev.push(e)); } catch (e) {}
+  });
+  all.forEach(r => {
+    if ((r.okT || 0) > okT) { okT = r.okT; okMs = r.okMs; }
+    if ((r.failT || 0) > failT) { failT = r.failT; failWhy = r.failWhy || ""; }
+  });
+  ev.sort((a, b) => (b.t || 0) - (a.t || 0));
+  const off = ctl.s === "off", nofb = ctl.s === "nofb";
+  const status = off ? "DISABLED (MANUAL)" : review ? "MANUAL REVIEW" : quar ? "QUARANTINED" : "ACTIVE";
+  return { m, k, ctl, off, nofb, review, quar, until, qc, okT, okMs, failT, failWhy, ev: ev.slice(0, 8), status, devices: reps.length };
+}
+async function mdlSet(m, data) {
+  data.t = Date.now();
+  try { await db.ref("config/modelCtl/" + mkey(m)).update(data); } catch (e) { alert("Error: " + e.message + " (firebase_rules.json Publish kiya?)"); }
+}
+window.mdlAct = function (m, act) {
+  const now = Date.now();
+  if (act === "off") { if (!confirm(m + " ko manual band karun? Jab tak aap ENABLE na karo, ye chalega nahi.")) return; mdlSet(m, { s: "off" }); }
+  else if (act === "on") mdlSet(m, { s: "on" });
+  else if (act === "nofb") mdlSet(m, { s: "nofb" });
+  else if (act === "restore") mdlSet(m, { s: "on", clr: now });
+  else if (act === "clr") mdlSet(m, { clr: now });
+  else if (act === "hist") { mdlOpen[m] = !mdlOpen[m]; renderMdl(); }
+};
+function mdlCard(i, mode) {
+  const b = (label, act, cls) => '<button class="small ' + (cls || "") + '" onclick="mdlAct(' + esc(JSON.stringify(i.m)).replace(/&quot;/g, "&#39;") + ',\'' + act + '\')">' + label + '</button>';
+  const stCol = i.off || i.review ? "bad" : i.quar ? "warn" : "ok";
+  let h = '<div class="card"><div class="row" style="justify-content:space-between"><b>' + esc(i.m) + '</b><span class="' + stCol + '">' + esc(i.status) + (i.nofb ? " + NO FALLBACK" : "") + '</span></div>';
+  h += '<div class="note" style="margin-top:6px">QUARANTINE COUNT: ' + i.qc + ' | PHONES REPORTING: ' + i.devices +
+    '<br>LAST SUCCESS: ' + (i.okT ? fmt(i.okT) + ' (first word ~' + (i.okMs / 1000).toFixed(1) + 's)' : '-') +
+    '<br>LAST FAILURE: ' + (i.failT ? fmt(i.failT) + ' — ' + esc(i.failWhy) : '-') +
+    (i.quar ? '<br>PAUSED UNTIL: ' + fmt(i.until) : '') + '</div>';
+  const e0 = i.ev[0];
+  if (e0 && (mode === "rep" || mode === "man")) {
+    h += '<div class="reason" style="word-break:break-word;margin-top:6px">LAST REASON: ' + esc(e0.why || "") + '<br>NETWORK STATUS: ' + esc(e0.net || "-") +
+      '<br>LAST FIRST TOKEN: ' + ((e0.ft || 0) / 1000).toFixed(1) + ' Seconds<br>THINKING LEVEL: ' + esc(String(e0.th || "-").toUpperCase()) +
+      '<br>ANSWERED BY: ' + esc(e0.alt || "-") + '<br>ACTION: ' + (i.review ? "Admin Review Required" : "Watching") + '</div>';
+  }
+  if (mdlOpen[i.m]) {
+    h += '<div class="note" style="margin-top:6px"><b>HISTORY</b><br>' + (i.ev.length ? i.ev.map(e => fmt(e.t) + ' — ' + esc(e.why || "") + ' | ' + esc(e.net || "") + ' | ' + ((e.ft || 0) / 1000).toFixed(1) + 's | ' + esc(e.th || "") + ' | by ' + esc(e.alt || "-")).join("<br>") : "Koi purani ghatna nahi.") + '</div>';
+  }
+  h += '<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">';
+  h += i.off ? b("ENABLE MODEL", "on") : b("DISABLE MODEL", "off", "bad");
+  h += i.nofb ? b("RESTORE MODEL", "restore") : b("REMOVE FROM FALLBACK", "nofb");
+  if (i.review || i.quar || i.off || i.nofb) h += b("RESTORE MODEL", "restore");
+  h += b("CLEAR QUARANTINE", "clr") + b(mdlOpen[i.m] ? "HIDE HISTORY" : "VIEW HISTORY", "hist");
+  return h + '</div></div>';
+}
+function renderMdl() {
+  const infos = mdlNames().map(mdlInfo);
+  const sec = (title, note, list, mode) => '<div class="note" style="margin:14px 2px 6px"><b>' + title + '</b> (' + list.length + ') — ' + note + '</div>' +
+    (list.length ? list.map(i => mdlCard(i, mode)).join("") : '<div class="note">Koi nahi.</div>');
+  $("#mdlBody").innerHTML =
+    sec("A. ACTIVE MODELS", "abhi chal rahe hain", infos.filter(i => !i.off && !i.review && !i.quar), "act") +
+    sec("B. TEMPORARILY QUARANTINED", "6 ghante ke liye roke gaye, apne-aap wapas aayenge", infos.filter(i => i.quar && !i.review && !i.off), "rep") +
+    sec("C. REPEATED SLOW MODELS", "baar-baar dheeme hue (2 ya zyada baar)", infos.filter(i => i.qc >= 2 || i.review), "rep") +
+    sec("D. MANUAL REVIEW / DISABLED", "jab tak aap ENABLE / RESTORE na karo, ye wapas nahi aayenge", infos.filter(i => i.off || i.review), "man");
+}
+function renderPerf() {
+  const ms = (v) => (v == null || v < 0) ? "-" : Math.round(v);
+  $("#perfList").innerHTML = perfRaw.length ? perfRaw.map(f =>
+    '<div class="card"><div class="row" style="justify-content:space-between"><b>' + esc(f.m || "-") + ' · ' + esc(String(f.th || "-").toUpperCase()) + '</b>' +
+    '<span class="tag ' + (f.ok ? "ok" : "bad") + '">' + (f.ok ? "OK" : "FAILED") + ' · ' + esc(f.cat || "-") + '</span></div>' +
+    '<div class="note">' + fmt(f.t) + '<br>CONN ' + ms(f.conn) + ' · HDR ' + ms(f.hdr) + ' · FIRST ' + ms(f.ft) + ' · TOTAL ' + ms(f.tot) + ' ms' +
+    '<br>NETWORK: ' + esc(f.net || "-") + (f.err ? '<br>ERROR: ' + esc(f.err) : '') + '<br>RETRIES: ' + Math.max(0, (f.rt || 1) - 1) + (f.fb ? ' · FALLBACK MODEL: ' + esc(f.fb) : '') + '</div></div>').join("")
+    : '<div class="note">Abhi koi aankda nahi aaya (jawab aane par apne-aap aayega).</div>';
+}
+$("#perfClear").onclick = async () => {
+  if (!confirm("Performance ki list hata dun?")) return;
+  try { await db.ref("perf").remove(); } catch (err) { alert("Error: " + err.message); }
 };
 
 /* ---------- feedback (like / dislike) ---------- */
