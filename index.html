@@ -596,7 +596,7 @@ function showPerm(err) {
 function enter(user) {
   $("#permBanner").classList.add("hidden");
   showOnly("app");
-  $("#who").innerHTML = esc(user.email) + '<div class="uid">UID: ' + esc(user.uid) + ' &middot; email verify: ' + (user.emailVerified ? "haan" : "nahi") + "</div>";
+  $("#who").innerHTML = esc(user.email) + '<div class="uid" style="word-break:break-all">UID: ' + esc(user.uid) + '</div><div class="uid">Email verify: ' + (user.emailVerified ? "haan" : "nahi") + "</div>";
   if (!started) { started = true; start(); }
 }
 auth.onAuthStateChanged((user) => {
@@ -708,7 +708,8 @@ let mhRaw = {}, perfRaw = [], mdlOpen = {};
 const mkey = (m) => String(m || "").replace(/[.#$\/\[\]]/g, "_");
 function mdlNames() {
   const set = {};
-  String((cfgLive && cfgLive.models) || "").split(",").map(x => x.trim()).filter(x => x && !/^(AQ\.|AIza)/.test(x)).forEach(x => set[x] = 1);
+  const cm = String((cfgLive && cfgLive.models) || "").split(",").map(x => x.trim()).filter(x => x && !/^(AQ\.|AIza)/.test(x));
+  (cm.length ? cm : ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.5-flash-lite"]).forEach(x => set[x] = 1);      // Controls mein khaali ho to app ki apni list
   Object.keys(mhRaw).forEach(k => Object.keys(mhRaw[k] || {}).forEach(u => { const m = (mhRaw[k][u] || {}).m; if (m) set[m] = 1; }));
   return Object.keys(set);
 }
@@ -716,6 +717,7 @@ function mdlInfo(m) {
   const k = mkey(m), ctl = ((cfgLive && cfgLive.modelCtl) || {})[k] || {}, clr = ctl.clr || 0, now = Date.now();
   const reps = Object.keys(mhRaw[k] || {}).map(u => Object.assign({ uid: u }, mhRaw[k][u])).filter(r => (r.t || 0) > clr);
   const all = Object.keys(mhRaw[k] || {}).map(u => mhRaw[k][u]);
+  const who = {}; all.forEach(r => { if (r && r.em) who[r.em] = 1; });
   let qc = 0, okT = 0, okMs = 0, failT = 0, failWhy = "", review = false, quar = 0, until = 0, ev = [];
   reps.forEach(r => {
     qc = Math.max(qc, r.qc || 0);
@@ -730,7 +732,7 @@ function mdlInfo(m) {
   ev.sort((a, b) => (b.t || 0) - (a.t || 0));
   const off = ctl.s === "off", nofb = ctl.s === "nofb";
   const status = off ? "DISABLED (MANUAL)" : review ? "MANUAL REVIEW" : quar ? "QUARANTINED" : "ACTIVE";
-  return { m, k, ctl, off, nofb, review, quar, until, qc, okT, okMs, failT, failWhy, ev: ev.slice(0, 8), status, devices: reps.length };
+  return { who: Object.keys(who), m, k, ctl, off, nofb, review, quar, until, qc, okT, okMs, failT, failWhy, ev: ev.slice(0, 8), status, devices: reps.length };
 }
 async function mdlSet(m, data) {
   data.t = Date.now();
@@ -738,7 +740,11 @@ async function mdlSet(m, data) {
 }
 window.mdlAct = function (m, act) {
   const now = Date.now();
-  if (act === "off") { if (!confirm(m + " ko manual band karun? Jab tak aap ENABLE na karo, ye chalega nahi.")) return; mdlSet(m, { s: "off" }); }
+  if (act === "off") {
+    const others = mdlNames().filter(x => x !== m).map(mdlInfo).filter(i => !i.off && !i.review && !i.quar).length;
+    if (!confirm(m + " ko manual band karun? Jab tak aap ENABLE na karo, ye chalega nahi.\n\nBaaki chalu models: " + others + (others < 1 ? "\nCHETAVNI: koi aur model chalu nahi bacha, chat fail ho jayegi!" : "\n(Dhyan: agar wo models khud jawab nahi dete to chat fail ho sakti hai.)"))) return;
+    mdlSet(m, { s: "off" });
+  }
   else if (act === "on") mdlSet(m, { s: "on" });
   else if (act === "nofb") mdlSet(m, { s: "nofb" });
   else if (act === "restore") mdlSet(m, { s: "on", clr: now });
@@ -750,6 +756,7 @@ function mdlCard(i, mode) {
   const stCol = i.off || i.review ? "bad" : i.quar ? "warn" : "ok";
   let h = '<div class="card"><div class="row" style="justify-content:space-between"><b>' + esc(i.m) + '</b><span class="' + stCol + '">' + esc(i.status) + (i.nofb ? " + NO FALLBACK" : "") + '</span></div>';
   h += '<div class="note" style="margin-top:6px">QUARANTINE COUNT: ' + i.qc + ' | PHONES REPORTING: ' + i.devices +
+    '<br>REPORTED BY: ' + (i.who.length ? esc(i.who.join(", ")) : "(abhi kisi phone se report nahi aayi)") +
     '<br>LAST SUCCESS: ' + (i.okT ? fmt(i.okT) + ' (first word ~' + (i.okMs / 1000).toFixed(1) + 's)' : '-') +
     '<br>LAST FAILURE: ' + (i.failT ? fmt(i.failT) + ' — ' + esc(i.failWhy) : '-') +
     (i.quar ? '<br>PAUSED UNTIL: ' + fmt(i.until) : '') + '</div>';
