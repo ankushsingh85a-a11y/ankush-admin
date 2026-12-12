@@ -441,6 +441,7 @@
           <button class="small" id="relMand">ZABARDASTI ON/OFF</button>
           <button class="small" id="relRoll">ROLLOUT %</button>
           <button class="small" id="relRefresh">REFRESH</button>
+          <button class="small bad" id="relReset">SAB APK HATAO (RESET)</button>
         </div>
       </div>
       <div class="card">
@@ -448,8 +449,8 @@
         <label>APK file (signed, 150 MB se chhoti)</label>
         <input id="relFile" type="file" accept=".apk,application/vnd.android.package-archive">
         <div class="grid2">
-          <div><label>versionName (jaise 1.1)</label><input id="relVn" type="text" placeholder="1.1"></div>
-          <div><label>versionCode (module.toml wala, number)</label><input id="relVc" type="number" min="1" placeholder="2"></div>
+          <div><label>versionName (jaise 1.1)</label><input id="relVn" type="text" value="1.0" placeholder="1.0"></div>
+          <div><label>versionCode (module.toml wala, number)</label><input id="relVc" type="number" min="1" value="1" placeholder="1"></div>
           <div><label>Rollout % (kitne % users ko dikhe)</label><input id="relRo" type="number" min="0" max="100" value="100"></div>
         </div>
         <label>Naya kya hai (What's New)</label>
@@ -1516,6 +1517,13 @@ async function loadRelease() {
 }
 async function relUpd(o) { try { await relCall("/admin/release/update", "POST", o); await loadRelease(); } catch (e) { alert(e.message); } }
 $("#relRefresh").onclick = loadRelease;
+$("#relReset").onclick = async () => {
+  if (!confirm("Saari purani APK (Cloudflare KV se) aur update ka record (Firebase se) HAMESHA ke liye hata dun? Wapas nahi aayegi.")) return;
+  const w = prompt("Pakka karne ke liye neeche ye shabd likho: RESET");
+  if (w !== "RESET") { alert("Shabd match nahi hua, kuch nahi hataya."); return; }
+  try { const o = await relCall("/admin/release/reset", "POST", { confirm: "RESET" }); alert("Ho gaya. " + o.deleted + " tukde hata diye. Ab 1.0 (versionCode 1) upload kar sakte ho."); await loadRelease(); }
+  catch (e) { alert("Error: " + e.message + " (Worker ka naya worker.js Deploy kiya?)"); }
+};
 $("#relPause").onclick = () => { if (relCur) relUpd({ enabled: !relCur.enabled }); };
 $("#relMand").onclick = () => { if (relCur) relUpd({ mandatory: !relCur.mandatory }); };
 $("#relRoll").onclick = () => { if (!relCur) return; const v = prompt("Kitne % users ko update dikhe? (0-100)", relCur.rollout == null ? 100 : relCur.rollout); if (v !== null) relUpd({ rollout: parseInt(v, 10) || 0 }); };
