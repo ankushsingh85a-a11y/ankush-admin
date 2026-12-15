@@ -288,10 +288,10 @@
         <label>Timer ke time user ko dikhne wala sandesh (khaali = default)</label><input id="cfgPauseMsg" type="text" maxlength="190">
         <label class="switch"><input type="checkbox" id="cfgReqVer"> Sirf pakka (verified) Google login chalega, nakli email band</label>
         <div class="row" style="margin-top:12px"><button id="btnForce" class="small bad">SABKO LOGOUT KARAO</button></div>
-        <label>Gemini models (comma se alag, pehla sabse pehle try hota hai, khaali = app wale)</label>
-        <input id="cfgModels" type="text" autocomplete="off" name="x_cfgModels" placeholder="gemini-3.5-flash-lite, gemini-3.7-flash">
+        <label>CHAT MODEL (only FREE models are listed; paid/Pro are not possible)</label>
+        <select id="cfgModels"><option value="">AUTO (app picks latest free, falls back by itself)</option><option value="gemini-4-hydrogen">gemini-4-hydrogen (newest)</option><option value="gemini-3.8-flash">gemini-3.8-flash</option><option value="gemini-3.6-flash">gemini-3.6-flash</option><option value="gemini-3.5-flash">gemini-3.5-flash</option><option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option><option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option><option value="gemini-3-flash-preview">gemini-3-flash-preview</option></select>
         <label>Live awaaz ka model (khaali = app wala)</label>
-        <input id="cfgLiveModel" type="text" autocomplete="off" name="x_cfgLiveModel" placeholder="gemini-3.8-live">
+        <select id="cfgLiveModel"><option value="">AUTO</option><option value="gemini-3.1-flash-live-preview">gemini-3.1-flash-live-preview</option><option value="gemini-2.5-flash-native-audio-preview-12-2025">gemini-2.5-flash-native-audio-preview-12-2025</option></select>
         <label>Live awaaz ka naam (khaali = Charon)</label>
         <input id="cfgLiveVoice" type="text" autocomplete="off" name="x_cfgLiveVoice" placeholder="Charon">
         <label>Proxy (apna free Worker) ka address: bharte hi keys phone tak pahunchna band, sab kuch server se (khaali = seedha)</label>
@@ -366,8 +366,10 @@
         <h3>VOICE (speaker) API</h3>
         <div class="note">Voice order: the Fish Audio keys below (top to bottom) &rarr; Gemini voice &rarr; the phone's own Android voice. Only FREE models are ever used (Fish: s3-pro-free); there is no option to pick a paid model. If a key runs out or is rejected, the next one is used by itself, and the reason is written in the Errors tab.</div>
         <label class="switch" style="margin-top:10px"><input type="checkbox" id="ttsOn" checked><span>Voice API ON for everyone (turn OFF: every phone uses its own Android voice, nothing is spent)</span></label>
+        <label class="switch"><input type="checkbox" id="fishTtsOn" checked><span>FISH voice (speaker) ON: tried first. OFF: Fish voice is not used.</span></label>
+        <label class="switch"><input type="checkbox" id="gemTtsOn" checked><span>GEMINI voice (speaker) ON. OFF: Gemini voice is not used (Fish, then the phone's own voice).</span></label>
         <div class="ksec">
-          <div class="khead"><b>FISH AUDIO KEYS (free model)</b></div>
+          <div class="khead"><b>FISH AUDIO KEYS (free voice model)</b></div>
           <div class="note">The key must have the <b>tts:write</b> permission (a Voice Agents-only key does not work). Never add credit or billing in Fish. Leave voice empty for the default voice, or paste a Fish voice model ID. Test Hindi before you keep it.</div>
           <div id="ttList"></div>
           <button class="plus" id="btnTtAdd" type="button">+ add another Fish key</button>
@@ -1031,8 +1033,8 @@ async function loadControls() {
   $("#cfgMainOn").checked = c.mainOn !== false; $("#cfgTaskOn").checked = c.taskApi === true;
   $("#cfgCodeOn").checked = c.codeOn === true;
   $("#cfgImageOn").checked = c.imageOn === true; $("#cfgLiveOn").checked = c.liveOn === true; try { syncTaskBoxes(); } catch (e) {}
-  $("#cfgModels").value = /^(AQ\.|AIza)/.test(c.models || "") ? "" : (c.models || "");
-  $("#cfgLiveModel").value = /^(AQ\.|AIza)/.test(c.liveModel || "") ? "" : (c.liveModel || "");
+  { const s = $("#cfgModels"), v = (c.models || "").split(",")[0].trim(); s.value = v; if (s.value !== v) s.value = ""; }
+  { const s = $("#cfgLiveModel"), v = (c.liveModel || "").trim(); s.value = v; if (s.value !== v) s.value = ""; }
   $("#cfgLiveVoice").value = c.liveVoice || "";
   $("#cfgProxy").value = c.proxyUrl || "";
   $("#cfgAltBase").value = c.altBase || "";
@@ -1438,12 +1440,12 @@ function fillVoiceSecrets(s) {
   const wl = lst(s.searchKeys).filter(Boolean);
   wl.forEach(addWkRow); if (!wl.length) addWkRow("");
 }
-function fillVoiceCfg(c) { $("#ttsOn").checked = c.ttsOn !== false; }
+function fillVoiceCfg(c) { $("#ttsOn").checked = c.ttsOn !== false; $("#gemTtsOn").checked = c.gemTtsOn !== false; $("#fishTtsOn").checked = c.fishTtsOn !== false; }
 $("#btnTtsSave").onclick = async () => {
   try {
     const rows = ttValues();
     await db.ref("secrets").update({ ttsList: rows.length ? rows : null });
-    await db.ref("config").update({ ttsOn: $("#ttsOn").checked, ttsExt: rows.length > 0, ttsModel: null });
+    await db.ref("config").update({ ttsOn: $("#ttsOn").checked, gemTtsOn: $("#gemTtsOn").checked, fishTtsOn: $("#fishTtsOn").checked, ttsExt: rows.length > 0 && $("#fishTtsOn").checked, sttExt: null, ttsModel: null });
     $("#ttsMsg").textContent = "Saved: " + new Date().toLocaleTimeString("hi-IN") + " (" + rows.length + " Fish key" + (rows.length === 1 ? "" : "s") + "; works within ~30 seconds)";
   } catch (e) { $("#ttsMsg").textContent = "Error: " + e.message + " (publish the new firebase_rules.json first)"; }
 };
