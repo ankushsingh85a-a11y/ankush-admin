@@ -1,141 +1,219 @@
-<!-- ============================================================
-     YE ADMIN APP KA PAGE HAI (Ankush AI Admin ke assets/index.html mein jaata hai).
-     User app (Ankush AI) mein is file ki zaroorat nahi.
-     ============================================================ -->
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ankush AI - Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e13">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300BCD4'/%3E%3Cstop offset='1' stop-color='%232979FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230c0f14'/%3E%3Cpath d='M32 8 52 16v16c0 13-8 21-20 26C20 53 12 45 12 32V16z' fill='none' stroke='url(%23a)' stroke-width='4'/%3E%3Ccircle cx='32' cy='29' r='6' fill='url(%23a)'/%3E%3Cpath d='M32 35v11' stroke='url(%23a)' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-  :root { --bg:#000; --card:#0a0f0d; --line:#00ff88; --txt:#fff; --mute:#9aa5a0; --bad:#ff5c5c; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--txt); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  h1,h2,h3 { margin:0; }
-  .hidden { display:none !important; }
-  .neon { color:var(--line); text-shadow:0 0 8px var(--line); }
-  button, input, select, textarea { font:inherit; color:var(--txt); }
-  button { background:transparent; border:2px solid var(--line); border-radius:999px; padding:9px 18px; cursor:pointer; font-weight:700; }
-  button:hover { background:rgba(0,255,136,.12); }
-  button.bad { border-color:var(--bad); color:var(--bad); }
-  button.small { padding:5px 12px; font-size:13px; }
-  button.on { background:rgba(0,255,136,.18); }
-  input[type=text], input[type=email], input[type=password], input[type=search], select, textarea {
-    width:100%; background:#050807; border:1px solid #1f3a2f; border-radius:12px; padding:10px 12px; outline:none; }
-  textarea { min-height:90px; resize:vertical; }
-  input:focus, textarea:focus, select:focus { border-color:var(--line); }
-  label { display:block; font-size:13px; color:var(--mute); margin:12px 0 5px; }
-  html, body { overflow-x:hidden; }
-  .card { max-width:100%; overflow:hidden; }
-  .switch { flex-wrap:nowrap; margin:0; }
-  .switch input { flex:none; }
-  .switch span { font-size:14px; color:var(--txt); }
-  .kcard .note { line-height:1.4; margin:4px 0 8px; }
-  .ksec { border-top:1px solid #14281f; margin-top:16px; padding-top:12px; }
-  .khead { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-  .khead b { font-size:14px; }
-  .krow2 { display:flex; gap:8px; align-items:center; margin-top:8px; }
-  .krow2 input { flex:1; min-width:0; }
-  button.x { flex:none; width:40px; height:40px; padding:0; border-color:var(--bad); color:var(--bad); font-size:18px; line-height:1; }
-  button.plus { width:100%; margin-top:10px; }
-  details.tk { border:1px solid #1f3a2f; border-radius:12px; padding:10px 12px; margin-top:10px; }
-  details.tk summary { cursor:pointer; font-weight:700; font-size:14px; }
-  details.tk .switch { margin-top:8px; }
-  .card { background:var(--card); border:1px solid #14281f; border-radius:16px; padding:16px; margin-bottom:14px; }
-  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-  .grow { flex:1; min-width:140px; }
+:root{
+  --bg:#0b0e13; --bg2:#0f141b; --card:#121820; --card2:#161d27; --line:#2f8cff; --a1:#00bcd4; --a2:#2979ff;
+  --txt:#eef2f7; --mute:#8d99a8; --bad:#ff6470; --ok:#3ddc97; --warn:#ffb84d; --bd:#1f2833; --bd2:#2a3644;
+  --nav:64px; --safeb:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -120px,#10233a 0,transparent 60%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.35}
+h1,h2,h3{margin:0}
+.hidden{display:none!important}
+button,input,select,textarea{font:inherit;color:var(--txt)}
+button{background:transparent;border:1.5px solid var(--bd2);border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:700;letter-spacing:.02em;transition:background .15s,border-color .15s,transform .05s}
+button:active{transform:scale(.98)}
+button:hover{background:rgba(47,140,255,.10);border-color:var(--line)}
+button.bad{border-color:#5a2a30;color:var(--bad)}
+button.bad:hover{background:rgba(255,100,112,.10);border-color:var(--bad)}
+button.small{padding:6px 12px;font-size:12.5px;border-radius:10px}
+button.on{background:rgba(47,140,255,.16);border-color:var(--line)}
+button.primary,#btnGoogle{background:linear-gradient(135deg,var(--a1),var(--a2));border:0;color:#fff;box-shadow:0 6px 20px rgba(41,121,255,.35)}
+button.primary:hover,#btnGoogle:hover{filter:brightness(1.08);background:linear-gradient(135deg,var(--a1),var(--a2))}
+button.wide{width:100%}
+input[type=text],input[type=email],input[type=password],input[type=search],input[type=number],select,textarea{width:100%;background:#0a0d12;border:1px solid var(--bd2);border-radius:12px;padding:11px 12px;outline:none;font-size:15px}
+input[type=file]{width:100%;font-size:14px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--line);box-shadow:0 0 0 3px rgba(47,140,255,.15)}
+label{display:block;font-size:12.5px;color:var(--mute);margin:14px 0 6px;letter-spacing:.01em}
+.note{color:var(--mute);font-size:13px;line-height:1.5}
+.err{color:var(--bad);font-size:14px;min-height:18px}
+.uid{user-select:text;-webkit-user-select:text;word-break:break-all;font-size:12px;color:var(--mute)}
 
-  #login { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
-  #login .box { width:100%; max-width:380px; text-align:center; }
-  #login .box > * { margin-top:14px; }
-  .err { color:var(--bad); font-size:14px; min-height:18px; }
-  .uid { user-select:text; -webkit-user-select:text; word-break:break-all; font-size:12px; color:var(--mute); }
+/* ---- login ---- */
+#login,#verify{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+.loginbg{position:absolute;inset:0;background:radial-gradient(520px 380px at 50% 18%,rgba(41,121,255,.28),transparent 70%),radial-gradient(420px 300px at 85% 90%,rgba(0,188,212,.16),transparent 70%);pointer-events:none}
+#login .box,#verify .box{position:relative;width:100%;max-width:370px;text-align:center;background:linear-gradient(180deg,rgba(22,29,39,.92),rgba(14,19,26,.92));border:1px solid var(--bd2);border-radius:26px;padding:28px 22px 24px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)}
+#login .box>*,#verify .box>*{margin-top:14px}
+#login .box>.emblem{margin-top:0}
+.emblem{width:96px;height:112px;margin:0 auto;filter:drop-shadow(0 10px 26px rgba(41,121,255,.45))}
+.emblem.small{width:64px;height:76px}
+.emblem svg,.logo svg,.heroart svg{width:100%;height:100%;display:block}
+#login h1{font-size:19px;letter-spacing:.32em;font-weight:800;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:16px}
+#verify h2{font-size:17px;letter-spacing:.2em;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:12px;color:var(--mute);letter-spacing:.18em;text-transform:uppercase;margin-top:6px!important}
+#btnGoogle{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 16px;border-radius:14px;font-size:14px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:12px}
+.or:before,.or:after{content:"";height:1px;background:var(--bd2);flex:1}
+#btnEmail{border-radius:14px;padding:12px}
 
-  header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; border-bottom:1px solid #14281f; position:sticky; top:0; background:#000; z-index:5; }
-  nav { display:flex; gap:8px; overflow-x:auto; padding:12px 16px; border-bottom:1px solid #14281f; }
-  nav button { white-space:nowrap; padding:7px 16px; font-size:14px; }
-  nav button.on { background:rgba(0,255,136,.18); }
-  main { padding:16px; max-width:1100px; margin:0 auto; }
+/* ---- shell ---- */
+header{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;position:sticky;top:0;z-index:6;background:rgba(11,14,19,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+header .logo{width:30px;height:36px;flex:none;filter:drop-shadow(0 4px 10px rgba(41,121,255,.45))}
+header .ttl{flex:1;min-width:0;display:flex;flex-direction:column}
+header .ttl small{font-size:10px;letter-spacing:.28em;color:var(--mute)}
+header .ttl b{font-size:19px;letter-spacing:.01em}
+.wholine{padding:6px 16px 0}
+.wholine .note{font-size:11.5px;word-break:break-all}
+main{padding:12px 14px calc(var(--nav) + var(--safeb) + 96px);max-width:900px;margin:0 auto}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;background:rgba(12,15,20,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--bd);padding:6px 4px calc(6px + var(--safeb))}
+#tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;border-radius:12px;padding:6px 2px;font-size:10.5px;font-weight:600;letter-spacing:.03em;color:var(--mute);min-width:0}
+#tabs button svg{width:22px;height:22px}
+#tabs button.on{color:#fff;background:linear-gradient(180deg,rgba(47,140,255,.22),rgba(47,140,255,.06))}
+#tabs button.on svg{color:var(--a1);filter:drop-shadow(0 0 6px rgba(0,188,212,.6))}
+#savebar{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + var(--safeb) + 10px);z-index:7;display:flex;align-items:center;gap:10px;justify-content:space-between;background:rgba(22,29,39,.96);border:1px solid var(--bd2);border-radius:16px;padding:8px 8px 8px 14px;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+#savebar .note{flex:1;font-size:12px}
+#savebar button{padding:10px 18px;border-radius:12px;font-size:13px}
 
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:14px; }
-  .stat { background:var(--card); border:1px solid #14281f; border-radius:16px; padding:14px; }
-  .stat b { display:block; font-size:28px; color:var(--line); }
-  .stat span { color:var(--mute); font-size:13px; }
+/* ---- hero ---- */
+.hero{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,rgba(0,188,212,.16),rgba(41,121,255,.16));border:1px solid var(--bd2);border-radius:20px;padding:14px 16px;margin-bottom:12px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(41,121,255,.35),transparent 70%)}
+.heroart{width:54px;height:64px;flex:none;filter:drop-shadow(0 6px 16px rgba(41,121,255,.5));position:relative;z-index:1}
+.herotx{position:relative;z-index:1;display:flex;flex-direction:column}
+.herotx small{font-size:10px;letter-spacing:.3em;color:var(--a1)}
+.herotx b{font-size:20px;margin:2px 0}
+.herotx span{font-size:12.5px;color:var(--mute)}
 
-  .tablewrap { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; font-size:14px; }
-  th, td { text-align:left; padding:9px 8px; border-bottom:1px solid #14281f; vertical-align:top; }
-  th { color:var(--mute); font-weight:600; font-size:12px; text-transform:uppercase; }
-  .tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid #2a4a3c; color:var(--mute); }
-  .tag.bad { border-color:var(--bad); color:var(--bad); }
-  .tag.ok { border-color:#4dff9a; color:#4dff9a; }
-  .tag.warn { border-color:#ffb84d; color:#ffb84d; }
-  .tag.good { border-color:var(--line); color:var(--line); }
+/* ---- cards / accordions ---- */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px;max-width:100%;overflow:hidden}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:140px}
+details.acc{background:var(--card);border:1px solid var(--bd);border-radius:18px;margin-bottom:10px;overflow:hidden}
+details.acc[open]{border-color:var(--bd2);background:linear-gradient(180deg,var(--card2),var(--card))}
+details.acc>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;-webkit-user-select:none;user-select:none}
+details.acc>summary::-webkit-details-marker{display:none}
+.aic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;color:var(--a1);background:rgba(47,140,255,.12);border:1px solid rgba(47,140,255,.25)}
+.atx{flex:1;min-width:0;display:flex;flex-direction:column}
+.atx b{font-size:15px}
+.atx small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:4px}
+details.acc[open] .chev{transform:rotate(-135deg)}
+.accb{padding:2px 14px 16px}
+.accb>.card{background:none;border:0;padding:0;margin:0}
+.accb .ksec:first-child{border-top:0;margin-top:6px}
 
-  .item { border-bottom:1px solid #14281f; padding:10px 2px; }
-  .item .meta { font-size:12px; color:var(--mute); margin-bottom:4px; }
-  .item .txt { white-space:pre-wrap; word-break:break-word; }
-  .chatcard { cursor:pointer; }
-  .chatcard:hover { background:rgba(0,255,136,.06); }
+.switch{display:flex;align-items:flex-start;gap:12px;margin:0;padding:11px 0;border-bottom:1px solid var(--bd);font-size:14px;color:var(--txt);cursor:pointer}
+.switch:last-of-type{border-bottom:0}
+.switch input{flex:none;appearance:none;-webkit-appearance:none;width:46px;height:27px;border-radius:99px;background:#27313e;position:relative;cursor:pointer;transition:background .2s;margin:0;outline:none;border:0}
+.switch input:after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#cfd8e3;transition:transform .2s}
+.switch input:checked{background:linear-gradient(135deg,var(--a1),var(--a2))}
+.switch input:checked:after{transform:translateX(19px);background:#fff}
+.switch span{font-size:14px;color:var(--txt);line-height:1.35;padding-top:3px}
+.khead .switch{padding:0;border:0}
+.ksec{border-top:1px solid var(--bd);margin-top:16px;padding-top:12px}
+.khead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.khead b{font-size:14px}
+.krow2{display:flex;gap:8px;align-items:center;margin-top:8px}
+.krow2 input{flex:1;min-width:0}
+button.x{flex:none;width:42px;height:42px;padding:0;border-color:#5a2a30;color:var(--bad);font-size:17px;line-height:1}
+button.plus{width:100%;margin-top:10px;border-style:dashed}
+details.tk{border:1px solid var(--bd2);border-radius:14px;padding:10px 12px;margin-top:10px}
+details.tk summary{cursor:pointer;font-weight:700;font-size:14px}
+details.tk .switch{margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}
 
-  #modal { position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:20; display:flex; align-items:flex-end; justify-content:center; }
-  #modal .sheet { width:100%; max-width:760px; max-height:90vh; background:#050807; border:1px solid var(--line); border-radius:20px 20px 0 0; display:flex; flex-direction:column; }
-  #modal .head { display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid #14281f; gap:10px; }
-  #modal .body { overflow:auto; padding:14px; }
-  .bub { max-width:88%; margin:8px 0; padding:10px 14px; border-radius:16px; white-space:pre-wrap; word-break:break-word; font-size:15px; }
-  .bub.user { margin-left:auto; border:1px solid var(--line); }
-  .bub.model { background:#0d1512; border:1px solid #1d3329; }
-  .bub small a { color:var(--line); cursor:pointer; text-decoration:underline; }
-  .bub small { display:block; color:var(--mute); font-size:11px; margin-top:6px; }
+/* ---- stats ---- */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+@media(min-width:620px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--a1),var(--a2))}
+.stat b{display:block;font-size:26px;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mute);font-size:12px}
 
-  .switch { display:flex; align-items:center; gap:10px; }
-  .switch input { width:22px; height:22px; accent-color:var(--line); }
-  .chip { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:999px; padding:4px 6px 4px 12px; margin:4px 6px 0 0; font-size:13px; }
-  .chip button { padding:0 8px; border-width:1px; font-size:13px; }
-  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0 14px; }
-  .note { color:var(--mute); font-size:13px; line-height:1.5; }
-  .who { display:flex; align-items:center; gap:10px; min-width:200px; }
-  .av { width:38px; height:38px; border-radius:50%; border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--line); flex:none; box-shadow:0 0 8px rgba(0,255,136,.35) inset; }
-  #verify { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
-  #verify .box { width:100%; max-width:400px; text-align:center; }
-  #verify .box > * { margin-top:14px; }
+/* ---- segmented ---- */
+.seg{display:flex;gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:4px;margin-bottom:12px;position:sticky;top:calc(58px + env(safe-area-inset-top,0px));z-index:4}
+.seg button{flex:1;border:0;border-radius:10px;padding:9px 4px;font-size:12.5px;color:var(--mute)}
+.seg button.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
 
-  .fbcard { border-left:4px solid var(--line); }
-  .fbcard.dis { border-left-color:var(--bad); }
-  .fbcard .reason { font-size:16px; font-weight:700; margin:6px 0; word-break:break-word; white-space:pre-wrap; }
-  .fbcard details { margin-top:8px; }
-  .fbcard summary { cursor:pointer; color:var(--mute); font-size:13px; }
-  .fbcard .qa { white-space:pre-wrap; word-break:break-word; font-size:14px; margin-top:6px; padding:8px 10px; border-radius:10px; background:#050807; border:1px solid #14281f; }
+/* ---- users table as cards on phones ---- */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
+@media(max-width:700px){
+  #uBody{display:block}
+  #uBody tr{display:block;background:var(--card2);border:1px solid var(--bd);border-radius:16px;padding:12px;margin:10px 0}
+  #uBody td{display:block;border:0;padding:3px 0}
+  #uBody td:nth-child(2),#uBody td:nth-child(3){display:none}
+  #uBody td:nth-child(4):before{content:"Last seen: ";color:var(--mute)}
+  #uBody td:nth-child(5):before{content:"Questions: ";color:var(--mute)}
+  #uBody td:nth-child(6):before{content:"Today / limit: ";color:var(--mute)}
+  #uBody td:nth-child(7):before{content:"Status: ";color:var(--mute)}
+  #uBody td:last-child{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+  table thead{display:none}
+  table,tbody{display:block}
+}
+.tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid var(--bd2);color:var(--mute)}
+.tag.bad{border-color:var(--bad);color:var(--bad)}
+.tag.ok{border-color:var(--ok);color:var(--ok)}
+.tag.warn{border-color:var(--warn);color:var(--warn)}
+.tag.good{border-color:var(--line);color:var(--line)}
+.item{border-bottom:1px solid var(--bd);padding:10px 2px}
+.item .meta{font-size:12px;color:var(--mute);margin-bottom:4px}
+.item .txt{white-space:pre-wrap;word-break:break-word}
+.chatcard{cursor:pointer}
+.chatcard:hover{background:rgba(47,140,255,.06)}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;margin:4px 6px 0 0;font-size:13px}
+.chip button{padding:0 8px;border-width:1px;font-size:13px}
+
+/* ---- modal ---- */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+#modal .sheet{width:100%;max-width:760px;max-height:90vh;background:var(--bg2);border:1px solid var(--bd2);border-radius:22px 22px 0 0;display:flex;flex-direction:column}
+#modal .head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--bd);gap:10px}
+#modal .body{overflow:auto;padding:14px}
+.bub{max-width:88%;margin:8px 0;padding:10px 14px;border-radius:16px;white-space:pre-wrap;word-break:break-word;font-size:15px}
+.bub.user{margin-left:auto;border:1px solid var(--line)}
+.bub.model{background:var(--card2);border:1px solid var(--bd2)}
+.bub small a{color:var(--line);cursor:pointer;text-decoration:underline}
+.bub small{display:block;color:var(--mute);font-size:11px;margin-top:6px}
+.fbcard{border-left:4px solid var(--line)}
+.fbcard.dis{border-left-color:var(--bad)}
+.fbcard .reason{font-size:16px;font-weight:700;margin:6px 0;word-break:break-word;white-space:pre-wrap}
+.fbcard details{margin-top:8px}
+.fbcard summary{cursor:pointer;color:var(--mute);font-size:13px}
+.fbcard .qa{white-space:pre-wrap;word-break:break-word;font-size:14px;margin-top:6px;padding:8px 10px;border-radius:10px;background:#0a0d12;border:1px solid var(--bd)}
+@media(min-width:900px){#tabs{left:50%;transform:translateX(-50%);max-width:640px;border-radius:20px 20px 0 0;border:1px solid var(--bd)}#savebar{left:50%;transform:translateX(-50%);width:600px;right:auto}}
+
+.logo svg path:first-of-type,.heroart svg path:first-of-type{stroke-width:7}
+.logo svg path:nth-of-type(2),.heroart svg path:nth-of-type(2){opacity:.5}
 </style>
 </head>
 <body>
 
 <!-- ================= LOGIN ================= -->
 <div id="login">
+  <div class="loginbg"></div>
   <div class="box">
-    <h1 class="neon">ANKUSH AI</h1>
-    <div class="note">Admin Panel (sirf owner ke liye)</div>
-    <input id="em" type="email" placeholder="Admin email" autocomplete="username">
-    <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
-    <button id="btnEmail" style="width:100%">LOGIN</button>
-    <button id="btnReset" class="small">PASSWORD BHOOL GAYE?</button>
-    <div id="googleWrap">
-      <div class="note">ya (sirf browser mein)</div>
-      <button id="btnGoogle" style="width:100%;margin-top:8px">GOOGLE SE LOGIN</button>
-    </div>
+    <div class="emblem"><svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00BCD4"/><stop offset="1" stop-color="#2979FF"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><path d="M60 6 108 24v38c0 33-20 58-48 72C32 120 12 95 12 62V24z" fill="#0d1622" stroke="url(#g1)" stroke-width="3"/><path d="M60 16 98 30v32c0 27-16 47-38 59C38 109 22 89 22 62V30z" fill="url(#g1)" opacity=".16"/><path d="M60 6 108 24v38c0 33-20 58-48 72" fill="none" stroke="url(#g2)" stroke-width="2"/><circle cx="60" cy="58" r="14" fill="none" stroke="url(#g1)" stroke-width="4"/><path d="M60 72v26M60 86h10M60 96h7" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="60" cy="58" r="4" fill="#00BCD4"/><g stroke="#2979FF" stroke-width="1.5" opacity=".55" fill="none"><path d="M12 62H2M108 62h10M60 6V0"/><circle cx="2" cy="62" r="2.2" fill="#2979FF"/><circle cx="118" cy="62" r="2.2" fill="#2979FF"/></g></svg></div>
+    <h1>ADMIN ACCESS</h1>
+    <div class="sub">Authorised owner only</div>
+    <button id="btnGoogle" class="primary wide"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M21.35 11.1H12v2.9h5.35c-.5 2.4-2.5 3.9-5.35 3.9a6 6 0 1 1 0-12c1.5 0 2.8.5 3.8 1.4l2.1-2.1A9 9 0 1 0 12 21c5.2 0 8.7-3.6 8.7-8.8 0-.4 0-.8-.1-1.1z"/></svg>CONTINUE WITH GOOGLE</button>
+    <div class="or"><span>or</span></div>
+    <input id="em" type="email" placeholder="Email" autocomplete="off">
+    <input id="pw" type="password" placeholder="Password" autocomplete="off">
+    <button id="btnEmail" class="wide">SIGN IN</button>
     <div class="err" id="loginErr"></div>
-    <div class="note">Pehli baar: Firebase Console &gt; Authentication &gt; Users &gt; Add user se admin email aur password banao.</div>
   </div>
 </div>
 
 <!-- ================= EMAIL VERIFY ================= -->
 <div id="verify" class="hidden">
   <div class="box">
-    <h2 class="neon">EMAIL VERIFY KARO</h2>
-    <div class="note">Suraksha ke liye admin email verify hona zaroori hai. Ek baar verify karna hai.</div>
-    <button id="btnSendVerify" style="width:100%">VERIFICATION EMAIL BHEJO</button>
-    <button id="btnCheckVerify" style="width:100%">VERIFY KAR DIYA, CHECK KARO</button>
+    <div class="emblem small"><svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00BCD4"/><stop offset="1" stop-color="#2979FF"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><path d="M60 6 108 24v38c0 33-20 58-48 72C32 120 12 95 12 62V24z" fill="#0d1622" stroke="url(#g1)" stroke-width="3"/><path d="M60 16 98 30v32c0 27-16 47-38 59C38 109 22 89 22 62V30z" fill="url(#g1)" opacity=".16"/><path d="M60 6 108 24v38c0 33-20 58-48 72" fill="none" stroke="url(#g2)" stroke-width="2"/><circle cx="60" cy="58" r="14" fill="none" stroke="url(#g1)" stroke-width="4"/><path d="M60 72v26M60 86h10M60 96h7" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="60" cy="58" r="4" fill="#00BCD4"/><g stroke="#2979FF" stroke-width="1.5" opacity=".55" fill="none"><path d="M12 62H2M108 62h10M60 6V0"/><circle cx="2" cy="62" r="2.2" fill="#2979FF"/><circle cx="118" cy="62" r="2.2" fill="#2979FF"/></g></svg></div>
+    <h2>VERIFY EMAIL</h2>
+    <div class="note">For safety the admin email must be verified once.</div>
+    <button id="btnSendVerify" class="wide">SEND VERIFICATION EMAIL</button>
+    <button id="btnCheckVerify" class="wide">I VERIFIED, CHECK</button>
     <button id="btnOut2" class="small">LOGOUT</button>
     <div class="note" id="verMsg"></div>
   </div>
@@ -144,226 +222,143 @@
 <!-- ================= APP ================= -->
 <div id="app" class="hidden">
   <header>
-    <h2 class="neon">ANKUSH AI ADMIN</h2>
-    <div class="row"><span class="note" id="who"></span><button class="small" id="btnOut">LOGOUT</button></div>
+    <div class="logo"><svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00BCD4"/><stop offset="1" stop-color="#2979FF"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><path d="M60 6 108 24v38c0 33-20 58-48 72C32 120 12 95 12 62V24z" fill="#0d1622" stroke="url(#g1)" stroke-width="3"/><path d="M60 16 98 30v32c0 27-16 47-38 59C38 109 22 89 22 62V30z" fill="url(#g1)" opacity=".16"/><path d="M60 6 108 24v38c0 33-20 58-48 72" fill="none" stroke="url(#g2)" stroke-width="2"/><circle cx="60" cy="58" r="14" fill="none" stroke="url(#g1)" stroke-width="4"/><path d="M60 72v26M60 86h10M60 96h7" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="60" cy="58" r="4" fill="#00BCD4"/><g stroke="#2979FF" stroke-width="1.5" opacity=".55" fill="none"><path d="M12 62H2M108 62h10M60 6V0"/><circle cx="2" cy="62" r="2.2" fill="#2979FF"/><circle cx="118" cy="62" r="2.2" fill="#2979FF"/></g></svg></div>
+    <div class="ttl"><small>CONTROL ROOM</small><b id="pageTitle">Home</b></div>
+    <button class="small" id="btnOut">LOGOUT</button>
   </header>
-  <nav id="tabs">
-    <button data-t="dash" class="on">Dashboard</button>
-    <button data-t="users">Users</button>
-    <button data-t="fb">Feedback</button>
-    <button data-t="err">Errors</button>
-    <button data-t="mdl">Models</button>
-    <button data-t="abuse">Abuse</button>
-    <button data-t="ctrl">Controls</button>
-    <button data-t="upd">Update</button>
-    <button data-t="exp">Export</button>
-  </nav>
+  <div class="wholine"><span class="note" id="who"></span></div>
 
   <main>
     <div id="permBanner" class="card hidden" style="border-color:var(--bad)">
-      <b class="err">Permission nahi mili: aap abhi admin nahi pehchane gaye</b>
-      <div class="note" style="margin-top:8px">Ek baar ye karo: Firebase Console &gt; Realtime Database &gt; <b>Data</b> tab &gt; sabse upar wale naam par <b>+</b> dabao &gt; Name: <b>admins</b>, phir uske andar <b>+</b> dabao &gt; Name: <b>aapki UID</b> (neeche), Value: <b>true</b> &gt; Add. Phir ye page dobara kholo.</div>
-      <div class="note" style="margin-top:8px">Aapki UID (dabakar chuno aur copy karo):</div>
+      <b class="err">Permission denied: you are not recognised as admin yet</b>
+      <div class="note" style="margin-top:8px">Do this once: Firebase Console &gt; Realtime Database &gt; <b>Data</b> &gt; press <b>+</b> on the top name &gt; Name: <b>admins</b>, then <b>+</b> inside it &gt; Name: <b>your UID</b> (below), Value: <b>true</b> &gt; Add. Then reload this page.</div>
       <div class="uid" id="permUid" style="font-size:15px;color:var(--line)"></div>
       <div class="note" id="permWhy" style="margin-top:6px"></div>
     </div>
-    <!-- Dashboard -->
-    <section id="t-dash">
-      <div class="stats">
-        <div class="stat"><b id="sUsers">-</b><span>Total users (email)</span></div>
-        <div class="stat"><b id="sQ">-</b><span>Total sawal</span></div>
-        <div class="stat"><b id="sActive">-</b><span>Aaj active (24 ghante)</span></div>
+
+    <section id="t-dash"><div class="hero"><div class="heroart"><svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00BCD4"/><stop offset="1" stop-color="#2979FF"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><path d="M60 6 108 24v38c0 33-20 58-48 72C32 120 12 95 12 62V24z" fill="#0d1622" stroke="url(#g1)" stroke-width="3"/><path d="M60 16 98 30v32c0 27-16 47-38 59C38 109 22 89 22 62V30z" fill="url(#g1)" opacity=".16"/><path d="M60 6 108 24v38c0 33-20 58-48 72" fill="none" stroke="url(#g2)" stroke-width="2"/><circle cx="60" cy="58" r="14" fill="none" stroke="url(#g1)" stroke-width="4"/><path d="M60 72v26M60 86h10M60 96h7" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="60" cy="58" r="4" fill="#00BCD4"/><g stroke="#2979FF" stroke-width="1.5" opacity=".55" fill="none"><path d="M12 62H2M108 62h10M60 6V0"/><circle cx="2" cy="62" r="2.2" fill="#2979FF"/><circle cx="118" cy="62" r="2.2" fill="#2979FF"/></g></svg></div><div class="herotx"><small>CONTROL ROOM</small><b>Welcome back</b><span>Everything about your app, in one place.</span></div></div><div class="stats">
+        <div class="stat"><b id="sUsers">-</b><span>Total users</span></div>
+        <div class="stat"><b id="sQ">-</b><span>Total questions</span></div>
+        <div class="stat"><b id="sActive">-</b><span>Active today (24h)</span></div>
         <div class="stat"><b id="sBlocked">-</b><span>Blocked</span></div>
         <div class="stat"><b id="sLike">-</b><span>Like</span></div>
         <div class="stat"><b id="sDislike" style="color:var(--bad)">-</b><span>Dislike</span></div>
       </div>
-      <div class="card"><h3>Privacy</h3><div class="note" style="margin-top:6px">Users ki chat ka backup (naye phone par history wapas laane ke liye) taale mein rakha jaata hai: yahan nahi dikhta aur Firebase mein bhi bekaar akshar dikhte hain. Sirf jab koi malik ko gaali deta hai, tab gaali wala sandesh aur usse pehle ke 2 sandesh "Abuse" tab mein saboot ke roop mein aate hain. Har user ka sirf aakhri baar kab aaya aur app kitni der khula, ye dikhta hai.</div></div>
-    </section>
-
-    <!-- Users -->
-    <section id="t-users" class="hidden">
-      <div class="card"><div class="row" style="justify-content:space-between"><div class="grow"><b>Sabko sandesh (popup)</b><div class="note">Heading, message aur buttons (OK / Cancel+OK / Update) khud likho. Ek user ko bhejna ho to uske saamne Message dabao.</div></div><button id="btnMsgAll">SANDESH BHEJO</button></div></div>
-      <div class="card" id="limitBar">
-        <div class="row" style="justify-content:space-between">
-          <div class="grow"><b>Roz ki sawal limit (sab par)</b><div class="note" id="limitState">-</div></div>
-          <div class="row"><button id="btnLimitToggle">-</button><button class="small" id="btnLimitSet">LIMIT BADLO</button></div>
-        </div>
-        <div class="note" style="margin-top:8px">Limit server par ginti jaati hai, isliye app uninstall ya data clear karne se nahi hatti. Kisi ek user par alag limit ya "koi limit nahi" lagane ke liye uske saamne <b>Control</b> dabao. Din raat 12 baje (India samay) se badalta hai.</div>
-      </div>
-      <div class="card">
-        <input id="uSearch" type="search" placeholder="Email dhoondho...">
+<details class="acc" open><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h6"/></svg></span><span class="atx"><b>Server health</b><small>Check the worker, speed test, latest logins</small></span><span class="chev"></span></summary><div class="accb">
+        <div class="note">Is the Worker alive? Press CHECK. Whenever someone asks a question, the Worker writes a "still alive" mark here every 20 seconds.</div>
+        <div class="note" id="wkState">Not checked yet.</div>
+        <button class="small" id="btnWk" type="button" style="margin-top:6px">CHECK</button> <button class="small" id="btnSpeed" type="button" style="margin-top:6px">SPEED TEST</button>
+        <div class="note" id="spState"></div>
+        <div class="ksec"><div class="khead"><b>Recent logins</b></div>
+        <div class="note">Every new login or app open appears here at the top. With this page open you also get a yellow banner and a vibration.</div>
+        <div id="loginList"></div></div></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/></svg></span><span class="atx"><b>Privacy note</b><small>What the admin can and cannot see</small></span><span class="chev"></span></summary><div class="accb"><div class="note" style="margin-top:6px">Users ki chat ka backup (naye phone par history wapas laane ke liye) taale mein rakha jaata hai: yahan nahi dikhta aur Firebase mein bhi bekaar akshar dikhte hain. Sirf jab koi malik ko gaali deta hai, tab gaali wala sandesh aur usse pehle ke 2 sandesh "Abuse" tab mein saboot ke roop mein aate hain. Har user ka sirf aakhri baar kab aaya aur app kitni der khula, ye dikhta hai.</div></div></details></section>
+    <section id="t-users" class="hidden"><div class="card"><div class="row" style="justify-content:space-between"><div class="grow"><b>Message to everyone</b><div class="note">Write the heading, message and buttons. To message one user, use Message next to that user.</div></div><button id="btnMsgAll">SEND MESSAGE</button></div></div>
+<details class="acc" open><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/></svg></span><span class="atx"><b>All users</b><small>Search, message, block, control one by one</small></span><span class="chev"></span></summary><div class="accb"><div>
+        <input id="uSearch" type="search" placeholder="Search email...">
         <div class="tablewrap" style="margin-top:10px">
           <table>
-            <thead><tr><th>Email</th><th>Device</th><th>Pehli baar</th><th>Aakhri baar</th><th>Sawal</th><th>Aaj / Limit</th><th>Status</th><th></th></tr></thead>
+            <thead><tr><th>Email</th><th>Device</th><th>First seen</th><th>Last seen</th><th>Questions</th><th>Today / Limit</th><th>Status</th><th></th></tr></thead>
             <tbody id="uBody"></tbody>
           </table>
         </div>
-      </div>
-    </section>
-
-    <!-- Feedback (like / dislike) -->
-    <section id="t-fb" class="hidden">
-      <div class="card">
+      </div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/></svg></span><span class="atx"><b>Blocked emails</b><small>Block or unblock by email</small></span><span class="chev"></span></summary><div class="accb">
+        <div class="row" style="margin-top:8px">
+          <input class="grow" id="blkEmail" type="email" placeholder="email@gmail.com">
+          <button id="btnBlock" class="small bad">BLOCK</button>
+        </div>
+        <div id="blkList" style="margin-top:8px"></div></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/></svg></span><span class="atx"><b>Locked users</b><small>Users locked for abusing the owner</small></span><span class="chev"></span></summary><div class="accb">
+        <div class="note">Jise app ne ban kiya wo yahan dikhega: kitne din ka ban, kab khatam hoga, aur uska maafi / admin ko bheja sandesh. Aap kabhi bhi ban hata sakte ho. Haath se ban sirf pakke (verified) Google login wale par chalta hai.</div>
+        <div class="row" style="margin-top:8px"><input class="grow" id="lockEmail" type="email" placeholder="email@gmail.com"><select id="lockDur" style="width:auto"><option value="7">7 din</option><option value="30">30 din</option><option value="0">Permanent</option></select><button id="btnLock" class="small bad">BAN KARO</button></div>
+        <div id="lockList" style="margin-top:10px"></div></div></details></section>
+    <section id="t-ctrl" class="hidden"><details class="acc" open><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>App status and texts</b><small>On / off, name, maintenance, announcement</small></span><span class="chev"></span></summary><div class="accb"><label class="switch"><input type="checkbox" id="cfgEnabled"><span>App is ON (turn off = every user sees the maintenance screen)</span></label><label>AI name shown in the app</label><input id="cfgAiName" type="text" placeholder="Ankush AI"><label>Maintenance message</label><input id="cfgMaint" type="text" placeholder="App is down for a while. Please come back soon."><label>Announcement bar (empty = none)</label><textarea id="cfgAnn" placeholder="A new update is out..."></textarea><label>Contact link for banned users (empty = no button)</label><input id="cfgContact" type="text" placeholder="https://t.me/..."></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>Feature switches</b><small>Attachments, voice, live, mic, photo, login</small></span><span class="chev"></span></summary><div class="accb"><label class="switch"><input type="checkbox" id="cfgAttach"><span>Attachments (+ button)</span></label><label class="switch"><input type="checkbox" id="cfgVoice"><span>Voice: speaker and mic</span></label><label class="switch"><input type="checkbox" id="cfgLiveA"><span>Live voice chat</span></label><label class="switch"><input type="checkbox" id="cfgMicA"><span>Mic typing (speech to text)</span></label><label class="switch"><input type="checkbox" id="cfgEditA"><span>Photo create / edit</span></label><label class="switch"><input type="checkbox" id="cfgReqVer"><span>Only verified Google login (blocks fake emails)</span></label><div class="row" style="margin-top:14px"><button id="btnForce" class="small bad">LOG EVERYONE OUT</button></div></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>Limits</b><small>Daily question limit for users</small></span><span class="chev"></span></summary><div class="accb"><div class="card" id="limitBar">
         <div class="row" style="justify-content:space-between">
-          <h3>Like / Dislike</h3>
-          <div class="row" id="fbFilter">
-            <button class="small on" data-f="all">Sab</button>
-            <button class="small" data-f="like">Like</button>
-            <button class="small bad" data-f="dislike">Dislike</button>
-          </div>
+          <div class="grow"><b>Roz ki sawal limit (sab par)</b><div class="note" id="limitState">-</div></div>
+          <div class="row"><button id="btnLimitToggle">-</button><button class="small" id="btnLimitSet">CHANGE LIMIT</button></div>
         </div>
-        <div class="note" style="margin-top:6px">Kisne dabaya, kya kaaran diya, aur kis sawal-jawab par. Sabse naye sabse upar (aakhri 300).</div>
+        <div class="note" style="margin-top:8px">Limit server par ginti jaati hai, isliye app uninstall ya data clear karne se nahi hatti. Kisi ek user par alag limit ya "koi limit nahi" lagane ke liye uske saamne <b>Control</b> dabao. Din raat 12 baje (India samay) se badalta hai.</div>
       </div>
-      <div id="fbList"></div>
-    </section>
-
-    <!-- Errors (app ki galtiyan: sirf admin ko dikhti hain) -->
-    <section id="t-err" class="hidden">
-      <div class="card">
-        <div class="row" style="justify-content:space-between"><b>App ki galtiyan</b>
-          <button class="small bad" id="errClear">SAB HATAO</button></div>
-        <div class="note" style="margin-top:6px">Users ke phone se aayi takneeki galtiyan (sirf aap yahan dekh sakte ho). Sabse nayi sabse upar, aakhri 150.</div>
-      </div>
-      <div id="errList"></div>
-    </section>
-
-    <!-- Models -->
-    <section id="t-mdl" class="hidden">
-      <div class="card">
-        <b>MODEL ANALYSIS</b>
-        <div class="note" style="margin-top:6px">Har model ka asli haal (users ke phone se aaya, koi chat / key nahi). Net dheema hone par model ko doshi nahi maana jaata. Aapka manual DISABLE kabhi apne-aap nahi hatta.</div>
-      </div>
-      <div id="mdlBody"></div>
-      <div class="card" style="margin-top:14px">
-        <div class="row" style="justify-content:space-between"><b>PERFORMANCE (aakhri 100 jawab)</b>
-          <button class="small bad" id="perfClear">SAB HATAO</button></div>
-        <div class="note" style="margin-top:6px">Samay milliseconds (ms) mein. CONN = server se connection, HDR = pehla reply-byte, FIRST = pehla shabd, TOTAL = poora jawab. CAT: OK / NETWORK / MODEL / UNKNOWN.</div>
-      </div>
-      <div id="perfList"></div>
-    </section>
-
-    <!-- Abuse -->
-    <section id="t-abuse" class="hidden">
-      <div class="card">
-        <div class="row" style="justify-content:space-between"><b>Gaali ki report</b></div>
-        <div class="note" style="margin-top:6px">Jisne malik ko gaali di: kitni baar (n), kya likha, kab. Seedhi sidhi: 1st baar (n=1) <b>salah</b>, 2nd baar (n=2) <b>notice</b>, 3rd baar (n=3) <b>7 din ban</b>, 4th baar (n=4) <b>30 din ban</b>, 5th baar (n=5) <b>PERMANENT</b>. Ban ID par lagta hai (phone par nahi), isliye app delete karne se nahi hatta. Ban Controls &gt; Locked users mein dikhega, wahin se hata sakte ho. "RESET" dabane par ginti 0 ho jaati hai (ban nahi hatta).</div>
-      </div>
-      <div id="abuseList"></div>
-    </section>
-
-    <!-- Controls -->
-    <section id="t-ctrl" class="hidden">
-      <div class="card">
-        <h3>App control</h3>
-        <label class="switch"><input type="checkbox" id="cfgEnabled"> App chalu hai (band karne par sabko maintenance screen dikhegi)</label>
-        <label>AI ka naam (app mein jahan bhi dikhta hai, khaali = Ankush AI)</label>
-        <input id="cfgAiName" type="text" placeholder="Ankush AI">
-        <label>Maintenance message</label>
-        <input id="cfgMaint" type="text" placeholder="App abhi band hai. Thodi der baad aao.">
-        <label>Announcement (sabko upar ek bar mein dikhega, khaali = koi nahi)</label>
-        <textarea id="cfgAnn" placeholder="Naya update aa gaya hai..."></textarea>
-        <label>AI ke liye extra niyam (PRIVATE: sirf aap padh sakte ho; proxy chalu ho to sirf server AI tak pahunchata hai)</label>
-        <textarea id="cfgExtra" placeholder="Jaise: Hamesha chhote jawab do."></textarea>
+<div class="grid2"><div><label>Questions per user per day</label><input id="cfgLimit" type="number" min="0" placeholder="e.g. 20"></div><div><label class="switch" style="margin-top:34px"><input type="checkbox" id="cfgLimitOn"><span>Limit ON for everyone</span></label></div><div><label>Reopen after (hours; empty / 0 = daily at 12 am IST)</label><input id="cfgLimitHours" type="number" min="0" max="720" placeholder="e.g. 5"></div></div><label>Message when the limit is reached (empty = app default)</label><input id="cfgLimitMsg" type="text" placeholder="Today's limit is over. Come back tomorrow."></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>Timer and pause</b><small>Pause the app, daily minutes</small></span><span class="chev"></span></summary><div class="accb"><label>Pause the app for everyone</label><select id="cfgPauseSel"><option value="keep">Jaise hai waise rakho</option><option value="off">Pause hatao (chalne do)</option><option value="15">15 minute ke liye roko</option><option value="30">30 minute ke liye roko</option><option value="60">1 ghante ke liye roko</option><option value="180">3 ghante ke liye roko</option><option value="720">12 ghante ke liye roko</option><option value="1440">1 din ke liye roko</option><option value="10080">7 din ke liye roko</option></select><div class="note" id="cfgPauseNow"></div><label>Minutes the app may run per day (empty = no limit)</label><input id="cfgDailyMin" type="number" min="1" max="1440" placeholder="e.g. 60"><label>Message shown during a pause (empty = default)</label><input id="cfgPauseMsg" type="text" maxlength="190"></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/></svg></span><span class="atx"><b>Owner identity</b><small>Which email is the owner</small></span><span class="chev"></span></summary><div class="accb">
+        <div class="note">AI isi se pehchanta hai ki kaun malik hai. Email app ya database mein seedha nahi rakha jaata, sirf uska SHA-256 hash save hota hai, isliye koi nahi padh sakta. Malik wahi maana jayega jo is email se pakke (verified) Google login se aaya ho.</div>
+        <label>Malik ka email</label>
+        <input id="cfgOwnerEmail" type="text" placeholder="email@gmail.com" autocomplete="off">
+        <div class="note" id="ownerHashState" style="margin-top:6px"></div>
+        <div class="row" style="margin-top:8px"><button class="small bad" id="btnOwnerClear">REMOVE OWNER EMAIL</button></div></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/></svg></span><span class="atx"><b>About the owner</b><small>What the AI tells about you</small></span><span class="chev"></span></summary><div class="accb">
         <div class="grid2">
-          <div><label>Har user ke liye roz ke sawal ki limit</label><input id="cfgLimit" type="number" min="0" placeholder="jaise 20"></div>
-          <div><label class="switch" style="margin-top:34px"><input type="checkbox" id="cfgLimitOn"> Sab par limit ON</label></div>
-          <div><label>Limit poori hone par kitne ghante baad khule (pehle sawal se ginti shuru; khaali ya 0 = roz raat 12 baje, India samay). Jaise 5, 10, 12</label><input id="cfgLimitHours" type="number" min="0" max="720" placeholder="jaise 5"></div>
-          <div><label>Minimum app version code (isse purane ko update karna padega, 0 = koi nahi)</label><input id="cfgMinV" type="number" min="0" placeholder="0"></div>
-          <div><label>Naya version code (isse purane ko "Update available" ek baar poochta hai, zabardasti nahi)</label><input id="cfgLatestV" type="number" min="0" placeholder="0"></div>
+          <div><label>Poora naam</label><input id="p_name" type="text"></div>
+          <div><label>Online naam</label><input id="p_online" type="text"></div>
+          <div><label>Kahan rehte ho</label><input id="p_location" type="text"></div>
+          <div><label>YouTube (naam + link)</label><input id="p_youtube" type="text"></div>
+          <div><label>Telegram (username + link)</label><input id="p_telegram" type="text"></div>
         </div>
-        <label>Limit poori hone par user ko ye message dikhe (khaali = app ka apna message)</label>
-        <input id="cfgLimitMsg" type="text" placeholder="Aaj ki limit poori ho gayi. Kal aao.">
-        <label>Admin se sampark ka link (ban wale user ko "CONTACT ADMIN" button par khulega, jaise Telegram link; khaali = button nahi)</label>
-        <input id="cfgContact" type="text" placeholder="https://t.me/...">
-        <label>Update ka link (Play Store ya download link)</label>
-        <input id="cfgUpd" type="text" placeholder="https://...">
-        <label class="switch"><input type="checkbox" id="cfgAttach"> Attachments (+ button) chalu</label>
-        <label class="switch"><input type="checkbox" id="cfgVoice"> Voice (mic aur bolna) chalu</label>
-        <label class="switch"><input type="checkbox" id="cfgLiveA"> Live awaaz-chat chalu (band karo to sabke liye band)</label>
-        <label class="switch"><input type="checkbox" id="cfgMicA"> Mic (bolkar likhna) chalu</label>
-        <label class="switch"><input type="checkbox" id="cfgEditA"> Photo banana / edit chalu (app ka editor bhi)</label>
-        <label>TIMER: sabke liye app kuch der roko</label><select id="cfgPauseSel"><option value="keep">Jaise hai waise rakho</option><option value="off">Pause hatao (chalne do)</option><option value="15">15 minute ke liye roko</option><option value="30">30 minute ke liye roko</option><option value="60">1 ghante ke liye roko</option><option value="180">3 ghante ke liye roko</option><option value="720">12 ghante ke liye roko</option><option value="1440">1 din ke liye roko</option><option value="10080">7 din ke liye roko</option></select>
-        <div class="note" id="cfgPauseNow"></div>
-        <label>TIMER: roz ke kitne minute app chale (khaali = koi seema nahi)</label><input id="cfgDailyMin" type="number" min="1" max="1440" placeholder="jaise 60">
-        <label>Timer ke time user ko dikhne wala sandesh (khaali = default)</label><input id="cfgPauseMsg" type="text" maxlength="190">
-        <label class="switch"><input type="checkbox" id="cfgReqVer"> Sirf pakka (verified) Google login chalega, nakli email band</label>
-        <div class="row" style="margin-top:12px"><button id="btnForce" class="small bad">SABKO LOGOUT KARAO</button></div>
-        <label>CHAT MODEL (only FREE models are listed; paid/Pro are not possible)</label>
-        <select id="cfgModels"><option value="">AUTO (app picks latest free, falls back by itself)</option><option value="gemini-4-hydrogen">gemini-4-hydrogen (newest)</option><option value="gemini-3.8-flash">gemini-3.8-flash</option><option value="gemini-3.6-flash">gemini-3.6-flash</option><option value="gemini-3.5-flash">gemini-3.5-flash</option><option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option><option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option><option value="gemini-3-flash-preview">gemini-3-flash-preview</option></select>
-        <label>Live awaaz ka model (khaali = app wala)</label>
-        <select id="cfgLiveModel"><option value="">AUTO</option><option value="gemini-3.1-flash-live-preview">gemini-3.1-flash-live-preview</option><option value="gemini-2.5-flash-native-audio-preview-12-2025">gemini-2.5-flash-native-audio-preview-12-2025</option></select>
-        <label>Live awaaz ka naam (khaali = Charon)</label>
-        <input id="cfgLiveVoice" type="text" autocomplete="off" name="x_cfgLiveVoice" placeholder="Charon">
-        <label>Proxy (apna free Worker) ka address: bharte hi keys phone tak pahunchna band, sab kuch server se (khaali = seedha)</label>
-        <input id="cfgProxy" type="text" placeholder="https://ankush-ai.xxxx.workers.dev" autocomplete="off">
-        <label>Backup AI: API address (khaali chhodo to key se apne aap pata chalega: OpenRouter, Groq, Cerebras, DeepSeek, OpenAI)</label>
-        <input id="cfgAltBase" type="text" placeholder="https://openrouter.ai/api/v1" autocomplete="off">
-        <label>Backup AI: model ka naam (khaali = key se apne aap; OpenRouter ke liye qwen/qwen3-coder:free)</label>
-        <input id="cfgAltModel" type="text" placeholder="deepseek/deepseek-chat-v3.1:free" autocomplete="off">
-
-      </div>
-
-      <div class="card kcard">
-        <h3>API KEYS</h3>
-        <div class="note">Sirf aap dekh/badal sakte ho. Ek baar SAVE karne ke baad keys yahan har baar apne aap bhari milengi, dobara copy nahi karni. Key se provider apne aap pehchana jaata hai (AQ. = Gemini, sk-or- = OpenRouter, gsk_ = Groq, csk- = Cerebras, sk- = DeepSeek/OpenAI).</div>
+        <label>Skills aur ruchi</label><textarea id="p_skills"></textarea>
+        <label>Goals</label><textarea id="p_goals"></textarea>
+        <label>Motto</label><input id="p_motto" type="text">
+        <label>Kahani</label><textarea id="p_story"></textarea>
+        <label>Aur kuch jaankari (khuli likhai, jo marzi likho)</label><textarea id="p_extra"></textarea>
+        <div class="row" style="margin-top:12px"><button id="btnBuild" class="small">PREVIEW TEXT</button><button id="btnDefault" class="small">PURANI JAANKARI "AUR KUCH" MEIN DAALO</button></div>
+        <div class="note">Email yahan mat likho. Likhoge bhi to app use hata deta hai aur AI kabhi email nahi batayega.</div>
+        <label>AI ko ye text jata hai (SAVE par apne aap banta hai)</label>
+        <textarea id="cfgOwner" readonly style="min-height:140px"></textarea></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9.5 12h5M12 9.5v5"/></svg></span><span class="atx"><b>AI brain</b><small>Teach the AI new facts</small></span><span class="chev"></span></summary><div class="accb">
+        <div class="note">Jo yahan likhoge AI use sach maanega aur jawab mein kaam lega (taaza 3500 akshar tak). Aap chat mein bhi bol sakte ho: "yaad rakho ...".</div>
+        <textarea id="brainNew" placeholder="Jaise: Meri YouTube series ka naam Hack Lab hai."></textarea>
+        <div class="row" style="margin-top:8px"><button id="btnBrainAdd" class="small">TEACH</button></div>
+        <div id="brainList" style="margin-top:10px"></div></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9.5 12h5M12 9.5v5"/></svg></span><span class="atx"><b>Private AI rules</b><small>Hidden instructions for the AI</small></span><span class="chev"></span></summary><div class="accb"><label>Private extra rules for the AI (only you can read them)</label><textarea id="cfgExtra" placeholder="e.g. Always keep answers short."></textarea></div></details><div hidden aria-hidden="true"><input id="cfgMinV" type="number"><input id="cfgLatestV" type="number"><input id="cfgUpd" type="text"></div></section>
+    <section id="t-ai" class="hidden"><details class="acc" open id="kcard"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9.5 12h5M12 9.5v5"/></svg></span><span class="atx"><b>API keys</b><small>Main, backup, speaker, mic, task keys</small></span><span class="chev"></span></summary><div class="accb">
+        <div class="note">Only you can see and change these. After one SAVE the keys are filled in here every time. Key se provider apne aap pehchana jaata hai (AQ. = Gemini, sk-or- = OpenRouter, gsk_ = Groq, csk- = Cerebras, sk- = DeepSeek/OpenAI).</div>
 
         <div class="ksec">
-          <div class="khead"><b>1. MUKHYA API</b><label class="switch"><input type="checkbox" id="cfgMainOn" checked><span>ON</span></label></div>
-          <div class="note">Sabse pehle yahi chalegi. OFF karoge to seedha backup se chalega.</div>
+          <div class="khead"><b>1. MAIN API</b><label class="switch"><input type="checkbox" id="cfgMainOn" checked><span>ON</span></label></div>
+          <div class="note">Runs first. OFF = go straight to the backups.</div>
           <div class="krow2"><input class="kin" data-k="apiKey" type="password" autocomplete="off" placeholder="AQ.Ab8..."><button class="x" type="button" data-delkey="apiKey" title="hatao">&#10005;</button></div>
         </div>
 
         <div class="ksec">
-          <div class="khead"><b>2. BACKUP API (jawab ke liye)</b></div>
-          <div class="note">Mukhya thake ya band ho to ye line se chalengi. "+" dabao to ek aur dabba judega, &#10005; dabao to wo hat jaayegi.</div>
+          <div class="khead"><b>2. BACKUP API (for answers)</b></div>
+          <div class="note">If the main one is tired or off, these run in order. "+" dabao to ek aur dabba judega, &#10005; dabao to wo hat jaayegi.</div>
           <div id="bkList"></div>
-          <button class="plus" id="btnBkAdd" type="button">+ ek aur BACKUP</button>
+          <button class="plus" id="btnBkAdd" type="button">+ add another BACKUP</button>
         </div>
 
         <div class="ksec">
-          <div class="khead"><b>AWAAZ SUNANE (speaker) KE LIYE ALAG KEYS</b></div>
+          <div class="khead"><b>SPEAKER (voice) KEYS</b></div>
           <div class="note">Jawab ke neeche speaker dabane par Gemini ki awaaz in keys se banti hai (alag Google account / project ki free keys). Ek thak jaye to agli chalegi; sab thak jayen to normal keys, phir phone ki awaaz. Khaali chhodo to normal keys hi chalengi.</div>
           <div id="vkList"></div>
-          <button class="plus" id="btnVkAdd" type="button">+ ek aur AWAAZ key</button>
+          <button class="plus" id="btnVkAdd" type="button">+ add another VOICE key</button>
         </div>
 
         <div class="ksec">
-          <div class="khead"><b>BOLKAR LIKHNE (mic / STT) KE LIYE ALAG KEYS</b></div>
+          <div class="khead"><b>MIC (speech to text) KEYS</b></div>
           <div class="note">Mic dabakar bolne par likhai in keys se hoti hai. Ek ka limit poora ho to agli chalegi; sab thak jayen to normal (jawab wali) keys. Khaali chhodo to normal keys hi chalengi.</div>
           <div id="skList"></div>
-          <button class="plus" id="btnSkAdd" type="button">+ ek aur MIC (STT) key</button>
+          <button class="plus" id="btnSkAdd" type="button">+ add another MIC key</button>
         </div>
 
         <div class="ksec">
-          <div class="khead"><b>3. ALAG ALAG KAAM KE LIYE ALAG API</b><label class="switch"><input type="checkbox" id="cfgTaskOn"><span>ON</span></label></div>
+          <div class="khead"><b>3. SEPARATE API PER TASK</b><label class="switch"><input type="checkbox" id="cfgTaskOn"><span>ON</span></label></div>
           <div class="note">Abhi OFF rakho. ON karoge to neeche coding, photo aur live ke dabbe khulenge. Jis kaam ka tick ON ho aur key bhari ho, wahi key us kaam mein chalegi; warna upar wali normal keys hi chalengi.</div>
           <div id="taskBody" class="hidden">
             <details class="tk"><summary>CODING / APP / GAME</summary>
               <div class="note">OpenRouter, Groq, Cerebras, DeepSeek ya OpenAI ki key (Gemini nahi).</div>
-              <label class="switch"><input type="checkbox" id="cfgCodeOn"><span>Coding ke liye alag API use karo</span></label>
+              <label class="switch"><input type="checkbox" id="cfgCodeOn"><span>Use a separate API for coding</span></label>
               <div class="krow2 kbox hidden" id="kbox_codeKey"><input class="kin" data-k="codeKey" type="password" autocomplete="off" placeholder="sk-or-... / sk-..."><button class="x" type="button" data-delkey="codeKey" title="hatao">&#10005;</button></div>
             </details>
-            <details class="tk"><summary>PHOTO banana / edit karna</summary>
+            <details class="tk"><summary>PHOTO create / edit</summary>
               <div class="note">Gemini key (alag project ki). OFF ya khaali ho to AI bolega ki photo banana/edit abhi uplabdh nahi, baaki normal chat chalti rahegi.</div>
-              <label class="switch"><input type="checkbox" id="cfgImageOn"><span>Photo ke liye alag API use karo</span></label>
+              <label class="switch"><input type="checkbox" id="cfgImageOn"><span>Use a separate API for photos</span></label>
               <div class="krow2 kbox hidden" id="kbox_imageKey"><input class="kin" data-k="imageKey" type="password" autocomplete="off" placeholder="AQ.Ab8..."><button class="x" type="button" data-delkey="imageKey" title="hatao">&#10005;</button></div>
             </details>
-            <details class="tk"><summary>LIVE AWAAZ (orb)</summary>
+            <details class="tk"><summary>LIVE VOICE (orb)</summary>
               <div class="note">Gemini key (alag project ki).</div>
-              <label class="switch"><input type="checkbox" id="cfgLiveOn"><span>Live awaaz ke liye alag API use karo</span></label>
+              <label class="switch"><input type="checkbox" id="cfgLiveOn"><span>Use a separate API for live voice</span></label>
               <div class="krow2 kbox hidden" id="kbox_liveKey"><input class="kin" data-k="liveKey" type="password" autocomplete="off" placeholder="AQ.Ab8..."><button class="x" type="button" data-delkey="liveKey" title="hatao">&#10005;</button></div>
             </details>
           </div>
         </div>
 
-        <button id="btnSaveKeys" style="width:100%;margin-top:6px">KEYS SAVE KARO</button>
-        <label class="switch" style="margin-top:12px"><input type="checkbox" id="showKeys"><span>keys dikhao</span></label>
-        <button class="small bad" id="btnDelAll" style="margin-top:10px">SAB KEYS HATAO</button>
-        <div class="note" id="keyState"></div>
-      </div>
-
-      <div class="card" id="ttsCard">
-        <h3>VOICE (speaker) API</h3>
+        <button id="btnSaveKeys" style="width:100%;margin-top:6px">SAVE KEYS</button>
+        <label class="switch" style="margin-top:12px"><input type="checkbox" id="showKeys"><span>Show keys</span></label>
+        <button class="small bad" id="btnDelAll" style="margin-top:10px">DELETE ALL KEYS</button>
+        <div class="note" id="keyState"></div></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9.5 12h5M12 9.5v5"/></svg></span><span class="atx"><b>Models and server</b><small>Free models only, proxy, backup AI</small></span><span class="chev"></span></summary><div class="accb"><label>Chat model (only FREE models are listed)</label><select id="cfgModels"><option value="">AUTO (app picks latest free, falls back by itself)</option><option value="gemini-4-hydrogen">gemini-4-hydrogen (newest)</option><option value="gemini-3.8-flash">gemini-3.8-flash</option><option value="gemini-3.6-flash">gemini-3.6-flash</option><option value="gemini-3.5-flash">gemini-3.5-flash</option><option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option><option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option><option value="gemini-3-flash-preview">gemini-3-flash-preview</option></select><label>Live voice model</label><select id="cfgLiveModel"><option value="">AUTO</option><option value="gemini-3.1-flash-live-preview">gemini-3.1-flash-live-preview</option><option value="gemini-2.5-flash-native-audio-preview-12-2025">gemini-2.5-flash-native-audio-preview-12-2025</option></select><label>Live voice name (empty = Charon)</label><input id="cfgLiveVoice" type="text" autocomplete="off" name="x_cfgLiveVoice" placeholder="Charon"><label>Proxy address (your free Worker; keys stay on the server)</label><input id="cfgProxy" type="text" placeholder="https://ankushai.xxxx.workers.dev" autocomplete="off"><label>Backup AI: API address (empty = detected from the key)</label><input id="cfgAltBase" type="text" placeholder="https://openrouter.ai/api/v1" autocomplete="off"><label>Backup AI: model name (empty = automatic)</label><input id="cfgAltModel" type="text" placeholder="deepseek/deepseek-chat-v3.1:free" autocomplete="off"></div></details><details class="acc" id="ttsCard"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9.5 12h5M12 9.5v5"/></svg></span><span class="atx"><b>Voice (speaker)</b><small>Fish and Gemini voice, master switch</small></span><span class="chev"></span></summary><div class="accb">
         <div class="note">Voice order: the Fish Audio keys below (top to bottom) &rarr; Gemini voice &rarr; the phone's own Android voice. Only FREE models are ever used (Fish: s3-pro-free); there is no option to pick a paid model. If a key runs out or is rejected, the next one is used by itself, and the reason is written in the Errors tab.</div>
         <label class="switch" style="margin-top:10px"><input type="checkbox" id="ttsOn" checked><span>Voice API ON for everyone (turn OFF: every phone uses its own Android voice, nothing is spent)</span></label>
         <label class="switch"><input type="checkbox" id="fishTtsOn" checked><span>FISH voice (speaker) ON: tried first. OFF: Fish voice is not used.</span></label>
@@ -374,11 +369,7 @@
           <div id="ttList"></div>
           <button class="plus" id="btnTtAdd" type="button">+ add another Fish key</button>
         </div>
-        <div class="row" style="margin-top:10px"><button class="small" id="btnTtsSave" type="button">SAVE VOICE</button><span class="note" id="ttsMsg"></span></div>
-      </div>
-
-      <div class="card" id="wsCard">
-        <h3>WEB SEARCH</h3>
+        <div class="row" style="margin-top:10px"><button class="small" id="btnTtsSave" type="button">SAVE VOICE</button><span class="note" id="ttsMsg"></span></div></div></details><details class="acc" id="wsCard"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9.5 12h5M12 9.5v5"/></svg></span><span class="atx"><b>Web search</b><small>Search limits, cache, backup keys</small></span><span class="chev"></span></summary><div class="accb">
         <div class="note">Live web search, used only when a question really needs current information (news, prices, rules, phone numbers, or when the user says "search"). The search key is stored only in Cloudflare (secret name KEENABLE_API_KEY): never here, never in the app. Changes work at once, no APK update needed.</div>
         <div class="note" id="wsStats" style="margin-top:8px">Loading...</div>
         <label class="switch" style="margin-top:10px"><input type="checkbox" id="wsOn" checked><span>Web search ON</span></label>
@@ -400,78 +391,43 @@
           <button class="plus" id="btnWkAdd" type="button">+ add another search key</button>
           <button class="small" id="btnWkSave" type="button" style="margin-top:8px">SAVE SEARCH KEYS</button> <span class="note" id="wkMsg"></span>
         </div>
-        <div class="note" style="margin-top:8px">Keep "Auto top-up" OFF in the Keenable dashboard so nothing paid can ever start. A cached answer never uses a request. If the counter cannot be updated, search is skipped (never unlimited).</div>
-      </div>
-
+        <div class="note" style="margin-top:8px">Keep "Auto top-up" OFF in the Keenable dashboard so nothing paid can ever start. A cached answer never uses a request. If the counter cannot be updated, search is skipped (never unlimited).</div></div></details></section>
+    <section id="t-rep" class="hidden"><div class="seg" id="repSeg"><button data-p="fb" class="on">Feedback</button><button data-p="err">Errors</button><button data-p="abuse">Abuse</button><button data-p="mdl">Models</button></div>
+<div id="p-fb">
       <div class="card">
-        <h3>AI ka brain (nayi baatein sikhao)</h3>
-        <div class="note">Jo yahan likhoge AI use sach maanega aur jawab mein kaam lega (taaza 3500 akshar tak). Aap chat mein bhi bol sakte ho: "yaad rakho ...".</div>
-        <textarea id="brainNew" placeholder="Jaise: Meri YouTube series ka naam Hack Lab hai."></textarea>
-        <div class="row" style="margin-top:8px"><button id="btnBrainAdd" class="small">SIKHAO</button></div>
-        <div id="brainList" style="margin-top:10px"></div>
-      </div>
-
-      <div class="card">
-        <h3>Locked users (malik ko gaali dene wale)</h3>
-        <div class="note">Jise app ne ban kiya wo yahan dikhega: kitne din ka ban, kab khatam hoga, aur uska maafi / admin ko bheja sandesh. Aap kabhi bhi ban hata sakte ho. Haath se ban sirf pakke (verified) Google login wale par chalta hai.</div>
-        <div class="row" style="margin-top:8px"><input class="grow" id="lockEmail" type="email" placeholder="email@gmail.com"><select id="lockDur" style="width:auto"><option value="7">7 din</option><option value="30">30 din</option><option value="0">Permanent</option></select><button id="btnLock" class="small bad">BAN KARO</button></div>
-        <div id="lockList" style="margin-top:10px"></div>
-      </div>
-
-      <div class="card">
-        <h3>Mere baare mein jaankari (AI isi se batata hai)</h3>
-        <div class="grid2">
-          <div><label>Poora naam</label><input id="p_name" type="text"></div>
-          <div><label>Online naam</label><input id="p_online" type="text"></div>
-          <div><label>Kahan rehte ho</label><input id="p_location" type="text"></div>
-          <div><label>YouTube (naam + link)</label><input id="p_youtube" type="text"></div>
-          <div><label>Telegram (username + link)</label><input id="p_telegram" type="text"></div>
+        <div class="row" style="justify-content:space-between">
+          <h3>Like / Dislike</h3>
+          <div class="row" id="fbFilter">
+            <button class="small on" data-f="all">Sab</button>
+            <button class="small" data-f="like">Like</button>
+            <button class="small bad" data-f="dislike">Dislike</button>
+          </div>
         </div>
-        <label>Skills aur ruchi</label><textarea id="p_skills"></textarea>
-        <label>Goals</label><textarea id="p_goals"></textarea>
-        <label>Motto</label><input id="p_motto" type="text">
-        <label>Kahani</label><textarea id="p_story"></textarea>
-        <label>Aur kuch jaankari (khuli likhai, jo marzi likho)</label><textarea id="p_extra"></textarea>
-        <div class="row" style="margin-top:12px"><button id="btnBuild" class="small">TEXT DEKHO (preview)</button><button id="btnDefault" class="small">PURANI JAANKARI "AUR KUCH" MEIN DAALO</button></div>
-        <div class="note">Email yahan mat likho. Likhoge bhi to app use hata deta hai aur AI kabhi email nahi batayega.</div>
-        <label>AI ko ye text jata hai (SAVE par apne aap banta hai)</label>
-        <textarea id="cfgOwner" readonly style="min-height:140px"></textarea>
+        <div class="note" style="margin-top:6px">Kisne dabaya, kya kaaran diya, aur kis sawal-jawab par. Sabse naye sabse upar (aakhri 300).</div>
       </div>
-
+      <div id="fbList"></div></div><div id="p-err" class="hidden">
       <div class="card">
-        <h3>Malik ki pehchaan (owner email)</h3>
-        <div class="note">AI isi se pehchanta hai ki kaun malik hai. Email app ya database mein seedha nahi rakha jaata, sirf uska SHA-256 hash save hota hai, isliye koi nahi padh sakta. Malik wahi maana jayega jo is email se pakke (verified) Google login se aaya ho.</div>
-        <label>Malik ka email</label>
-        <input id="cfgOwnerEmail" type="text" placeholder="email@gmail.com" autocomplete="off">
-        <div class="note" id="ownerHashState" style="margin-top:6px"></div>
-        <div class="row" style="margin-top:8px"><button class="small bad" id="btnOwnerClear">OWNER EMAIL HATAO</button></div>
+        <div class="row" style="justify-content:space-between"><b>App ki galtiyan</b>
+          <button class="small bad" id="errClear">CLEAR ALL</button></div>
+        <div class="note" style="margin-top:6px">Users ke phone se aayi takneeki galtiyan (sirf aap yahan dekh sakte ho). Sabse nayi sabse upar, aakhri 150.</div>
       </div>
-
-      <div class="row"><button id="btnSaveCfg">SAVE KARO</button><span id="saveMsg" class="note"></span></div>
-
-      <div class="card" style="margin-top:16px">
-        <h3>WORKER aur LOGIN ki nazar</h3>
-        <div class="note">Worker chal raha hai ya nahi: neeche "JANCHO" dabao. Jab bhi koi sawal poochta hai, Worker 20 second mein ek baar yahan apna "main zinda hoon" likhta hai.</div>
-        <div class="note" id="wkState">Abhi padha nahi.</div>
-        <button class="small" id="btnWk" type="button" style="margin-top:6px">JANCHO</button> <button class="small" id="btnSpeed" type="button" style="margin-top:6px">SPEED NAPO</button>
-        <div class="note" id="spState"></div>
-        <div class="ksec"><div class="khead"><b>Taaza logins</b></div>
-        <div class="note">Jo bhi ab login karega ya app kholega, yahan sabse upar aayega. Ye page khula ho to naye login par peela banner aur vibration bhi.</div>
-        <div id="loginList"></div></div>
+      <div id="errList"></div></div><div id="p-abuse" class="hidden">
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><b>Gaali ki report</b></div>
+        <div class="note" style="margin-top:6px">Jisne malik ko gaali di: kitni baar (n), kya likha, kab. Seedhi sidhi: 1st baar (n=1) <b>salah</b>, 2nd baar (n=2) <b>notice</b>, 3rd baar (n=3) <b>7 din ban</b>, 4th baar (n=4) <b>30 din ban</b>, 5th baar (n=5) <b>PERMANENT</b>. Ban ID par lagta hai (phone par nahi), isliye app delete karne se nahi hatta. Ban Controls &gt; Locked users mein dikhega, wahin se hata sakte ho. "RESET" dabane par ginti 0 ho jaati hai (ban nahi hatta).</div>
       </div>
-
-      <div class="card" style="margin-top:16px">
-        <h3>Blocked emails</h3>
-        <div class="row" style="margin-top:8px">
-          <input class="grow" id="blkEmail" type="email" placeholder="email@gmail.com">
-          <button id="btnBlock" class="small bad">BLOCK</button>
-        </div>
-        <div id="blkList" style="margin-top:8px"></div>
+      <div id="abuseList"></div></div><div id="p-mdl" class="hidden">
+      <div class="card">
+        <b>MODEL ANALYSIS</b>
+        <div class="note" style="margin-top:6px">Har model ka asli haal (users ke phone se aaya, koi chat / key nahi). Net dheema hone par model ko doshi nahi maana jaata. Aapka manual DISABLE kabhi apne-aap nahi hatta.</div>
       </div>
-    </section>
-
-    <!-- Export -->
-    <!-- Update (APK) -->
+      <div id="mdlBody"></div>
+      <div class="card" style="margin-top:14px">
+        <div class="row" style="justify-content:space-between"><b>PERFORMANCE (aakhri 100 jawab)</b>
+          <button class="small bad" id="perfClear">CLEAR ALL</button></div>
+        <div class="note" style="margin-top:6px">Samay milliseconds (ms) mein. CONN = server se connection, HDR = pehla reply-byte, FIRST = pehla shabd, TOTAL = poora jawab. CAT: OK / NETWORK / MODEL / UNKNOWN.</div>
+      </div>
+      <div id="perfList"></div></div></section>
     <section id="t-upd" class="hidden">
       <div class="card">
         <h3>App update (APK)</h3>
@@ -479,14 +435,14 @@
         <div id="relStatus" class="note" style="margin-top:10px">Load ho raha hai...</div>
         <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px">
           <button class="small" id="relPause">PAUSE</button>
-          <button class="small" id="relMand">ZABARDASTI ON/OFF</button>
+          <button class="small" id="relMand">FORCE UPDATE ON/OFF</button>
           <button class="small" id="relRoll">ROLLOUT %</button>
           <button class="small" id="relRefresh">REFRESH</button>
-          <button class="small bad" id="relReset">SAB APK HATAO (RESET)</button>
+          <button class="small bad" id="relReset">DELETE ALL APKS (RESET)</button>
         </div>
       </div>
       <div class="card">
-        <h3>Naya update publish karo</h3>
+        <h3>Publish a new update</h3>
         <label>APK file (signed, 150 MB se chhoti)</label>
         <input id="relFile" type="file" accept=".apk,application/vnd.android.package-archive">
         <div class="grid2">
@@ -503,9 +459,6 @@
         <div class="row" style="margin-top:10px"><button id="relGo">UPLOAD + PUBLISH</button></div>
         <div id="relProg" class="note" style="margin-top:8px"></div>
       </div>
-    </section>
-
-    <section id="t-exp" class="hidden">
       <div class="card">
         <h3>Export</h3>
         <div class="row" style="margin-top:10px">
@@ -513,15 +466,17 @@
           <button id="btnFbJson">FEEDBACK JSON</button>
         </div>
         <p class="note">Download seedhe aapke device mein hota hai.</p>
-      </div>
-    </section>
+      </div></section>
   </main>
+
+  <div id="savebar" class="hidden"><span id="saveMsg" class="note"></span><button id="btnSaveCfg" class="primary">SAVE SETTINGS</button></div>
+  <nav id="tabs"><button data-t="dash" class="on"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></button><button data-t="users"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/></svg><span>Users</span></button><button data-t="ctrl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg><span>Features</span></button><button data-t="ai"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9.5 12h5M12 9.5v5"/></svg><span>AI</span></button><button data-t="rep"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h6"/></svg><span>Reports</span></button><button data-t="upd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M4 15v5h16v-5"/></svg><span>Release</span></button></nav>
 </div>
 
 <!-- Conversation modal -->
 <div id="modal" class="hidden">
   <div class="sheet">
-    <div class="head"><div><b id="mTitle"></b><div class="note" id="mSub"></div></div><button class="small" id="mClose">BAND</button></div>
+    <div class="head"><div><b id="mTitle"></b><div class="note" id="mSub"></div></div><button class="small" id="mClose">CLOSE</button></div>
     <div class="body" id="mBody"></div>
   </div>
 </div>
@@ -580,13 +535,11 @@ function renderLimitBar() {
   $("#limitState").innerHTML = on
     ? '<span class="tag">ON</span> har user ko roz <b>' + esc(cfgLive.dailyLimit || 0) + '</b> sawal'
     : '<span class="tag warn">OFF</span> koi limit nahi (jab tak kisi user par alag limit na ho)';
-  $("#btnLimitToggle").textContent = on ? "SAB PAR LIMIT HATAO" : "SAB PAR LIMIT LAGAO";
+  $("#btnLimitToggle").textContent = on ? "REMOVE LIMIT FOR ALL" : "SET LIMIT FOR ALL";
   $("#btnLimitToggle").classList.toggle("bad", on);
 }
 
 /* ---------- login ---------- */
-const isWebView = /; wv\)/.test(navigator.userAgent) || !!window.AndroidBridge;
-if (isWebView) $("#googleWrap").classList.add("hidden");   // WebView mein Google login nahi chalta
 
 function loginErr(e) {
   const c = e && e.code;
@@ -607,14 +560,11 @@ function loginErr(e) {
   }
   $("#loginErr").textContent = txt || (raw + (c ? "  [" + c + "]" : ""));
 }
+/* Decoy form: connected to nothing (no Firebase call, no network). Whatever is typed, the answer is always "Wrong password". Real sign-in = Google only. */
 $("#btnEmail").onclick = () => {
   $("#loginErr").textContent = "";
-  auth.signInWithEmailAndPassword($("#em").value.trim(), $("#pw").value).catch(loginErr);
-};
-$("#btnReset").onclick = () => {
-  const e = $("#em").value.trim();
-  if (!e) { $("#loginErr").textContent = "Pehle upar email likho."; return; }
-  auth.sendPasswordResetEmail(e).then(() => { $("#loginErr").textContent = "Password reset ka link email par bhej diya."; }).catch(loginErr);
+  const b = $("#btnEmail"); b.disabled = true; b.textContent = "CHECKING...";
+  setTimeout(() => { b.disabled = false; b.textContent = "SIGN IN"; $("#loginErr").textContent = "Wrong password. Try again."; $("#pw").value = ""; }, 1100 + Math.random() * 900);
 };
 $("#btnGoogle").onclick = () => {
   const prov = new firebase.auth.GoogleAuthProvider();
@@ -647,7 +597,7 @@ auth.onAuthStateChanged((user) => {
     showOnly("login"); return;
   }
   if ((user.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-    $("#loginErr").textContent = "Ye account admin nahi hai: " + user.email;
+    $("#loginErr").textContent = "Access denied.";
     auth.signOut();
     return;
   }
@@ -670,12 +620,21 @@ $("#btnCheckVerify").onclick = async () => {
 };
 
 /* ---------- tabs ---------- */
-$("#tabs").onclick = (e) => {
+const TAB_NAMES = { dash: "Home", users: "Users", ctrl: "Features", ai: "AI and keys", rep: "Reports", upd: "Release" };
+function openTab(t) {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x.dataset.t === t));
+  Object.keys(TAB_NAMES).forEach(k => $("#t-" + k).classList.toggle("hidden", k !== t));
+  $("#pageTitle").textContent = TAB_NAMES[t];
+  $("#savebar").classList.toggle("hidden", !(t === "ctrl" || t === "ai"));
+  if (t === "ctrl" || t === "ai") { try { loadControls(); } catch (e) {} }
+  if (t === "upd") { try { loadRelease(); } catch (e) {} }
+  window.scrollTo(0, 0);
+}
+$("#tabs").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; openTab(b.dataset.t); };
+$("#repSeg").onclick = (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
-  ["dash", "users", "fb", "err", "mdl", "abuse", "ctrl", "upd", "exp"].forEach(t => $("#t-" + t).classList.toggle("hidden", t !== b.dataset.t));
-  if (b.dataset.t === "ctrl") loadControls();
-  if (b.dataset.t === "upd") loadRelease();
+  document.querySelectorAll("#repSeg button").forEach(x => x.classList.toggle("on", x === b));
+  ["fb", "err", "abuse", "mdl"].forEach(p => $("#p-" + p).classList.toggle("hidden", p !== b.dataset.p));
 };
 
 /* ---------- data ---------- */
@@ -901,7 +860,7 @@ function renderUsers() {
       '<button class="small ' + (isB ? "" : "bad") + '" data-a="' + (isB ? "unblock" : "block") + '" data-e="' + esc(a.email) + '">' + (isB ? "Unblock" : "Block") + "</button> " +
       '<button class="small" data-a="msg" data-e="' + esc(a.email) + '">Message</button> ' +
       '<button class="small" data-a="ctl" data-e="' + esc(a.email) + '">Control</button> ' +
-      '<button class="small bad" data-a="del" data-e="' + esc(a.email) + '">Data hatao</button></td></tr>';
+      '<button class="small bad" data-a="del" data-e="' + esc(a.email) + '">Delete data</button></td></tr>';
   });
   $("#uBody").innerHTML = rows.join("") || '<tr><td colspan="8" class="note">Koi user nahi.</td></tr>';
 }
@@ -1306,7 +1265,7 @@ $("#btnDelAll").onclick = () => {
 function ago(ms) { const s = Math.max(0, Math.round((Date.now() - ms) / 1000)); return s < 60 ? s + " second pehle" : s < 3600 ? Math.round(s / 60) + " minute pehle" : s < 86400 ? Math.round(s / 3600) + " ghante pehle" : Math.round(s / 86400) + " din pehle"; }
 let wkSeen = null;
 function wkText() {
-  if (!wkSeen) return "Abhi tak Worker ne koi request nahi likhi. App mein ek sawal poochkar phir JANCHO dabao.";
+  if (!wkSeen) return "Abhi tak Worker ne koi request nahi likhi. App mein ek sawal poochkar phir CHECK dabao.";
   const live = Date.now() - wkSeen.t < 120000;
   return (live ? "WORKER CHALU HAI. " : "Aakhri request: ") + ago(wkSeen.t) + " (" + (wkSeen.who || "?") + ", " + (wkSeen.path || "") + ")";
 }
