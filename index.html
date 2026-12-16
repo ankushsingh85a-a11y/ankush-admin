@@ -1057,6 +1057,7 @@ $("#uBody").onclick = async (e) => {
 };
 
 async function deleteAccount(email) {
+  if (!/^[^@\s]+@[^@\s]+$/.test(String(email || ""))) { toastTop("This row has no real email, so nothing was deleted", true); return; }
   if (!(await askBox({ title: "Delete account", text: email + "\n\nTheir sign-in account and all their data on the server are removed, and their phone logs out and clears its chats. This cannot be undone.", ok: "CONTINUE", danger: true, wait: 5 }))) return;
   const w = await askBox({ title: "Type DELETE to confirm", text: "This removes " + email + " for good.", input: true, placeholder: "DELETE", ok: "DELETE ACCOUNT", danger: true });
   if (w === null) return;
@@ -1064,7 +1065,9 @@ async function deleteAccount(email) {
   const done = [], fail = [];
   try {
     const a = agg.find(x => x.email === email), k = ek(email), now = Date.now(), uids = a ? a.uids : [];
-    try { const o = await relCall("/admin/user/delete", "POST", { email, uids }); done.push("Sign-in account: " + o.deleted + " removed"); done.push("Chats on server: " + (o.messages || 0) + " removed"); }
+    try { const o = await relCall("/admin/user/delete", "POST", { email, uids });
+      if (o.notFound) { toastList("Nothing deleted", ["No sign-in account with the email " + email + " was found.", "No other user was touched.", "Use Delete data if only old records remain."], true); return; }
+      done.push("Sign-in account: " + o.deleted + " removed"); done.push("Chats on server: " + (o.messages || 0) + " removed"); }
     catch (err) { fail.push("Sign-in account and server chats NOT removed: " + err.message); }
     const upd = {}; uids.forEach(u => { upd["users/" + u] = null; });
     upd["userCfg/" + k] = { deletedAt: now, wipeAt: now };
@@ -1077,6 +1080,7 @@ async function deleteAccount(email) {
 }
 
 async function deleteUserData(email) {
+  if (!/^[^@\s]+@[^@\s]+$/.test(String(email || ""))) { toastTop("This row has no real email, so nothing was deleted", true); return; }
   if (!(await askBox({ title: "Delete data", text: email + "\n\nAll their records on the server are removed and their phone is logged out with its chats cleared.", ok: "DELETE DATA", danger: true, wait: 5 }))) return;
   try {
     const upd = {}, a = agg.find(x => x.email === email), now = Date.now(), k = ek(email), uids = a ? a.uids : [];
