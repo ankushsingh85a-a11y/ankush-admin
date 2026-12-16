@@ -184,8 +184,26 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
 .fbcard .qa{white-space:pre-wrap;word-break:break-word;font-size:14px;margin-top:6px;padding:8px 10px;border-radius:10px;background:#0a0d12;border:1px solid var(--bd)}
 @media(min-width:900px){#tabs{left:50%;transform:translateX(-50%);max-width:640px;border-radius:20px 20px 0 0;border:1px solid var(--bd)}#savebar{left:50%;transform:translateX(-50%);width:600px;right:auto}}
 
-.logo svg path:first-of-type,.heroart svg path:first-of-type{stroke-width:7}
+
 .logo svg path:nth-of-type(2),.heroart svg path:nth-of-type(2){opacity:.5}
+
+.soonbox{border:1px solid rgba(109,179,255,.35);border-radius:20px;padding:16px;margin-bottom:14px;background:linear-gradient(160deg,rgba(41,121,255,.14),rgba(0,188,212,.06) 60%,transparent)}
+.soonbox .bigsw{width:100%;padding:18px;font-size:18px;letter-spacing:.12em;border-radius:16px;margin:12px 0}
+.soonbox .bigsw.on{background:linear-gradient(135deg,#00bcd4,#2979ff);color:#fff;border-color:transparent;box-shadow:0 8px 26px rgba(41,121,255,.45)}
+.soonbox img{max-width:100%;max-height:180px;border-radius:12px;margin-top:8px;display:none}
+#toastTop{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:99;max-width:92vw;padding:16px 26px;border-radius:18px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(135deg,#00a86b,#00bcd4);box-shadow:0 14px 40px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);text-align:center}
+#toastTop.err{background:linear-gradient(135deg,#d6314a,#ff6b6b)}
+#toastTop.show{transform:translate(-50%,0)}
+
+#ask{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,8,14,.72);backdrop-filter:blur(6px)}
+#ask.hidden{display:none}
+#ask .box{width:100%;max-width:420px;background:#121821;border:1px solid var(--bd2);border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#ask h4{margin:0 0 6px;font-size:18px}#ask .msg{font-size:14px;line-height:1.5;opacity:.85;white-space:pre-line;margin-bottom:12px}
+#ask input{width:100%;margin-bottom:12px}
+#ask .btns{display:flex;gap:10px}#ask .btns button{flex:1;padding:13px;border-radius:13px;font-weight:700}
+#ask button:disabled{opacity:.45}
+#ask .danger{background:linear-gradient(135deg,#d6314a,#ff6b6b);color:#fff;border-color:transparent}
+#toastTop .sub{display:block;font-size:13px;font-weight:500;opacity:.92;margin-top:6px;text-align:left;white-space:pre-line}
 </style>
 </head>
 <body>
@@ -194,7 +212,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
 <div id="login">
   <div class="loginbg"></div>
   <div class="box">
-    <div class="emblem"><svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00BCD4"/><stop offset="1" stop-color="#2979FF"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><path d="M60 6 108 24v38c0 33-20 58-48 72C32 120 12 95 12 62V24z" fill="#0d1622" stroke="url(#g1)" stroke-width="3"/><path d="M60 16 98 30v32c0 27-16 47-38 59C38 109 22 89 22 62V30z" fill="url(#g1)" opacity=".16"/><path d="M60 6 108 24v38c0 33-20 58-48 72" fill="none" stroke="url(#g2)" stroke-width="2"/><circle cx="60" cy="58" r="14" fill="none" stroke="url(#g1)" stroke-width="4"/><path d="M60 72v26M60 86h10M60 96h7" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="60" cy="58" r="4" fill="#00BCD4"/><g stroke="#2979FF" stroke-width="1.5" opacity=".55" fill="none"><path d="M12 62H2M108 62h10M60 6V0"/><circle cx="2" cy="62" r="2.2" fill="#2979FF"/><circle cx="118" cy="62" r="2.2" fill="#2979FF"/></g></svg></div>
+    <div class="emblem"><svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00BCD4"/><stop offset="1" stop-color="#2979FF"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><path d="M60 6 108 24v38c0 33-20 58-48 72C32 120 12 95 12 62V24z" fill="#0d1622" stroke="#27A4F5" stroke-width="3"/><path d="M60 16 98 30v32c0 27-16 47-38 59C38 109 22 89 22 62V30z" fill="#27A4F5" opacity=".16"/><path d="M60 6 108 24v38c0 33-20 58-48 72" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="2"/><circle cx="60" cy="58" r="14" fill="none" stroke="#27A4F5" stroke-width="4"/><path d="M60 72v26M60 86h10M60 96h7" stroke="#27A4F5" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="60" cy="58" r="4" fill="#00BCD4"/><g stroke="#2979FF" stroke-width="1.5" opacity=".55" fill="none"><path d="M12 62H2M108 62h10M60 6V0"/><circle cx="2" cy="62" r="2.2" fill="#2979FF"/><circle cx="118" cy="62" r="2.2" fill="#2979FF"/></g></svg></div>
     <h1>ADMIN ACCESS</h1>
     <div class="sub">Authorised owner only</div>
     <button id="btnGoogle" class="primary wide"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M21.35 11.1H12v2.9h5.35c-.5 2.4-2.5 3.9-5.35 3.9a6 6 0 1 1 0-12c1.5 0 2.8.5 3.8 1.4l2.1-2.1A9 9 0 1 0 12 21c5.2 0 8.7-3.6 8.7-8.8 0-.4 0-.8-.1-1.1z"/></svg>CONTINUE WITH GOOGLE</button>
@@ -209,7 +227,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
 <!-- ================= EMAIL VERIFY ================= -->
 <div id="verify" class="hidden">
   <div class="box">
-    <div class="emblem small"><svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00BCD4"/><stop offset="1" stop-color="#2979FF"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><path d="M60 6 108 24v38c0 33-20 58-48 72C32 120 12 95 12 62V24z" fill="#0d1622" stroke="url(#g1)" stroke-width="3"/><path d="M60 16 98 30v32c0 27-16 47-38 59C38 109 22 89 22 62V30z" fill="url(#g1)" opacity=".16"/><path d="M60 6 108 24v38c0 33-20 58-48 72" fill="none" stroke="url(#g2)" stroke-width="2"/><circle cx="60" cy="58" r="14" fill="none" stroke="url(#g1)" stroke-width="4"/><path d="M60 72v26M60 86h10M60 96h7" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="60" cy="58" r="4" fill="#00BCD4"/><g stroke="#2979FF" stroke-width="1.5" opacity=".55" fill="none"><path d="M12 62H2M108 62h10M60 6V0"/><circle cx="2" cy="62" r="2.2" fill="#2979FF"/><circle cx="118" cy="62" r="2.2" fill="#2979FF"/></g></svg></div>
+    <div class="emblem small"><svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00BCD4"/><stop offset="1" stop-color="#2979FF"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><path d="M60 6 108 24v38c0 33-20 58-48 72C32 120 12 95 12 62V24z" fill="#0d1622" stroke="#27A4F5" stroke-width="3"/><path d="M60 16 98 30v32c0 27-16 47-38 59C38 109 22 89 22 62V30z" fill="#27A4F5" opacity=".16"/><path d="M60 6 108 24v38c0 33-20 58-48 72" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="2"/><circle cx="60" cy="58" r="14" fill="none" stroke="#27A4F5" stroke-width="4"/><path d="M60 72v26M60 86h10M60 96h7" stroke="#27A4F5" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="60" cy="58" r="4" fill="#00BCD4"/><g stroke="#2979FF" stroke-width="1.5" opacity=".55" fill="none"><path d="M12 62H2M108 62h10M60 6V0"/><circle cx="2" cy="62" r="2.2" fill="#2979FF"/><circle cx="118" cy="62" r="2.2" fill="#2979FF"/></g></svg></div>
     <h2>VERIFY EMAIL</h2>
     <div class="note">For safety the admin email must be verified once.</div>
     <button id="btnSendVerify" class="wide">SEND VERIFICATION EMAIL</button>
@@ -222,7 +240,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
 <!-- ================= APP ================= -->
 <div id="app" class="hidden">
   <header>
-    <div class="logo"><svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00BCD4"/><stop offset="1" stop-color="#2979FF"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><path d="M60 6 108 24v38c0 33-20 58-48 72C32 120 12 95 12 62V24z" fill="#0d1622" stroke="url(#g1)" stroke-width="3"/><path d="M60 16 98 30v32c0 27-16 47-38 59C38 109 22 89 22 62V30z" fill="url(#g1)" opacity=".16"/><path d="M60 6 108 24v38c0 33-20 58-48 72" fill="none" stroke="url(#g2)" stroke-width="2"/><circle cx="60" cy="58" r="14" fill="none" stroke="url(#g1)" stroke-width="4"/><path d="M60 72v26M60 86h10M60 96h7" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="60" cy="58" r="4" fill="#00BCD4"/><g stroke="#2979FF" stroke-width="1.5" opacity=".55" fill="none"><path d="M12 62H2M108 62h10M60 6V0"/><circle cx="2" cy="62" r="2.2" fill="#2979FF"/><circle cx="118" cy="62" r="2.2" fill="#2979FF"/></g></svg></div>
+    <div class="logo"><svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00BCD4"/><stop offset="1" stop-color="#2979FF"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><path d="M60 6 108 24v38c0 33-20 58-48 72C32 120 12 95 12 62V24z" fill="#0d1622" stroke="#27A4F5" stroke-width="3"/><path d="M60 16 98 30v32c0 27-16 47-38 59C38 109 22 89 22 62V30z" fill="#27A4F5" opacity=".16"/><path d="M60 6 108 24v38c0 33-20 58-48 72" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="2"/><circle cx="60" cy="58" r="14" fill="none" stroke="#27A4F5" stroke-width="4"/><path d="M60 72v26M60 86h10M60 96h7" stroke="#27A4F5" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="60" cy="58" r="4" fill="#00BCD4"/><g stroke="#2979FF" stroke-width="1.5" opacity=".55" fill="none"><path d="M12 62H2M108 62h10M60 6V0"/><circle cx="2" cy="62" r="2.2" fill="#2979FF"/><circle cx="118" cy="62" r="2.2" fill="#2979FF"/></g></svg></div>
     <div class="ttl"><small>CONTROL ROOM</small><b id="pageTitle">Home</b></div>
     <button class="small" id="btnOut">LOGOUT</button>
   </header>
@@ -236,7 +254,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
       <div class="note" id="permWhy" style="margin-top:6px"></div>
     </div>
 
-    <section id="t-dash"><div class="hero"><div class="heroart"><svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00BCD4"/><stop offset="1" stop-color="#2979FF"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><path d="M60 6 108 24v38c0 33-20 58-48 72C32 120 12 95 12 62V24z" fill="#0d1622" stroke="url(#g1)" stroke-width="3"/><path d="M60 16 98 30v32c0 27-16 47-38 59C38 109 22 89 22 62V30z" fill="url(#g1)" opacity=".16"/><path d="M60 6 108 24v38c0 33-20 58-48 72" fill="none" stroke="url(#g2)" stroke-width="2"/><circle cx="60" cy="58" r="14" fill="none" stroke="url(#g1)" stroke-width="4"/><path d="M60 72v26M60 86h10M60 96h7" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="60" cy="58" r="4" fill="#00BCD4"/><g stroke="#2979FF" stroke-width="1.5" opacity=".55" fill="none"><path d="M12 62H2M108 62h10M60 6V0"/><circle cx="2" cy="62" r="2.2" fill="#2979FF"/><circle cx="118" cy="62" r="2.2" fill="#2979FF"/></g></svg></div><div class="herotx"><small>CONTROL ROOM</small><b>Welcome back</b><span>Everything about your app, in one place.</span></div></div><div class="stats">
+    <section id="t-dash"><div class="hero"><div class="heroart"><svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00BCD4"/><stop offset="1" stop-color="#2979FF"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><path d="M60 6 108 24v38c0 33-20 58-48 72C32 120 12 95 12 62V24z" fill="#0d1622" stroke="#27A4F5" stroke-width="3"/><path d="M60 16 98 30v32c0 27-16 47-38 59C38 109 22 89 22 62V30z" fill="#27A4F5" opacity=".16"/><path d="M60 6 108 24v38c0 33-20 58-48 72" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="2"/><circle cx="60" cy="58" r="14" fill="none" stroke="#27A4F5" stroke-width="4"/><path d="M60 72v26M60 86h10M60 96h7" stroke="#27A4F5" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="60" cy="58" r="4" fill="#00BCD4"/><g stroke="#2979FF" stroke-width="1.5" opacity=".55" fill="none"><path d="M12 62H2M108 62h10M60 6V0"/><circle cx="2" cy="62" r="2.2" fill="#2979FF"/><circle cx="118" cy="62" r="2.2" fill="#2979FF"/></g></svg></div><div class="herotx"><small>CONTROL ROOM</small><b>Welcome back</b><span>Everything about your app, in one place.</span></div></div><div class="stats">
         <div class="stat"><b id="sUsers">-</b><span>Total users</span></div>
         <div class="stat"><b id="sQ">-</b><span>Total questions</span></div>
         <div class="stat"><b id="sActive">-</b><span>Active today (24h)</span></div>
@@ -270,14 +288,25 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
         <div class="note">Jise app ne ban kiya wo yahan dikhega: kitne din ka ban, kab khatam hoga, aur uska maafi / admin ko bheja sandesh. Aap kabhi bhi ban hata sakte ho. Haath se ban sirf pakke (verified) Google login wale par chalta hai.</div>
         <div class="row" style="margin-top:8px"><input class="grow" id="lockEmail" type="email" placeholder="email@gmail.com"><select id="lockDur" style="width:auto"><option value="7">7 din</option><option value="30">30 din</option><option value="0">Permanent</option></select><button id="btnLock" class="small bad">BAN KARO</button></div>
         <div id="lockList" style="margin-top:10px"></div></div></details></section>
-    <section id="t-ctrl" class="hidden"><details class="acc" open><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>App status and texts</b><small>On / off, name, maintenance, announcement</small></span><span class="chev"></span></summary><div class="accb"><label class="switch"><input type="checkbox" id="cfgEnabled"><span>App is ON (turn off = every user sees the maintenance screen)</span></label><label>AI name shown in the app</label><input id="cfgAiName" type="text" placeholder="Ankush AI"><label>Maintenance message</label><input id="cfgMaint" type="text" placeholder="App is down for a while. Please come back soon."><label>Announcement bar (empty = none)</label><textarea id="cfgAnn" placeholder="A new update is out..."></textarea><label>Contact link for banned users (empty = no button)</label><input id="cfgContact" type="text" placeholder="https://t.me/..."></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>Feature switches</b><small>Attachments, voice, live, mic, photo, login</small></span><span class="chev"></span></summary><div class="accb"><label class="switch"><input type="checkbox" id="cfgAttach"><span>Attachments (+ button)</span></label><label class="switch"><input type="checkbox" id="cfgVoice"><span>Voice: speaker and mic</span></label><label class="switch"><input type="checkbox" id="cfgLiveA"><span>Live voice chat</span></label><label class="switch"><input type="checkbox" id="cfgMicA"><span>Mic typing (speech to text)</span></label><label class="switch"><input type="checkbox" id="cfgEditA"><span>Photo create / edit</span></label><label class="switch"><input type="checkbox" id="cfgReqVer"><span>Only verified Google login (blocks fake emails)</span></label><div class="row" style="margin-top:14px"><button id="btnForce" class="small bad">LOG EVERYONE OUT</button></div></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>Limits</b><small>Daily question limit for users</small></span><span class="chev"></span></summary><div class="accb"><div class="card" id="limitBar">
+    <div id="toastTop" role="status"></div>
+    <div id="ask" class="hidden"><div class="box"><h4 id="askT"></h4><div class="msg" id="askM"></div><input id="askI" type="text" autocomplete="off"><div class="btns"><button id="askNo">CANCEL</button><button id="askYes" class="primary">OK</button></div></div></div>
+    <section id="t-ctrl" class="hidden"><div class="soonbox" id="soonBox">
+      <b style="font-size:16px">Coming soon popup</b>
+      <div class="note">When ON, every phone shows this full-screen notice as soon as the app opens. Nobody can use the app until you switch it OFF.</div>
+      <button id="btnSoon" class="bigsw">OFF</button>
+      <label>Title</label><input id="soonT" type="text" maxlength="100" placeholder="New version coming soon">
+      <label>Message</label><textarea id="soonM" maxlength="1400" placeholder="We are working on a new version. Please wait, the app will be back soon."></textarea>
+      <label>Time note (optional, e.g. "Back today at 8:00 PM")</label><input id="soonE" type="text" maxlength="100" placeholder="Back today at 8:00 PM">
+      <label>Picture (optional)</label><input id="soonF" type="file" accept="image/*"><img id="soonPrev" alt="">
+      <div class="row" style="margin-top:12px"><button id="soonSave" class="primary">SAVE NOTICE</button><button id="soonClr" class="small bad">REMOVE PICTURE</button></div>
+    </div><details class="acc" open><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>App status and texts</b><small>On / off, name, maintenance, announcement</small></span><span class="chev"></span></summary><div class="accb"><label class="switch"><input type="checkbox" id="cfgEnabled"><span>App is ON (turn off = every user sees the maintenance screen)</span></label><label>AI name shown in the app</label><input id="cfgAiName" type="text" placeholder="Ankush AI"><label>Maintenance message</label><input id="cfgMaint" type="text" placeholder="App is down for a while. Please come back soon."><label>Announcement bar (empty = none)</label><textarea id="cfgAnn" placeholder="A new update is out..."></textarea><label>Contact link for banned users (empty = no button)</label><input id="cfgContact" type="text" placeholder="https://t.me/..."></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>Feature switches</b><small>Attachments, voice, live, mic, photo, login</small></span><span class="chev"></span></summary><div class="accb"><label class="switch"><input type="checkbox" id="cfgAttach"><span>Attachments (+ button)</span></label><label class="switch"><input type="checkbox" id="cfgVoice"><span>Voice: speaker and mic</span></label><label class="switch"><input type="checkbox" id="cfgLiveA"><span>Live voice chat</span></label><label class="switch"><input type="checkbox" id="cfgMicA"><span>Mic typing (speech to text)</span></label><label class="switch"><input type="checkbox" id="cfgEditA"><span>Photo create / edit</span></label><label class="switch"><input type="checkbox" id="cfgReqVer"><span>Only verified Google login (blocks fake emails)</span></label><div class="row" style="margin-top:14px"><button id="btnForce" class="small bad">LOG EVERYONE OUT</button></div></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>Limits</b><small>Daily question limit for users</small></span><span class="chev"></span></summary><div class="accb"><div class="card" id="limitBar">
         <div class="row" style="justify-content:space-between">
           <div class="grow"><b>Roz ki sawal limit (sab par)</b><div class="note" id="limitState">-</div></div>
           <div class="row"><button id="btnLimitToggle">-</button><button class="small" id="btnLimitSet">CHANGE LIMIT</button></div>
         </div>
         <div class="note" style="margin-top:8px">Limit server par ginti jaati hai, isliye app uninstall ya data clear karne se nahi hatti. Kisi ek user par alag limit ya "koi limit nahi" lagane ke liye uske saamne <b>Control</b> dabao. Din raat 12 baje (India samay) se badalta hai.</div>
       </div>
-<div class="grid2"><div><label>Questions per user per day</label><input id="cfgLimit" type="number" min="0" placeholder="e.g. 20"></div><div><label class="switch" style="margin-top:34px"><input type="checkbox" id="cfgLimitOn"><span>Limit ON for everyone</span></label></div><div><label>Reopen after (hours; empty / 0 = daily at 12 am IST)</label><input id="cfgLimitHours" type="number" min="0" max="720" placeholder="e.g. 5"></div></div><label>Message when the limit is reached (empty = app default)</label><input id="cfgLimitMsg" type="text" placeholder="Today's limit is over. Come back tomorrow."></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>Timer and pause</b><small>Pause the app, daily minutes</small></span><span class="chev"></span></summary><div class="accb"><label>Pause the app for everyone</label><select id="cfgPauseSel"><option value="keep">Jaise hai waise rakho</option><option value="off">Pause hatao (chalne do)</option><option value="15">15 minute ke liye roko</option><option value="30">30 minute ke liye roko</option><option value="60">1 ghante ke liye roko</option><option value="180">3 ghante ke liye roko</option><option value="720">12 ghante ke liye roko</option><option value="1440">1 din ke liye roko</option><option value="10080">7 din ke liye roko</option></select><div class="note" id="cfgPauseNow"></div><label>Minutes the app may run per day (empty = no limit)</label><input id="cfgDailyMin" type="number" min="1" max="1440" placeholder="e.g. 60"><label>Message shown during a pause (empty = default)</label><input id="cfgPauseMsg" type="text" maxlength="190"></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/></svg></span><span class="atx"><b>Owner identity</b><small>Which email is the owner</small></span><span class="chev"></span></summary><div class="accb">
+<div class="grid2"><div><label>Questions per user per day</label><input id="cfgLimit" type="number" min="0" placeholder="e.g. 20"></div><div><label class="switch" style="margin-top:34px"><input type="checkbox" id="cfgLimitOn"><span>Limit ON for everyone</span></label></div><div><label>Reopen after (hours; empty / 0 = daily at 12 am IST)</label><input id="cfgLimitHours" type="number" min="0" max="720" placeholder="e.g. 5"></div></div><label>Message when the limit is reached (empty = app default)</label><input id="cfgLimitMsg" type="text" placeholder="Today's limit is over. Come back tomorrow."></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>Timer and pause</b><small>Pause the app, daily minutes</small></span><span class="chev"></span></summary><div class="accb"><label>Pause the app for everyone</label><select id="cfgPauseSel"><option value="keep">Keep as is</option><option value="off">Remove pause</option><option value="15">Pause for 15 minutes</option><option value="30">Pause for 30 minutes</option><option value="60">Pause for 1 hour</option><option value="180">Pause for 3 hours</option><option value="720">Pause for 12 hours</option><option value="1440">Pause for 1 day</option><option value="10080">Pause for 7 days</option></select><div class="note" id="cfgPauseNow"></div><label>Minutes the app may run per day (empty = no limit)</label><input id="cfgDailyMin" type="number" min="1" max="1440" placeholder="e.g. 60"><label>Message shown during a pause (empty = default)</label><input id="cfgPauseMsg" type="text" maxlength="190"></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/></svg></span><span class="atx"><b>Owner identity</b><small>Which email is the owner</small></span><span class="chev"></span></summary><div class="accb">
         <div class="note">AI isi se pehchanta hai ki kaun malik hai. Email app ya database mein seedha nahi rakha jaata, sirf uska SHA-256 hash save hota hai, isliye koi nahi padh sakta. Malik wahi maana jayega jo is email se pakke (verified) Google login se aaya ho.</div>
         <label>Malik ka email</label>
         <input id="cfgOwnerEmail" type="text" placeholder="email@gmail.com" autocomplete="off">
@@ -423,9 +452,9 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
       </div>
       <div id="mdlBody"></div>
       <div class="card" style="margin-top:14px">
-        <div class="row" style="justify-content:space-between"><b>PERFORMANCE (aakhri 100 jawab)</b>
+        <div class="row" style="justify-content:space-between"><b>FASTEST MODELS (last 2 days)</b>
           <button class="small bad" id="perfClear">CLEAR ALL</button></div>
-        <div class="note" style="margin-top:6px">Samay milliseconds (ms) mein. CONN = server se connection, HDR = pehla reply-byte, FIRST = pehla shabd, TOTAL = poora jawab. CAT: OK / NETWORK / MODEL / UNKNOWN.</div>
+        <div class="note" style="margin-top:6px">Only the 2 fastest working models of the last 2 days are kept and shown. Their names are remembered and refreshed every day. All failures stay listed below so you can fix them. Old slow-but-OK records are deleted automatically to keep the database small. Times are in seconds.</div>
       </div>
       <div id="perfList"></div></div></section>
     <section id="t-upd" class="hidden">
@@ -621,12 +650,102 @@ $("#btnCheckVerify").onclick = async () => {
 
 /* ---------- tabs ---------- */
 const TAB_NAMES = { dash: "Home", users: "Users", ctrl: "Features", ai: "AI and keys", rep: "Reports", upd: "Release" };
+
+
+/* ---------- own dialog (instead of the browser's confirm/prompt) ---------- */
+function askBox(o) {
+  return new Promise((res) => {
+    $("#askT").textContent = o.title || ""; $("#askM").textContent = o.text || "";
+    const inp = $("#askI"); inp.style.display = o.input ? "block" : "none"; inp.value = o.value || ""; inp.placeholder = o.placeholder || "";
+    const yes = $("#askYes"); yes.textContent = o.ok || "OK"; yes.className = o.danger ? "danger" : "primary";
+    const box = $("#ask"); box.classList.remove("hidden"); if (o.input) setTimeout(() => inp.focus(), 50);
+    let tmr = null;
+    const done = (v) => { clearInterval(tmr); yes.disabled = false; box.classList.add("hidden"); yes.onclick = $("#askNo").onclick = null; res(v); };
+    if (o.wait) {      // safety: the confirm button stays locked for a few seconds so it cannot be pressed by mistake
+      let left = o.wait; yes.disabled = true; yes.textContent = (o.ok || "OK") + " (" + left + ")";
+      tmr = setInterval(() => { left--; if (left <= 0) { clearInterval(tmr); yes.disabled = false; yes.textContent = o.ok || "OK"; } else yes.textContent = (o.ok || "OK") + " (" + left + ")"; }, 1000);
+    }
+    yes.onclick = () => { if (!yes.disabled) done(o.input ? inp.value : true); };
+    $("#askNo").onclick = () => done(o.input ? null : false);
+  });
+}
+function toastList(title, lines, isErr) {
+  const t = $("#toastTop"); t.innerHTML = ""; t.append(document.createTextNode(title));
+  const s = document.createElement("span"); s.className = "sub"; s.textContent = lines.join("\n"); t.append(s);
+  t.classList.toggle("err", !!isErr); t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 6500);
+}
+
+/* ---------- top popup ---------- */
+let toastT = null;
+function toastTop(msg, isErr) {
+  const t = $("#toastTop"); t.textContent = msg; t.classList.toggle("err", !!isErr); t.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), isErr ? 4200 : 2600);
+}
+/* ---------- save bar appears only after something is changed ---------- */
+let cfgDirty = false;
+function syncSaveBar() {
+  const on = document.querySelector("#tabs button.on"), t = on ? on.dataset.t : "";
+  $("#savebar").classList.toggle("hidden", !(cfgDirty && (t === "ctrl" || t === "ai")));
+}
+["t-ctrl", "t-ai"].forEach(id => {
+  const el = document.getElementById(id); if (!el) return;
+  const mark = (e) => { if (e.target.closest("#soonBox") || e.target.type === "file") return; cfgDirty = true; syncSaveBar(); };
+  el.addEventListener("input", mark); el.addEventListener("change", mark);
+});
+/* ---------- coming soon notice ---------- */
+let soonOn = false, soonImgNew;
+function paintSoon() { const b = $("#btnSoon"); b.textContent = soonOn ? "ON - SHOWN TO EVERYONE" : "OFF"; b.classList.toggle("on", soonOn); }
+async function loadSoon() {
+  try {
+    const so = (await db.ref("config/soon").once("value")).val() || {};
+    soonOn = so.on === true; paintSoon();
+    $("#soonT").value = so.title || ""; $("#soonM").value = so.text || ""; $("#soonE").value = so.eta || "";
+    soonImgNew = undefined;
+    if (so.imgAt) { const d = (await db.ref("soonimg/data").once("value")).val(); if (d) { $("#soonPrev").src = d; $("#soonPrev").style.display = "block"; } }
+    else $("#soonPrev").style.display = "none";
+  } catch (e) {}
+}
+function shrinkImg(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => { const im = new Image(); im.onload = () => {
+      let w = im.width, h = im.height, m = 900; if (Math.max(w, h) > m) { const k = m / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+      const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h);
+      let q = 0.8, out = c.toDataURL("image/jpeg", q); while (out.length > 380000 && q > 0.3) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+      if (out.length > 440000) rej(new Error("Picture is too big, choose a smaller one")); else res(out);
+    }; im.onerror = () => rej(new Error("Cannot read this picture")); im.src = r.result; };
+    r.onerror = () => rej(new Error("Cannot read this file")); r.readAsDataURL(file);
+  });
+}
+$("#soonF").onchange = async () => {
+  const f = $("#soonF").files[0]; if (!f) return;
+  try { soonImgNew = await shrinkImg(f); $("#soonPrev").src = soonImgNew; $("#soonPrev").style.display = "block"; }
+  catch (e) { toastTop(e.message, true); }
+};
+$("#soonClr").onclick = () => { soonImgNew = ""; $("#soonPrev").style.display = "none"; $("#soonF").value = ""; };
+$("#btnSoon").onclick = async () => {
+  const want = !soonOn;
+  if (want && !confirm("Show the coming-soon notice on EVERY phone now? Nobody will be able to use the app.")) return;
+  try { await db.ref("config/soon/on").set(want); soonOn = want; paintSoon(); toastTop(want ? "Notice is ON for everyone" : "Notice is OFF, app is open again"); }
+  catch (e) { toastTop("Error: " + e.message, true); }
+};
+$("#soonSave").onclick = async () => {
+  try {
+    const upd = { title: nz($("#soonT").value) || "", text: nz($("#soonM").value) || "", eta: nz($("#soonE").value) || "", at: Date.now() };
+    if (soonImgNew === "") { await db.ref("soonimg/data").remove(); upd.imgAt = null; }
+    else if (soonImgNew) { await db.ref("soonimg/data").set(soonImgNew); upd.imgAt = Date.now(); }
+    await db.ref("config/soon").update(upd); soonImgNew = undefined;
+    toastTop("Notice saved successfully");
+  } catch (e) { toastTop("Error: " + e.message, true); }
+};
+
 function openTab(t) {
   document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x.dataset.t === t));
   Object.keys(TAB_NAMES).forEach(k => $("#t-" + k).classList.toggle("hidden", k !== t));
   $("#pageTitle").textContent = TAB_NAMES[t];
-  $("#savebar").classList.toggle("hidden", !(t === "ctrl" || t === "ai"));
+  syncSaveBar();
   if (t === "ctrl" || t === "ai") { try { loadControls(); } catch (e) {} }
+  if (t === "ctrl") { try { loadSoon(); } catch (e) {} }
   if (t === "upd") { try { loadRelease(); } catch (e) {} }
   window.scrollTo(0, 0);
 }
@@ -654,10 +773,11 @@ function start() {
     errRaw.sort((a, b) => (b.t || 0) - (a.t || 0)); renderErr();
   }, err => { $("#errList").innerHTML = '<div class="err">Errors nahi padh sake: ' + esc(err.message) + ' (firebase_rules.json Publish kiya?)</div>'; });
   db.ref("modelhealth").on("value", s => { mhRaw = s.val() || {}; renderMdl(); }, err => { $("#mdlBody").innerHTML = '<div class="err">Model data nahi padh sake: ' + esc(err.message) + ' (firebase_rules.json Publish kiya?)</div>'; });
-  db.ref("perf").orderByChild("t").limitToLast(100).on("value", s => {
+  db.ref("perf").orderByChild("t").limitToLast(400).on("value", s => {
     perfRaw = []; s.forEach(c => { perfRaw.push(c.val()); });
     perfRaw.sort((a, b) => (b.t || 0) - (a.t || 0)); renderPerf();
   }, () => {});
+  setTimeout(autoCleanup, 4000);
   db.ref("feedback").orderByChild("t").limitToLast(300).on("value", s => {
     fbRaw = []; s.forEach(c => { fbRaw.push(Object.assign({ id: c.key }, c.val())); });
     fbRaw.sort((a, b) => (b.t || 0) - (a.t || 0)); renderFb();
@@ -789,16 +909,39 @@ function renderMdl() {
     sec("D. MANUAL REVIEW / DISABLED", "jab tak aap ENABLE / RESTORE na karo, ye wapas nahi aayenge", infos.filter(i => i.off || i.review), "man");
 }
 function renderPerf() {
-  const ms = (v) => (v == null || v < 0) ? "-" : Math.round(v);
-  $("#perfList").innerHTML = perfRaw.length ? perfRaw.map(f =>
-    '<div class="card"><div class="row" style="justify-content:space-between"><b>' + esc(f.m || "-") + ' · ' + esc(String(f.th || "-").toUpperCase()) + '</b>' +
-    '<span class="tag ' + (f.ok ? "ok" : "bad") + '">' + (f.ok ? "OK" : "FAILED") + ' · ' + esc(f.cat || "-") + '</span></div>' +
-    '<div class="note">' + fmt(f.t) + '<br>CONN ' + ms(f.conn) + ' · HDR ' + ms(f.hdr) + ' · FIRST ' + ms(f.ft) + ' · TOTAL ' + ms(f.tot) + ' ms' +
-    '<br>NETWORK: ' + esc(f.net || "-") + (f.err ? '<br>ERROR: ' + esc(f.err) : '') + '<br>RETRIES: ' + Math.max(0, (f.rt || 1) - 1) + (f.fb ? ' · FALLBACK MODEL: ' + esc(f.fb) : '') + '</div></div>').join("")
-    : '<div class="note">Abhi koi aankda nahi aaya (jawab aane par apne-aap aayega).</div>';
+  const now = Date.now(), D2 = 2 * 86400000, D7 = 7 * 86400000, S = (v) => (v / 1000).toFixed(1) + "s";
+  const g = {};
+  perfRaw.filter(f => f.ok && f.ft > 0 && now - f.t < D2).forEach(f => { const k = f.m || "-"; (g[k] = g[k] || { m: k, ft: 0, tot: 0, n: 0 }); g[k].ft += f.ft; g[k].tot += (f.tot > 0 ? f.tot : f.ft); g[k].n++; });
+  const all = {}; perfRaw.filter(f => now - f.t < D2).forEach(f => { const k = f.m || "-"; (all[k] = all[k] || { n: 0, ok: 0 }); all[k].n++; if (f.ok) all[k].ok++; });
+  const top = Object.values(g).map(x => ({ m: x.m, ft: Math.round(x.ft / x.n), tot: Math.round(x.tot / x.n), n: x.n, rate: Math.round(100 * all[x.m].ok / all[x.m].n) })).sort((a, b) => a.ft - b.ft).slice(0, 2);
+  if (top.length && (!fastSaved || now - (fastSaved.at || 0) > 3600000)) { fastSaved = { at: now, list: top }; try { db.ref("fast").set(fastSaved); } catch (e) {} }
+  const show = top.length ? top : ((fastSaved && fastSaved.list) || []);
+  const fails = perfRaw.filter(f => !f.ok && now - f.t < D7).slice(0, 40);
+  $("#perfList").innerHTML =
+    (show.length ? show.map((x, i) => '<div class="card"><div class="row" style="justify-content:space-between"><b>#' + (i + 1) + ' ' + esc(x.m) + '</b><span class="tag ok">FAST</span></div>' +
+      '<div class="note">Average first word: ' + S(x.ft) + ' &middot; Average full answer: ' + S(x.tot) + ' &middot; Answers counted: ' + x.n + ' &middot; Worked: ' + x.rate + '%' + (top.length ? '' : '<br>(remembered from ' + fmt(fastSaved.at) + ')') + '</div></div>').join("")
+      : '<div class="note">No fast-model data yet. It appears after users get answers.</div>') +
+    '<div class="note" style="margin:14px 2px 6px"><b>FAILURES (last 7 days)</b> (' + fails.length + ')</div>' +
+    (fails.length ? fails.map(f => '<div class="card"><div class="row" style="justify-content:space-between"><b>' + esc(f.m || "-") + ' &middot; ' + esc(String(f.th || "-").toUpperCase()) + '</b><span class="tag bad">' + esc(f.cat || "FAILED") + '</span></div>' +
+      '<div class="note">' + fmt(f.t) + '<br>NETWORK: ' + esc(f.net || "-") + (f.err ? '<br>ERROR: ' + esc(f.err) : '') + '<br>RETRIES: ' + Math.max(0, (f.rt || 1) - 1) + (f.fb ? ' &middot; FALLBACK MODEL: ' + esc(f.fb) : '') + '</div></div>').join("") : '<div class="note">No failures.</div>');
+}
+let fastSaved = null;
+try { db.ref("fast").once("value").then(s => { fastSaved = s.val(); try { renderPerf(); } catch (e) {} }).catch(() => {}); } catch (e) {}
+/* ---------- automatic cleanup (keeps the database small; runs at most once every 6 hours) ---------- */
+async function autoCleanup() {
+  try {
+    if (Date.now() - Number(localStorage.getItem("cleanAt") || 0) < 6 * 3600000) return;
+    const now = Date.now(), upd = {};
+    const old = await db.ref("perf").orderByChild("t").endAt(now - 2 * 86400000).limitToFirst(400).once("value");
+    old.forEach(c => { const v = c.val() || {}; if (v.ok || (v.t || 0) < now - 7 * 86400000) upd["perf/" + c.key] = null; });
+    const el = await db.ref("errlog").orderByChild("t").endAt(now - 30 * 86400000).limitToFirst(300).once("value");
+    el.forEach(c => { upd["errlog/" + c.key] = null; });
+    if (Object.keys(upd).length) await db.ref().update(upd);
+    localStorage.setItem("cleanAt", String(now));
+  } catch (e) {}
 }
 $("#perfClear").onclick = async () => {
-  if (!confirm("Performance ki list hata dun?")) return;
+  if (!confirm("Delete the performance records?")) return;
   try { await db.ref("perf").remove(); } catch (err) { alert("Error: " + err.message); }
 };
 
@@ -848,19 +991,21 @@ function fmtDur(s) {
 function renderUsers() {
   const term = ($("#uSearch").value || "").toLowerCase();
   const rows = agg.filter(a => !term || a.email.includes(term)).map(a => {
-    const isB = !!blocked[ek(a.email)];
+    const ucx = userCfgRaw[ek(a.email)] || {}, banLeft = ucx.banUntil > Date.now() ? ucx.banUntil : 0;
+    const isB = !!blocked[ek(a.email)] || !!banLeft;
     const shown = a.name || a.email.split("@")[0];
     const ini = esc((shown || "?").charAt(0).toUpperCase());
     return "<tr><td><div class='who'><span class='av'>" + ini + "</span><div><b>" + esc(shown) + "</b>" + (a.src === "verified" ? ' <span class="tag">verified</span>' : ' <span class="tag warn">unverified</span>') +
       "<div class='note'>" + esc(a.email) + (a.age ? " &middot; umar " + esc(a.age) : "") + "</div><div class='note'>ID: " + esc(a.uids.map(x => x.slice(0, 8)).join(", ")) + "</div></div></div></td>" +
       "<td>" + esc(a.devices.join(", ")) + "</td><td>" + fmt(a.first) + "</td><td>" + fmt(a.last) + "<div class='note'>App chala: " + fmtDur(a.secs || 0) + "</div></td><td>" + a.count + "</td>" +
       "<td>" + (function () { const L = limitFor(a.email), u = usedFor(a); return "<b>" + u + "</b> / " + (L.n > 0 ? L.n : "bina limit") + (L.own ? ' <span class="tag warn">alag</span>' : ""); })() + "</td>" +
-      "<td>" + (isB ? '<span class="tag bad">blocked</span>' : '<span class="tag">ok</span>') + "</td>" +
+      "<td>" + (banLeft ? '<span class="tag bad">banned until ' + esc(fmt(banLeft)) + '</span>' : (isB ? '<span class="tag bad">blocked</span>' : '<span class="tag">ok</span>')) + "</td>" +
       '<td style="white-space:nowrap">' +
       '<button class="small ' + (isB ? "" : "bad") + '" data-a="' + (isB ? "unblock" : "block") + '" data-e="' + esc(a.email) + '">' + (isB ? "Unblock" : "Block") + "</button> " +
       '<button class="small" data-a="msg" data-e="' + esc(a.email) + '">Message</button> ' +
       '<button class="small" data-a="ctl" data-e="' + esc(a.email) + '">Control</button> ' +
-      '<button class="small bad" data-a="del" data-e="' + esc(a.email) + '">Delete data</button></td></tr>';
+      '<button class="small bad" data-a="del" data-e="' + esc(a.email) + '">Delete data</button> ' +
+      '<button class="small bad" data-a="acct" data-e="' + esc(a.email) + '">Delete account</button></td></tr>';
   });
   $("#uBody").innerHTML = rows.join("") || '<tr><td colspan="8" class="note">Koi user nahi.</td></tr>';
 }
@@ -892,20 +1037,55 @@ $("#btnLimitSet").onclick = async () => {
 $("#uBody").onclick = async (e) => {
   const b = e.target.closest("button"); if (!b) return;
   const email = b.dataset.e, a = b.dataset.a;
-  if (a === "block") await db.ref("blocked/" + ek(email)).set(true);
-  if (a === "unblock") await db.ref("blocked/" + ek(email)).remove();
+  if (a === "block") {
+    const t = await askBox({ title: "Ban user", text: email + "\n\nFor how many days? Type a number (1, 7, 30 ...). Type 0 to block FOREVER.", input: true, value: "0", placeholder: "days", ok: "BAN" });
+    if (t === null) return;
+    const d = parseFloat(t) || 0;
+    try {
+      if (d > 0) { await db.ref("userCfg/" + ek(email) + "/banUntil").set(Date.now() + Math.round(d * 86400000)); toastTop("Banned for " + d + " day(s)"); }
+      else { await db.ref("blocked/" + ek(email)).set(true); toastTop("Blocked forever"); }
+    } catch (err) { toastTop("Error: " + err.message, true); }
+  }
+  if (a === "unblock") {
+    try { await db.ref("blocked/" + ek(email)).remove(); await db.ref("userCfg/" + ek(email) + "/banUntil").remove(); toastTop("Unblocked"); }
+    catch (err) { toastTop("Error: " + err.message, true); }
+  }
+  if (a === "acct") await deleteAccount(email);
   if (a === "msg") openMsgForm(email);
   if (a === "del") await deleteUserData(email);
   if (a === "ctl") openUserCtl(email);
 };
 
+async function deleteAccount(email) {
+  if (!(await askBox({ title: "Delete account", text: email + "\n\nTheir sign-in account and all their data on the server are removed, and their phone logs out and clears its chats. This cannot be undone.", ok: "CONTINUE", danger: true, wait: 5 }))) return;
+  const w = await askBox({ title: "Type DELETE to confirm", text: "This removes " + email + " for good.", input: true, placeholder: "DELETE", ok: "DELETE ACCOUNT", danger: true });
+  if (w === null) return;
+  if (String(w).trim() !== "DELETE") { toastTop("Cancelled, nothing was deleted", true); return; }
+  const done = [], fail = [];
+  try {
+    const a = agg.find(x => x.email === email), k = ek(email), now = Date.now(), uids = a ? a.uids : [];
+    try { const o = await relCall("/admin/user/delete", "POST", { email, uids }); done.push("Sign-in account: " + o.deleted + " removed"); done.push("Chats on server: " + (o.messages || 0) + " removed"); }
+    catch (err) { fail.push("Sign-in account and server chats NOT removed: " + err.message); }
+    const upd = {}; uids.forEach(u => { upd["users/" + u] = null; });
+    upd["userCfg/" + k] = { deletedAt: now, wipeAt: now };
+    await db.ref().update(upd); done.push("Profile records: " + uids.length + " removed");
+    const extra = ["usage/" + k, "notices/" + k, "locks/" + k, "blocked/" + k].concat(uids.map(u => "usage/" + u));
+    await Promise.allSettled(extra.map(x => db.ref(x).remove())); done.push("Usage, notices, locks, block flag cleared");
+    done.push("Their phone: logs out and clears chats within about 10 seconds");
+    toastList(fail.length ? "Partly deleted" : "Account deleted", ["User: " + email].concat(done, fail), fail.length > 0);
+  } catch (err) { toastTop("Error: " + err.message, true); }
+}
+
 async function deleteUserData(email) {
-  if (!confirm(email + " ka saara data hamesha ke liye hata dun?")) return;
-  const upd = {};
-  const a = agg.find(x => x.email === email);
-  if (a) a.uids.forEach(uid => { upd["users/" + uid] = null; });
-  await db.ref().update(upd);
-  alert("Data hata diya gaya.");
+  if (!(await askBox({ title: "Delete data", text: email + "\n\nAll their records on the server are removed and their phone is logged out with its chats cleared.", ok: "DELETE DATA", danger: true, wait: 5 }))) return;
+  try {
+    const upd = {}, a = agg.find(x => x.email === email), now = Date.now(), k = ek(email), uids = a ? a.uids : [];
+    uids.forEach(uid => { upd["users/" + uid] = null; });
+    upd["userCfg/" + k + "/deletedAt"] = now;      // the phone logs out and clears chats when it sees this
+    upd["userCfg/" + k + "/wipeAt"] = now;
+    await db.ref().update(upd);
+    toastList("Data deleted", ["User: " + email, "Server records: " + uids.length + " profile(s) removed", "Their phone: logs out and clears chats within about 10 seconds"]);
+  } catch (err) { toastTop("Error: " + err.message, true); }
 }
 
 let liveQ = null, liveCb = null, liveKey = null, liveMsgs = [];
@@ -919,39 +1099,39 @@ async function openUserCtl(email) {
   $("#mTitle").textContent = "User control";
   $("#mSub").textContent = email;
   $("#mBody").innerHTML =
-    '<label>Is user par roz ki limit</label><select id="uc_mode"><option value="same">Sabke jaisa (jo sab par lagi hai)</option><option value="none">Koi limit nahi (sirf is user par hatao)</option><option value="custom">Alag limit (neeche number likho)</option></select>' +
-    '<input id="uc_lim" type="number" min="1" placeholder="roz ke sawal" value="' + esc(c.dailyLimit > 0 ? c.dailyLimit : "") + '" style="margin-top:8px">' +
+    '<label>Daily limit for this user</label><select id="uc_mode"><option value="same">Same as everyone</option><option value="none">No limit (this user only)</option><option value="custom">Custom limit (type a number below)</option></select>' +
+    '<input id="uc_lim" type="number" min="1" placeholder="questions per day" value="' + esc(c.dailyLimit > 0 ? c.dailyLimit : "") + '" style="margin-top:8px">' +
     '<div class="note" id="uc_time" style="margin-top:8px"></div>' +
-    '<div class="row" style="margin-top:8px"><span class="note" id="uc_used"></span><button class="small bad" id="ucReset">AAJ KA COUNT ZERO KARO</button></div>' +
-    '<label class="switch"><input type="checkbox" id="uc_att"' + (c.allowAttach === false ? "" : " checked") + '> Attachments chalu</label>' +
-    '<label class="switch"><input type="checkbox" id="uc_voice"' + (c.allowVoice === false ? "" : " checked") + '> Voice chalu (bolna + sunna sab)</label>' +
-    '<label class="switch"><input type="checkbox" id="uc_live"' + (c.allowLive === false ? "" : " checked") + '> Live awaaz-chat chalu</label>' +
-    '<label class="switch"><input type="checkbox" id="uc_mic"' + (c.allowMic === false ? "" : " checked") + '> Mic (bolkar likhna) chalu</label>' +
-    '<label class="switch"><input type="checkbox" id="uc_edit"' + (c.allowEdit === false ? "" : " checked") + '> Photo banana / edit chalu</label>' +
-    '<label>TIMER: sirf is user ka app kuch der roko</label><select id="uc_pause"><option value="keep">Jaise hai waise rakho</option><option value="off">Pause hatao (chalne do)</option><option value="15">15 minute ke liye roko</option><option value="30">30 minute ke liye roko</option><option value="60">1 ghante ke liye roko</option><option value="180">3 ghante ke liye roko</option><option value="720">12 ghante ke liye roko</option><option value="1440">1 din ke liye roko</option><option value="10080">7 din ke liye roko</option></select>' +
-    '<div class="note" id="uc_pauseNow">' + (c.pauseUntil > Date.now() ? "Abhi pause chalu: " + fmt(c.pauseUntil) + " tak" : "Abhi koi pause nahi.") + '</div>' +
-    '<label>TIMER: is user ke liye roz ke minute (khaali = sabke jaisa, 0 = koi seema nahi)</label><input id="uc_dmin" type="number" min="0" max="1440" value="' + esc(c.dailyMin != null ? c.dailyMin : "") + '">' +
-    '<label>Is user ko timer par dikhne wala sandesh (khaali = default)</label><input id="uc_pmsg" type="text" maxlength="190" value="' + esc(c.pauseMsg || "") + '">' +
-    '<label>Sirf is user ke liye AI ke extra niyam</label><textarea id="uc_extra">' + esc(c.extraPrompt || "") + '</textarea>' +
-    '<div class="row" style="margin-top:12px"><button id="ucSave">SAVE</button><button id="ucOut" class="small bad">IS USER KO LOGOUT KARAO</button><button id="ucWipe" class="small bad">USKE PHONE KI SAARI CHATS MITAO</button></div><div class="note" id="ucMsg"></div>';
+    '<div class="row" style="margin-top:8px"><span class="note" id="uc_used"></span><button class="small bad" id="ucReset">RESET TODAY COUNT</button></div>' +
+    '<label class="switch"><input type="checkbox" id="uc_att"' + (c.allowAttach === false ? "" : " checked") + '> Attachments on</label>' +
+    '<label class="switch"><input type="checkbox" id="uc_voice"' + (c.allowVoice === false ? "" : " checked") + '> Voice on (speaking + listening)</label>' +
+    '<label class="switch"><input type="checkbox" id="uc_live"' + (c.allowLive === false ? "" : " checked") + '> Live voice chat on</label>' +
+    '<label class="switch"><input type="checkbox" id="uc_mic"' + (c.allowMic === false ? "" : " checked") + '> Mic (speech to text) on</label>' +
+    '<label class="switch"><input type="checkbox" id="uc_edit"' + (c.allowEdit === false ? "" : " checked") + '> Photo create / edit on</label>' +
+    '<label>TIMER: pause the app for this user only</label><select id="uc_pause"><option value="keep">Keep as is</option><option value="off">Remove pause</option><option value="15">Pause for 15 minutes</option><option value="30">Pause for 30 minutes</option><option value="60">Pause for 1 hour</option><option value="180">Pause for 3 hours</option><option value="720">Pause for 12 hours</option><option value="1440">Pause for 1 day</option><option value="10080">Pause for 7 days</option></select>' +
+    '<div class="note" id="uc_pauseNow">' + (c.pauseUntil > Date.now() ? "Paused until: " + fmt(c.pauseUntil) + "" : "No pause right now.") + '</div>' +
+    '<label>TIMER: minutes per day for this user (empty = same as everyone, 0 = no limit)</label><input id="uc_dmin" type="number" min="0" max="1440" value="' + esc(c.dailyMin != null ? c.dailyMin : "") + '">' +
+    '<label>Message shown to this user when the timer stops the app (empty = default)</label><input id="uc_pmsg" type="text" maxlength="190" value="' + esc(c.pauseMsg || "") + '">' +
+    '<label>Extra AI rules for this user only</label><textarea id="uc_extra">' + esc(c.extraPrompt || "") + '</textarea>' +
+    '<div class="row" style="margin-top:12px"><button id="ucSave">SAVE</button><button id="ucOut" class="small bad">LOG THIS USER OUT</button><button id="ucWipe" class="small bad">CLEAR CHATS ON THEIR PHONE</button></div><div class="note" id="ucMsg"></div>';
   $("#modal").classList.remove("hidden");
   $("#uc_mode").value = c.dailyLimit == null ? "same" : (c.dailyLimit === 0 ? "none" : "custom");
   const ag = agg.find(x => x.email === email);
-  $("#uc_used").textContent = "Aaj ke sawal: " + (ag ? usedFor(ag) : 0);
-  $("#uc_time").textContent = ag ? ("Pehli baar: " + fmt(ag.first) + " | Aakhri baar: " + fmt(ag.last) + " | App kul chala: " + fmtDur(ag.secs || 0) + " | Kul sawal: " + ag.count) : "";
+  $("#uc_used").textContent = "Questions today: " + (ag ? usedFor(ag) : 0);
+  $("#uc_time").textContent = ag ? ("First seen: " + fmt(ag.first) + " | Last seen: " + fmt(ag.last) + " | Time in app: " + fmtDur(ag.secs || 0) + " | Total questions: " + ag.count) : "";
   $("#ucReset").onclick = async () => {
-    if (!confirm(email + " ka aaj ka count zero kar dun?")) return;
+    if (!confirm(email + " - reset today's count?")) return;
     try {
       const keys = [k].concat(ag ? ag.uids : []);
       const u = {}; keys.forEach(x => { u["usage/" + x] = { d: dayIdx(), n: 0 }; });
       await db.ref().update(u);
-      $("#ucMsg").textContent = "Count zero ho gaya.";
+      $("#ucMsg").textContent = "Count reset.";
     } catch (err) { $("#ucMsg").textContent = "Error: " + err.message; }
   };
   $("#ucSave").onclick = async () => {
     try {
       const md = $("#uc_mode").value, lv = parseInt($("#uc_lim").value, 10);
-      if (md === "custom" && !(lv > 0)) { $("#ucMsg").textContent = "Alag limit ke liye 1 ya zyada number likho."; return; }
+      if (md === "custom" && !(lv > 0)) { $("#ucMsg").textContent = "For a custom limit type a number of 1 or more."; return; }
       await db.ref("userCfg/" + k).update({
         dailyLimit: md === "same" ? null : (md === "none" ? 0 : lv),
         allowAttach: $("#uc_att").checked ? null : false,
@@ -964,18 +1144,18 @@ async function openUserCtl(email) {
         pauseMsg: nz($("#uc_pmsg").value),
         extraPrompt: nz($("#uc_extra").value)
       });
-      $("#ucMsg").textContent = "Save ho gaya (user ke app mein ~1 minute mein lagega).";
+      $("#ucMsg").textContent = "Saved (applies in the user's app within about 1 minute)."; toastTop("Saved successfully");
     } catch (err) { $("#ucMsg").textContent = "Error: " + err.message; }
   };
   $("#ucWipe").onclick = async () => {
-    if (!confirm(email + " ke phone se saari chats mita dun? (jab wo app kholega)")) return;
+    if (!confirm(email + " - clear all chats on their phone? (when they open the app)")) return;
     await db.ref("userCfg/" + k + "/wipeAt").set(Date.now());
-    $("#ucMsg").textContent = "Order bhej diya: uske app kholte hi saari chats hat jayengi.";
+    $("#ucMsg").textContent = "Order sent."; toastList("Chat clear order sent", ["User: " + email, "Their phone clears its chats within about 10 seconds (app open) or when the app is next opened"]);
   };
   $("#ucOut").onclick = async () => {
-    if (!confirm(email + " ko logout karwa dun?")) return;
+    if (!confirm(email + " - log this user out?")) return;
     await db.ref("userCfg/" + k + "/logoutAt").set(Date.now());
-    $("#ucMsg").textContent = "Logout ka order bhej diya.";
+    $("#ucMsg").textContent = "Logout order sent."; toastList("Logout order sent", ["User: " + email, "Their phone logs out within about 10 seconds (app open) or when the app is next opened"]);
   };
 }
 
@@ -1016,7 +1196,7 @@ async function loadControls() {
   $("#cfgReqVer").checked = c.requireVerified === true;
   cfgPauseCur = c.pauseUntil || 0;
   $("#cfgPauseSel").value = "keep";
-  $("#cfgPauseNow").textContent = c.pauseUntil > Date.now() ? ("Abhi pause chalu hai, " + fmt(c.pauseUntil) + " tak (sab users ke liye, owner ko chhodkar)") : "Abhi koi pause nahi.";
+  $("#cfgPauseNow").textContent = c.pauseUntil > Date.now() ? ("Abhi pause chalu hai, " + fmt(c.pauseUntil) + " tak (sab users ke liye, owner ko chhodkar)") : "No pause right now.";
   $("#cfgDailyMin").value = c.dailyMin > 0 ? c.dailyMin : "";
   $("#cfgPauseMsg").value = c.pauseMsg || "";
   let of = {};
@@ -1110,13 +1290,15 @@ $("#btnSaveCfg").onclick = async () => {
     let lhMsg = "";
     try { await db.ref("config/limitHours").set(num($("#cfgLimitHours").value)); }
     catch (e) { lhMsg = "  (Limit ke ghante save nahi hue: pehle naya firebase_rules.json Publish karo)"; }
-    $("#saveMsg").textContent = "Save ho gaya: " + new Date().toLocaleTimeString("hi-IN") + lhMsg;
-  } catch (e) { $("#saveMsg").textContent = "Error: " + e.message; }
+    $("#saveMsg").textContent = lhMsg ? lhMsg : "";
+    cfgDirty = false; syncSaveBar();
+    toastTop("Settings saved successfully");
+  } catch (e) { $("#saveMsg").textContent = "Error: " + e.message; toastTop("Could not save: " + e.message, true); }
 };
 $("#btnForce").onclick = async () => {
-  if (!confirm("Sabhi users ko logout karwa dun? Wo dobara sign in karenge.")) return;
+  if (!confirm("Sabhi users - log this user out? Wo dobara sign in karenge.")) return;
   await db.ref("config/forceLogoutAt").set(Date.now());
-  $("#saveMsg").textContent = "Sabko logout ka order bhej diya.";
+  toastTop("Everyone will be logged out");
 };
 const DEFAULT_OWNER = "Poora naam Ankush Singh. Online pehchaan Ankush Hacker. Bhasha Hindi. Desh India, rajya Uttar Pradesh. Wo Digital Creator hain aur Gaming tatha Technology ke shaukeen hain. Ruchi: Android Development, Coding, HTML aur Web Designing, Gaming, Modding, App Customization, Graphic Designing, Digital Content Creation. YouTube channel Ankush Hacker (@AnkushHackerJi, https://www.youtube.com/@AnkushHackerJi). Telegram @AnkushHackerJi (https://t.me/+QMp0wtrZsvMzZTI1). Goals: apni alag digital pehchaan banana, nayi technology seekhna, YouTube channel badhana, apne Android Apps aur websites banana. Motto: Never Stop Learning, Never Stop Growing. Line: Abhi shuruaat hai, manzil abhi baaki hai!";
 $("#btnDefault").onclick = () => { $("#p_extra").value = DEFAULT_OWNER; $("#cfgOwner").value = ownerText(ownerObj()); };
@@ -1534,12 +1716,12 @@ function openMsgForm(email) {
   $("#mTitle").textContent = email ? "Sandesh bhejo" : "Sabko sandesh bhejo";
   $("#mSub").textContent = email || "sabhi users (ya neeche kisi ek-do ka email likho)";
   $("#mBody").innerHTML =
-    '<label>Kisko bhejna hai? (khaali = SABHI users. Ek ya kai email comma se alag karke likho)</label><input id="mf_to" type="text" placeholder="a@gmail.com, b@gmail.com" value="' + (email || "") + '">' +
-    '<label>Heading (popup ke upar badi line)</label><input id="mf_t" type="text" placeholder="Jaise: Naya update aa gaya">' +
-    '<label>Message (heading ke neeche ka text)</label><textarea id="mf_b" placeholder="Jaise: Naya version download karo, bahut saare naye feature hain."></textarea>' +
-    '<label>Buttons</label><select id="mf_btn"><option value="ok">Sirf OK</option><option value="okcancel">Cancel + OK</option><option value="update">Cancel + UPDATE (link khulega)</option></select>' +
-    '<label>Update ka link (sirf UPDATE ke liye; khaali = Controls ka update link)</label><input id="mf_url" type="text" placeholder="https://...">' +
-    '<div class="row" style="margin-top:12px"><button id="mf_send">BHEJO</button><button id="mf_clear" class="small bad">PURANA SANDESH HATAO</button></div><div class="note" id="mf_msg"></div>';
+    '<label>Send to (empty = ALL users; or one or more emails separated by commas)</label><input id="mf_to" type="text" placeholder="a@gmail.com, b@gmail.com" value="' + (email || "") + '">' +
+    '<label>Heading (big line on top of the popup)</label><input id="mf_t" type="text" placeholder="e.g. New update is out">' +
+    '<label>Message (text under the heading)</label><textarea id="mf_b" placeholder="e.g. Download the new version, it has many new features."></textarea>' +
+    '<label>Buttons</label><select id="mf_btn"><option value="ok">OK only</option><option value="okcancel">Cancel + OK</option><option value="update">Cancel + UPDATE (opens the link)</option></select>' +
+    '<label>Update link (only for UPDATE; empty = default update link)</label><input id="mf_url" type="text" placeholder="https://...">' +
+    '<div class="row" style="margin-top:12px"><button id="mf_send">SEND</button><button id="mf_clear" class="small bad">REMOVE OLD MESSAGE</button></div><div class="note" id="mf_msg"></div>';
   $("#modal").classList.remove("hidden");
   $("#mf_send").onclick = async () => {
     const body = $("#mf_b").value.trim(), title = $("#mf_t").value.trim(), btn = $("#mf_btn").value, url = $("#mf_url").value.trim();
