@@ -1084,11 +1084,15 @@ async function deleteUserData(email) {
   if (!(await askBox({ title: "Delete data", text: email + "\n\nAll their records on the server are removed and their phone is logged out with its chats cleared.", ok: "DELETE DATA", danger: true, wait: 5 }))) return;
   try {
     const upd = {}, a = agg.find(x => x.email === email), now = Date.now(), k = ek(email), uids = a ? a.uids : [];
+    // the chats on the server are private: only the worker can remove them (without this they came back when the user signed in again)
+    let chatsLine = "Chats on server: removed";
+    try { const o = await relCall("/admin/user/delete", "POST", { email, uids, dataOnly: true }); chatsLine = "Chats on server: " + (o.messages || 0) + " removed"; }
+    catch (err) { toastList("Nothing deleted", ["The server chats could not be removed: " + err.message, "So the data was NOT deleted (it would come back when the user signs in again).", "Check that the worker ankushai v23 or newer is deployed."], true); return; }
     uids.forEach(uid => { upd["users/" + uid] = null; });
     upd["userCfg/" + k + "/deletedAt"] = now;      // the phone logs out and clears chats when it sees this
     upd["userCfg/" + k + "/wipeAt"] = now;
     await db.ref().update(upd);
-    toastList("Data deleted", ["User: " + email, "Server records: " + uids.length + " profile(s) removed", "Their phone: logs out and clears chats within about 10 seconds"]);
+    toastList("Data deleted", ["User: " + email, chatsLine, "Server records: " + uids.length + " profile(s) removed", "Their phone: logs out and clears chats within about 10 seconds"]);
   } catch (err) { toastTop("Error: " + err.message, true); }
 }
 
