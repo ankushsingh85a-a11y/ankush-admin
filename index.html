@@ -191,8 +191,8 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
 .soonbox .bigsw{width:100%;padding:18px;font-size:18px;letter-spacing:.12em;border-radius:16px;margin:12px 0}
 .soonbox .bigsw.on{background:linear-gradient(135deg,#00bcd4,#2979ff);color:#fff;border-color:transparent;box-shadow:0 8px 26px rgba(41,121,255,.45)}
 .soonbox img{max-width:100%;max-height:180px;border-radius:12px;margin-top:8px;display:none}
-#toastTop{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:99;max-width:92vw;padding:16px 26px;border-radius:18px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(135deg,#00a86b,#00bcd4);box-shadow:0 14px 40px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);text-align:center}
-#toastTop.err{background:linear-gradient(135deg,#d6314a,#ff6b6b)}
+#toastTop{position:fixed;left:50%;top:14px;transform:translate(-50%,-160%);z-index:99;width:min(92vw,420px);box-sizing:border-box;padding:14px 18px 14px 20px;border-radius:16px;font-size:16px;font-weight:700;line-height:1.35;letter-spacing:0;text-transform:none;color:#fff;background:#10213a;border:1px solid #2f8cff;border-left:6px solid #3ddc97;box-shadow:0 14px 40px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);text-align:left}
+#toastTop.err{background:#2a1220;border-color:#ff6470;border-left-color:#ff6470}
 #toastTop.show{transform:translate(-50%,0)}
 
 #ask{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,8,14,.72);backdrop-filter:blur(6px)}
@@ -203,7 +203,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
 #ask .btns{display:flex;gap:10px}#ask .btns button{flex:1;padding:13px;border-radius:13px;font-weight:700}
 #ask button:disabled{opacity:.45}
 #ask .danger{background:linear-gradient(135deg,#d6314a,#ff6b6b);color:#fff;border-color:transparent}
-#toastTop .sub{display:block;font-size:13px;font-weight:500;opacity:.92;margin-top:6px;text-align:left;white-space:pre-line}
+#toastTop .sub{display:block;font-size:14px;font-weight:500;color:#e3ecf8;opacity:1;letter-spacing:0;text-transform:none;margin-top:8px;text-align:left;white-space:pre-line;word-break:break-word}
 </style>
 </head>
 <body>
@@ -1070,10 +1070,14 @@ async function deleteAccount(email) {
       done.push("Sign-in account: " + o.deleted + " removed"); done.push("Chats on server: " + (o.messages || 0) + " removed"); }
     catch (err) { fail.push("Sign-in account and server chats NOT removed: " + err.message); }
     const upd = {}; uids.forEach(u => { upd["users/" + u] = null; });
-    upd["userCfg/" + k] = { deletedAt: now, wipeAt: now };
+    // a ban always stays: banned Gmail addresses remain banned even after the account is deleted
+    let banKeep = null; try { const bu = (await db.ref("userCfg/" + k + "/banUntil").once("value")).val(); if (bu) banKeep = bu; } catch (e) {}
+    const wasBlocked = !!(await db.ref("blocked/" + k).once("value")).val();
+    upd["userCfg/" + k] = banKeep ? { deletedAt: now, wipeAt: now, banUntil: banKeep } : { deletedAt: now, wipeAt: now };
     await db.ref().update(upd); done.push("Profile records: " + uids.length + " removed");
-    const extra = ["usage/" + k, "notices/" + k, "locks/" + k, "blocked/" + k].concat(uids.map(u => "usage/" + u));
-    await Promise.allSettled(extra.map(x => db.ref(x).remove())); done.push("Usage, notices, locks, block flag cleared");
+    const extra = ["usage/" + k, "notices/" + k, "locks/" + k].concat(uids.map(u => "usage/" + u));
+    await Promise.allSettled(extra.map(x => db.ref(x).remove())); done.push("Usage, notices and locks cleared");
+    if (wasBlocked || banKeep) done.push("Ban kept: this Gmail stays on the ban list");
     done.push("Their phone: logs out and clears chats within about 10 seconds");
     toastList(fail.length ? "Partly deleted" : "Account deleted", ["User: " + email].concat(done, fail), fail.length > 0);
   } catch (err) { toastTop("Error: " + err.message, true); }
