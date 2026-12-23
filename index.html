@@ -142,7 +142,9 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
   #uBody{display:block}
   #uBody tr{display:block;background:var(--card2);border:1px solid var(--bd);border-radius:16px;padding:12px;margin:10px 0}
   #uBody td{display:block;border:0;padding:3px 0}
-  #uBody td:nth-child(2),#uBody td:nth-child(3){display:none}
+  #uBody td:nth-child(2):before{content:"Device: ";color:var(--mute)}
+  #uBody td:nth-child(3){display:none}
+  #uBody td:nth-child(2):empty{display:none}
   #uBody td:nth-child(4):before{content:"Last seen: ";color:var(--mute)}
   #uBody td:nth-child(5):before{content:"Questions: ";color:var(--mute)}
   #uBody td:nth-child(6):before{content:"Today / limit: ";color:var(--mute)}
@@ -782,6 +784,7 @@ function aggregate() {
     const u = usersRaw[uid] || {};
     const e = (u.email || "(unknown)").toLowerCase();
     const a = m[e] || (m[e] = { email: e, name: "", uids: [], devices: [], first: 0, last: 0, count: 0, src: u.src || "" });
+    if (u.src === "verified") a.src = "verified";
     if (u.name) a.name = u.name;
     a.uids.push(uid);
     if (u.device && a.devices.indexOf(u.device) < 0) a.devices.push(u.device);
@@ -1048,8 +1051,21 @@ $("#uBody").onclick = async (e) => {
   if (a === "ctl") openUserCtl(email);
 };
 
+async function deleteAnon(email) {
+  const a = agg.find(x => x.email === email), uids = a ? a.uids : [];
+  if (!uids.length) { toastTop("Nothing to delete here", true); return; }
+  if (!(await askBox({ title: "Delete unverified rows", text: "These rows have no email: they are empty sign-in accounts made by the login screen (nobody is signed in with them). They are removed from the server for good.", ok: "DELETE", danger: true, wait: 3 }))) return;
+  try {
+    const o = await relCall("/admin/user/delete", "POST", { anon: true, uids });
+    const gone = {};
+    uids.forEach(u => { gone["users/" + u] = null; });
+    await db.ref().update(gone);
+    toastList("Deleted", ["Empty sign-in accounts removed: " + (o.deleted || 0), "Rows removed from the list: " + uids.length]);
+  } catch (err) { toastTop("Error: " + err.message + " (worker ankushai v26 or newer must be deployed)", true); }
+}
+
 async function deleteAccount(email) {
-  if (!/^[^@\s]+@[^@\s]+$/.test(String(email || ""))) { toastTop("This row has no real email, so nothing was deleted", true); return; }
+  if (!/^[^@\s]+@[^@\s]+$/.test(String(email || ""))) { await deleteAnon(email); return; }
   if (!(await askBox({ title: "Delete account", text: email + "\n\nTheir sign-in account and all their data on the server are removed, and their phone logs out and clears its chats. This cannot be undone.", ok: "CONTINUE", danger: true, wait: 5 }))) return;
   const w = await askBox({ title: "Type DELETE to confirm", text: "This removes " + email + " for good.", input: true, placeholder: "DELETE", ok: "DELETE ACCOUNT", danger: true });
   if (w === null) return;
@@ -1076,8 +1092,8 @@ async function deleteAccount(email) {
 }
 
 async function deleteUserData(email) {
-  if (!/^[^@\s]+@[^@\s]+$/.test(String(email || ""))) { toastTop("This row has no real email, so nothing was deleted", true); return; }
-  if (!(await askBox({ title: "Delete data", text: email + "\n\nTheir chats are removed from the server and from their phone, and the phone is logged out. Their name and birth date stay, so they are not asked again.", ok: "DELETE DATA", danger: true, wait: 5 }))) return;
+  if (!/^[^@\s]+@[^@\s]+$/.test(String(email || ""))) { await deleteAnon(email); return; }
+  if (!(await askBox({ title: "Delete data", text: email + "\n\nTheir chats are removed from the server and from their phone, and the phone is logged out. Their name stays, so it is not asked again.", ok: "DELETE DATA", danger: true, wait: 5 }))) return;
   try {
     const upd = {}, a = agg.find(x => x.email === email), now = Date.now(), k = ek(email), uids = a ? a.uids : [];
     // the chats on the server are private: only the worker can remove them (without this they came back when the user signed in again)
@@ -1088,7 +1104,7 @@ async function deleteUserData(email) {
     upd["userCfg/" + k + "/deletedAt"] = now;      // the phone logs out and clears chats when it sees this
     upd["userCfg/" + k + "/wipeAt"] = now;
     await db.ref().update(upd);
-    toastList("Data deleted", ["User: " + email, chatsLine, "Name and birth date: kept", "Their phone: logs out and clears chats within about 10 seconds"]);
+    toastList("Data deleted", ["User: " + email, chatsLine, "Name: kept", "Their phone: logs out and clears chats within about 10 seconds"]);
   } catch (err) { toastTop("Error: " + err.message, true); }
 }
 
