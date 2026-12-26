@@ -304,7 +304,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
         </div>
         <div class="note" style="margin-top:8px">The limit is counted on the server, so uninstalling the app or clearing data does not reset it. To set a different limit, or "no limit", for one user, press <b>Control</b> next to them. The day changes at 12 midnight (India time).</div>
       </div>
-<div class="grid2"><div><label>Questions per user per day</label><input id="cfgLimit" type="number" min="0" placeholder="e.g. 20"></div><div><label class="switch" style="margin-top:34px"><input type="checkbox" id="cfgLimitOn"><span>Limit ON for everyone</span></label></div><div><label>Reopen after (hours; empty / 0 = daily at 12 am IST)</label><input id="cfgLimitHours" type="number" min="0" max="720" placeholder="e.g. 5"></div></div><label>Message when the limit is reached (empty = app default)</label><input id="cfgLimitMsg" type="text" placeholder="Today's limit is over. Come back tomorrow."></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>Timer and pause</b><small>Pause the app, daily minutes</small></span><span class="chev"></span></summary><div class="accb"><label>Pause the app for everyone</label><select id="cfgPauseSel"><option value="keep">Keep as is</option><option value="off">Remove pause</option><option value="15">Pause for 15 minutes</option><option value="30">Pause for 30 minutes</option><option value="60">Pause for 1 hour</option><option value="180">Pause for 3 hours</option><option value="720">Pause for 12 hours</option><option value="1440">Pause for 1 day</option><option value="10080">Pause for 7 days</option></select><div class="note" id="cfgPauseNow"></div><label>Minutes the app may run per day (empty = no limit)</label><input id="cfgDailyMin" type="number" min="1" max="1440" placeholder="e.g. 60"><label>Message shown during a pause (empty = default)</label><input id="cfgPauseMsg" type="text" maxlength="190"></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/></svg></span><span class="atx"><b>Owner identity</b><small>Which email is the owner</small></span><span class="chev"></span></summary><div class="accb">
+<div class="grid2"><div><label>Questions per user per day</label><input id="cfgLimit" type="number" min="0" placeholder="e.g. 20"></div><div><label class="switch" style="margin-top:34px"><input type="checkbox" id="cfgLimitOn"><span>Limit ON for everyone</span></label></div><div><label>Reopen after (hours; empty / 0 = daily at 12 am IST)</label><input id="cfgLimitHours" type="number" min="0" max="720" placeholder="e.g. 5"></div></div><label>Message when the limit is reached (empty = app default)</label><input id="cfgLimitMsg" type="text" placeholder="Today's limit is over. Come back tomorrow."><div class="card" style="margin-top:14px"><b>Daily photo limit (create or edit a picture)</b><div class="note" style="margin-top:4px">Counted on the server, so reinstalling the app does not reset it. The day changes at 12 midnight (India time). You (the owner) have no photo limit. To change it for one user, press <b>Control</b> next to them.</div><div class="grid2"><div><label>Photos per user per day (if you never set it, the server uses 10)</label><input id="cfgImgLimit" type="number" min="0" max="1000" placeholder="e.g. 5"></div><div><label class="switch" style="margin-top:34px"><input type="checkbox" id="cfgImgLimitOn"><span>Photo limit ON for everyone</span></label></div></div></div></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>Timer and pause</b><small>Pause the app, daily minutes</small></span><span class="chev"></span></summary><div class="accb"><label>Pause the app for everyone</label><select id="cfgPauseSel"><option value="keep">Keep as is</option><option value="off">Remove pause</option><option value="15">Pause for 15 minutes</option><option value="30">Pause for 30 minutes</option><option value="60">Pause for 1 hour</option><option value="180">Pause for 3 hours</option><option value="720">Pause for 12 hours</option><option value="1440">Pause for 1 day</option><option value="10080">Pause for 7 days</option></select><div class="note" id="cfgPauseNow"></div><label>Minutes the app may run per day (empty = no limit)</label><input id="cfgDailyMin" type="number" min="1" max="1440" placeholder="e.g. 60"><label>Message shown during a pause (empty = default)</label><input id="cfgPauseMsg" type="text" maxlength="190"></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/></svg></span><span class="atx"><b>Owner identity</b><small>Which email is the owner</small></span><span class="chev"></span></summary><div class="accb">
         <div class="note">The AI uses this to know who the owner is. The email is not stored directly in the app or database, only its SHA-256 hash is saved, so nobody can read it. The owner is whoever comes in with a verified Google login using this email.</div>
         <label>Owner email</label>
         <input id="cfgOwnerEmail" type="text" placeholder="email@gmail.com" autocomplete="off">
@@ -1121,13 +1121,15 @@ async function openUserCtl(email) {
   $("#mBody").innerHTML =
     '<label>Daily limit for this user</label><select id="uc_mode"><option value="same">Same as everyone</option><option value="none">No limit (this user only)</option><option value="custom">Custom limit (type a number below)</option></select>' +
     '<input id="uc_lim" type="number" min="1" placeholder="questions per day" value="' + esc(c.dailyLimit > 0 ? c.dailyLimit : "") + '" style="margin-top:8px">' +
+    '<label style="margin-top:8px">Photos per day for this user</label><select id="uc_imode"><option value="same">Same as everyone</option><option value="none">No photo limit (this user only)</option><option value="custom">Custom (type a number below)</option><option value="block">Block photos for this user (cannot create or edit any photo)</option></select>' +
+    '<input id="uc_ilim" type="number" min="1" max="1000" placeholder="photos per day" value="' + esc(c.imgLimit > 0 ? c.imgLimit : "") + '" style="margin-top:8px">' +
     '<div class="note" id="uc_time" style="margin-top:8px"></div>' +
     '<div class="row" style="margin-top:8px"><span class="note" id="uc_used"></span><button class="small bad" id="ucReset">RESET TODAY COUNT</button></div>' +
     '<label class="switch"><input type="checkbox" id="uc_att"' + (c.allowAttach === false ? "" : " checked") + '> Attachments on</label>' +
     '<label class="switch"><input type="checkbox" id="uc_voice"' + (c.allowVoice === false ? "" : " checked") + '> Voice on (speaking + listening)</label>' +
     '<label class="switch"><input type="checkbox" id="uc_live"' + (c.allowLive === false ? "" : " checked") + '> Live voice chat on</label>' +
     '<label class="switch"><input type="checkbox" id="uc_mic"' + (c.allowMic === false ? "" : " checked") + '> Mic (speech to text) on</label>' +
-    '<label class="switch"><input type="checkbox" id="uc_edit"' + (c.allowEdit === false ? "" : " checked") + '> Photo create / edit on</label>' +
+    '<label class="switch"><input type="checkbox" id="uc_edit"' + (c.allowEdit === false ? "" : " checked") + '> Photo create / edit allowed (turn OFF = this user cannot make or edit any photo)</label>' +
     '<label>TIMER: pause the app for this user only</label><select id="uc_pause"><option value="keep">Keep as is</option><option value="off">Remove pause</option><option value="15">Pause for 15 minutes</option><option value="30">Pause for 30 minutes</option><option value="60">Pause for 1 hour</option><option value="180">Pause for 3 hours</option><option value="720">Pause for 12 hours</option><option value="1440">Pause for 1 day</option><option value="10080">Pause for 7 days</option></select>' +
     '<div class="note" id="uc_pauseNow">' + (c.pauseUntil > Date.now() ? "Paused until: " + fmt(c.pauseUntil) + "" : "No pause right now.") + '</div>' +
     '<label>TIMER: minutes per day for this user (empty = same as everyone, 0 = no limit)</label><input id="uc_dmin" type="number" min="0" max="1440" value="' + esc(c.dailyMin != null ? c.dailyMin : "") + '">' +
@@ -1136,6 +1138,9 @@ async function openUserCtl(email) {
     '<div class="row" style="margin-top:12px"><button id="ucSave">SAVE</button><button id="ucOut" class="small bad">LOG THIS USER OUT</button><button id="ucWipe" class="small bad">CLEAR CHATS ON THEIR PHONE</button></div><div class="note" id="ucMsg"></div>';
   $("#modal").classList.remove("hidden");
   $("#uc_mode").value = c.dailyLimit == null ? "same" : (c.dailyLimit === 0 ? "none" : "custom");
+  $("#uc_imode").value = c.allowEdit === false ? "block" : (c.imgLimit == null ? "same" : (c.imgLimit === 0 ? "none" : "custom"));
+  $("#uc_imode").onchange = () => { $("#uc_edit").checked = $("#uc_imode").value !== "block"; };
+  $("#uc_edit").onchange = () => { if (!$("#uc_edit").checked) $("#uc_imode").value = "block"; else if ($("#uc_imode").value === "block") $("#uc_imode").value = "same"; };
   const ag = agg.find(x => x.email === email);
   $("#uc_used").textContent = "Questions today: " + (ag ? usedFor(ag) : 0);
   $("#uc_time").textContent = ag ? ("First seen: " + fmt(ag.first) + " | Last seen: " + fmt(ag.last) + " | Time in app: " + fmtDur(ag.secs || 0) + " | Total questions: " + ag.count) : "";
@@ -1152,13 +1157,16 @@ async function openUserCtl(email) {
     try {
       const md = $("#uc_mode").value, lv = parseInt($("#uc_lim").value, 10);
       if (md === "custom" && !(lv > 0)) { $("#ucMsg").textContent = "For a custom limit type a number of 1 or more."; return; }
+      const im = $("#uc_imode").value, iv = parseInt($("#uc_ilim").value, 10);
+      if (im === "custom" && !(iv > 0)) { $("#ucMsg").textContent = "For a custom photo limit type a number of 1 or more."; return; }
       await db.ref("userCfg/" + k).update({
+        imgLimit: (im === "same" || im === "block") ? null : (im === "none" ? 0 : Math.min(1000, iv)),
         dailyLimit: md === "same" ? null : (md === "none" ? 0 : lv),
         allowAttach: $("#uc_att").checked ? null : false,
         allowVoice: $("#uc_voice").checked ? null : false,
         allowLive: $("#uc_live").checked ? null : false,
         allowMic: $("#uc_mic").checked ? null : false,
-        allowEdit: $("#uc_edit").checked ? null : false,
+        allowEdit: (im === "block" || !$("#uc_edit").checked) ? false : null,
         pauseUntil: pauseVal($("#uc_pause").value, c.pauseUntil),
         dailyMin: ($("#uc_dmin").value.trim() === "" ? null : Math.max(0, Math.min(1440, parseInt($("#uc_dmin").value, 10) || 0))),
         pauseMsg: nz($("#uc_pmsg").value),
@@ -1206,6 +1214,8 @@ async function loadControls() {
   $("#cfgLimitOn").checked = c.limitOn === true || (c.limitOn == null && c.dailyLimit > 0);
   $("#cfgLimitMsg").value = c.limitMsg || "";
   $("#cfgLimitHours").value = c.limitHours > 0 ? c.limitHours : "";
+  $("#cfgImgLimit").value = c.imgLimit > 0 ? c.imgLimit : (c.imgLimitOn == null ? 10 : "");
+  $("#cfgImgLimitOn").checked = c.imgLimitOn !== false;
   $("#cfgMinV").value = c.minVersion || "";
   $("#cfgLatestV").value = c.latestVersion || "";
   $("#cfgUpd").value = c.updateUrl || "";
@@ -1310,6 +1320,8 @@ $("#btnSaveCfg").onclick = async () => {
     let lhMsg = "";
     try { await db.ref("config/limitHours").set(num($("#cfgLimitHours").value)); }
     catch (e) { lhMsg = "  (Limit hours were not saved: first Publish the new firebase_rules.json)"; }
+    try { await db.ref("config").update({ imgLimit: num($("#cfgImgLimit").value), imgLimitOn: $("#cfgImgLimitOn").checked }); }
+    catch (e) { lhMsg += "  (Photo limit was not saved: first Publish the new firebase_rules.json)"; }
     $("#saveMsg").textContent = lhMsg ? lhMsg : "";
     cfgDirty = false; syncSaveBar();
     toastTop("Settings saved successfully");
