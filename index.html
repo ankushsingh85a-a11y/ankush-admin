@@ -260,16 +260,20 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
         <div class="stat"><b id="sLike">-</b><span>Like</span></div>
         <div class="stat"><b id="sDislike" style="color:var(--bad)">-</b><span>Dislike</span></div>
       </div>
-<details class="acc" open><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h6"/></svg></span><span class="atx"><b>Server health</b><small>Check the worker, speed test, latest logins</small></span><span class="chev"></span></summary><div class="accb">
+<details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h6"/></svg></span><span class="atx"><b>Server health</b><small>Check the worker, speed test, latest logins</small></span><span class="chev"></span></summary><div class="accb">
         <div class="note">Is the Worker alive? Press CHECK. Whenever someone asks a question, the Worker writes a "still alive" mark here every 20 seconds.</div>
         <div class="note" id="wkState">Not checked yet.</div>
         <button class="small" id="btnWk" type="button" style="margin-top:6px">CHECK</button> <button class="small" id="btnSpeed" type="button" style="margin-top:6px">SPEED TEST</button>
         <div class="note" id="spState"></div>
+        <div class="ksec"><div class="khead"><b>Clean useless old data</b></div>
+        <div class="note">Removes only things nobody needs: leftover deleted-chat copies (this feature is switched off), error lines older than 3 days and speed records older than 2 days. Users, chats, keys, settings, bans and notices are NOT touched.</div>
+        <button class="small" id="btnClean" type="button">CLEAN OLD DATA</button>
+        <div class="note" id="cleanState"></div></div>
         <div class="ksec"><div class="khead"><b>Recent logins</b></div>
         <div class="note">Every new login or app open appears here at the top. With this page open you also get a yellow banner and a vibration.</div>
         <div id="loginList"></div></div></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/></svg></span><span class="atx"><b>Privacy note</b><small>What the admin can and cannot see</small></span><span class="chev"></span></summary><div class="accb"><div class="note" style="margin-top:6px">Users' chat backups (used to restore history on a new phone) are kept locked: you cannot see them here, and in Firebase they look like random characters. Only when someone abuses the owner, the abusive message and the 2 messages before it show up in the "Abuse" tab as proof. For each user, only the last time they came and how long the app stayed open is shown.</div></div></details></section>
     <section id="t-users" class="hidden"><div class="card"><div class="row" style="justify-content:space-between"><div class="grow"><b>Message to everyone</b><div class="note">Write the heading, message and buttons. To message one user, use Message next to that user.</div></div><button id="btnMsgAll">SEND MESSAGE</button></div></div>
-<details class="acc" open><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/></svg></span><span class="atx"><b>All users</b><small>Search, message, block, control one by one</small></span><span class="chev"></span></summary><div class="accb"><div>
+<details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M18.5 14.8c1.7.7 2.7 2.4 3 5.2"/></svg></span><span class="atx"><b>All users</b><small>Search, message, block, control one by one</small></span><span class="chev"></span></summary><div class="accb"><div>
         <input id="uSearch" type="search" placeholder="Search email...">
         <div class="tablewrap" style="margin-top:10px">
           <table>
@@ -297,7 +301,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
       <label>Time note (optional, e.g. "Back today at 8:00 PM")</label><input id="soonE" type="text" maxlength="100" placeholder="Back today at 8:00 PM">
       <label>Picture (optional)</label><input id="soonF" type="file" accept="image/*"><img id="soonPrev" alt="">
       <div class="row" style="margin-top:12px"><button id="soonSave" class="primary">SAVE NOTICE</button><button id="soonClr" class="small bad">REMOVE PICTURE</button></div>
-    </div><details class="acc" open><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>App status and texts</b><small>On / off, name, maintenance, announcement</small></span><span class="chev"></span></summary><div class="accb"><label class="switch"><input type="checkbox" id="cfgEnabled"><span>App is ON (turn off = every user sees the maintenance screen)</span></label><label>AI name shown in the app</label><input id="cfgAiName" type="text" placeholder="Ankush AI"><label>Maintenance message</label><input id="cfgMaint" type="text" placeholder="App is down for a while. Please come back soon."><label>Announcement bar (empty = none)</label><textarea id="cfgAnn" placeholder="A new update is out..."></textarea><label>Contact link for banned users (empty = no button)</label><input id="cfgContact" type="text" placeholder="https://t.me/..."></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>Feature switches</b><small>Attachments, voice, live, mic, photo, login</small></span><span class="chev"></span></summary><div class="accb"><label class="switch"><input type="checkbox" id="cfgAttach"><span>Attachments (+ button)</span></label><label class="switch"><input type="checkbox" id="cfgVoice"><span>Voice: speaker and mic</span></label><label class="switch"><input type="checkbox" id="cfgLiveA"><span>Live voice chat</span></label><label class="switch"><input type="checkbox" id="cfgMicA"><span>Mic typing (speech to text)</span></label><label class="switch"><input type="checkbox" id="cfgEditA"><span>Photo create / edit</span></label><label class="switch"><input type="checkbox" id="cfgReqVer"><span>Only verified Google login (blocks fake emails)</span></label><div class="row" style="margin-top:14px"><button id="btnForce" class="small bad">LOG EVERYONE OUT</button></div></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>Limits</b><small>Daily question limit for users</small></span><span class="chev"></span></summary><div class="accb"><div class="card" id="limitBar">
+    </div><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>App status and texts</b><small>On / off, name, maintenance, announcement</small></span><span class="chev"></span></summary><div class="accb"><label class="switch"><input type="checkbox" id="cfgEnabled"><span>App is ON (turn off = every user sees the maintenance screen)</span></label><label>AI name shown in the app</label><input id="cfgAiName" type="text" placeholder="Ankush AI"><label>Maintenance message</label><input id="cfgMaint" type="text" placeholder="App is down for a while. Please come back soon."><label>Announcement bar (empty = none)</label><textarea id="cfgAnn" placeholder="A new update is out..."></textarea><label>Contact link for banned users (empty = no button)</label><input id="cfgContact" type="text" placeholder="https://t.me/..."></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>Feature switches</b><small>Attachments, voice, live, mic, photo, login</small></span><span class="chev"></span></summary><div class="accb"><label class="switch"><input type="checkbox" id="cfgAttach"><span>Attachments (+ button)</span></label><label class="switch"><input type="checkbox" id="cfgVoice"><span>Voice: speaker and mic</span></label><label class="switch"><input type="checkbox" id="cfgLiveA"><span>Live voice chat</span></label><label class="switch"><input type="checkbox" id="cfgMicA"><span>Mic typing (speech to text)</span></label><label class="switch"><input type="checkbox" id="cfgEditA"><span>Photo create / edit</span></label><label class="switch"><input type="checkbox" id="cfgReqVer"><span>Only verified Google login (blocks fake emails)</span></label><div class="row" style="margin-top:14px"><button id="btnForce" class="small bad">LOG EVERYONE OUT</button></div></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span><span class="atx"><b>Limits</b><small>Daily question limit for users</small></span><span class="chev"></span></summary><div class="accb"><div class="card" id="limitBar">
         <div class="row" style="justify-content:space-between">
           <div class="grow"><b>Daily question limit (for everyone)</b><div class="note" id="limitState">-</div></div>
           <div class="row"><button id="btnLimitToggle">-</button><button class="small" id="btnLimitSet">CHANGE LIMIT</button></div>
@@ -330,7 +334,7 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
         <textarea id="brainNew" placeholder="Example: My YouTube series is called Hack Lab."></textarea>
         <div class="row" style="margin-top:8px"><button id="btnBrainAdd" class="small">TEACH</button></div>
         <div id="brainList" style="margin-top:10px"></div></div></details><details class="acc"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9.5 12h5M12 9.5v5"/></svg></span><span class="atx"><b>Private AI rules</b><small>Hidden instructions for the AI</small></span><span class="chev"></span></summary><div class="accb"><label>Private extra rules for the AI (only you can read them)</label><textarea id="cfgExtra" placeholder="e.g. Always keep answers short."></textarea></div></details><div hidden aria-hidden="true"><input id="cfgMinV" type="number"><input id="cfgLatestV" type="number"><input id="cfgUpd" type="text"></div></section>
-    <section id="t-ai" class="hidden"><details class="acc" open id="kcard"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9.5 12h5M12 9.5v5"/></svg></span><span class="atx"><b>API keys</b><small>Main, backup, speaker, mic, task keys</small></span><span class="chev"></span></summary><div class="accb">
+    <section id="t-ai" class="hidden"><details class="acc" id="kcard"><summary><span class="aic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9.5 12h5M12 9.5v5"/></svg></span><span class="atx"><b>API keys</b><small>Main, backup, speaker, mic, task keys</small></span><span class="chev"></span></summary><div class="accb">
         <div class="note">Only you can see and change these. After one SAVE the keys are filled in here every time. The provider is detected automatically from the key (AQ. = Gemini, sk-or- = OpenRouter, gsk_ = Groq, csk- = Cerebras, sk- = DeepSeek/OpenAI).</div>
 
         <div class="ksec">
@@ -389,6 +393,8 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
         <div class="note">Voice order: the Fish Audio keys below (top to bottom) &rarr; Gemini voice &rarr; the phone's own Android voice. Only FREE models are ever used (Fish: s3-pro-free); there is no option to pick a paid model. If a key runs out or is rejected, the next one is used by itself, and the reason is written in the Errors tab.</div>
         <label class="switch" style="margin-top:10px"><input type="checkbox" id="ttsOn" checked><span>Voice API ON for everyone (turn OFF: every phone uses its own Android voice, nothing is spent)</span></label>
         <label class="switch"><input type="checkbox" id="fishTtsOn" checked><span>FISH voice (speaker) ON: tried first. OFF: Fish voice is not used.</span></label>
+        <div class="note" style="margin-top:8px"><b>Fish voice model (FREE models only)</b><br>Paid models are not in this list and the Worker and the database rules also refuse them. If the chosen model stops answering, the next free model is used automatically.</div>
+        <select id="fishModel" style="width:100%;margin-top:6px"><option value="s2.1-pro-free">s2.1-pro-free: fast, about 1-2 seconds (recommended)</option><option value="s3-pro-free">s3-pro-free: newer, often crowded and slow (about 45 seconds)</option></select>
         <label class="switch"><input type="checkbox" id="gemTtsOn" checked><span>GEMINI voice (speaker) ON. OFF: Gemini voice is not used (Fish, then the phone's own voice).</span></label>
         <div class="ksec">
           <div class="khead"><b>FISH AUDIO KEYS (free voice model)</b></div>
@@ -661,6 +667,7 @@ function askBox(o) {
     $("#askNo").onclick = () => done(o.input ? null : false);
   });
 }
+const cfk = (text, ok, title) => askBox({ title: title || "Please confirm", text: "WARNING: removing a key by mistake can stop the AI, the voice or the search.\nRead this first. The red button unlocks after 8 seconds. Press CANCEL if you are not sure.\n\n" + text, ok: ok || "YES, REMOVE", danger: true, wait: 8 });
 function toastList(title, lines, isErr) {
   const t = $("#toastTop"); t.innerHTML = ""; t.append(document.createTextNode(title));
   const s = document.createElement("span"); s.className = "sub"; s.textContent = lines.join("\n"); t.append(s);
@@ -1267,7 +1274,7 @@ function sha256hex(str) {
   return H.map(x => (x >>> 0).toString(16).padStart(8, "0")).join("");
 }
 $("#btnOwnerClear").onclick = async () => {
-  if (!(await cf("The AI will no longer recognise anybody as the owner.", "REMOVE", "Remove the owner email?"))) return;
+  if (!(await cfk("The AI will no longer recognise anybody as the owner.", "REMOVE", "Remove the owner email?"))) return;
   try { await db.ref("config/ownerEmailHash").remove(); ownerHashLive = ""; $("#ownerHashState").textContent = "Removed."; } catch (e) { $("#ownerHashState").textContent = "Error: " + e.message; }
 };
 const num = (v) => { v = parseInt(v, 10); return isFinite(v) && v > 0 ? v : null; };
@@ -1381,7 +1388,7 @@ function addBkRow(v) {
   const r1 = document.createElement("div"); r1.className = "krow2"; r1.style.marginTop = "0";
   const i = document.createElement("input"); i.className = "bkin"; i.type = $("#showKeys").checked ? "text" : "password"; i.autocomplete = "off"; i.placeholder = "API key (Gemini / OpenRouter / Groq ...)"; i.value = ent.k || "";
   const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.innerHTML = "&#10005;"; x.title = "remove";
-  x.onclick = async () => { if (!i.value || await cf("Removed for good only after you press SAVE KEYS.", "REMOVE", "Remove this backup key?")) d.remove(); };
+  x.onclick = async () => { if (!i.value || await cfk("Removed for good only after you press SAVE KEYS.", "REMOVE", "Remove this backup key?")) d.remove(); };
   r1.appendChild(i); r1.appendChild(x);
   const r2 = document.createElement("div"); r2.className = "krow2";
   const sel = document.createElement("select"); sel.className = "bkprov"; sel.style.maxWidth = "46%";
@@ -1402,7 +1409,7 @@ function addVkRow(v) {
   const d = document.createElement("div"); d.className = "krow2 bkrow";
   const i = document.createElement("input"); i.className = "vkin"; i.type = $("#showKeys").checked ? "text" : "password"; i.autocomplete = "off"; i.placeholder = "Gemini key (AQ.Ab8... / AIza...)"; i.value = v || "";
   const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.innerHTML = "&#10005;"; x.title = "remove";
-  x.onclick = async () => { if (!i.value || await cf("Removed for good only after you press SAVE KEYS.", "REMOVE", "Remove this voice key?")) d.remove(); };
+  x.onclick = async () => { if (!i.value || await cfk("Removed for good only after you press SAVE KEYS.", "REMOVE", "Remove this voice key?")) d.remove(); };
   d.appendChild(i); d.appendChild(x); $("#vkList").appendChild(d);
 }
 $("#btnVkAdd").onclick = () => addVkRow("");
@@ -1410,7 +1417,7 @@ function addSkRow(v) {
   const d = document.createElement("div"); d.className = "krow2 bkrow";
   const i = document.createElement("input"); i.className = "skin"; i.type = $("#showKeys").checked ? "text" : "password"; i.autocomplete = "off"; i.placeholder = "Gemini key (AQ.Ab8... / AIza...)"; i.value = v || "";
   const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.innerHTML = "&#10005;"; x.title = "remove";
-  x.onclick = async () => { if (!i.value || await cf("Removed for good only after you press SAVE KEYS.", "REMOVE", "Remove this mic key?")) d.remove(); };
+  x.onclick = async () => { if (!i.value || await cfk("Removed for good only after you press SAVE KEYS.", "REMOVE", "Remove this mic key?")) d.remove(); };
   d.appendChild(i); d.appendChild(x); $("#skList").appendChild(d);
 }
 $("#btnSkAdd").onclick = () => addSkRow("");
@@ -1469,9 +1476,9 @@ async function delKeys(list) {
     $("#keyState").textContent = list.length + " keys removed.";
   } catch (e) { $("#keyState").textContent = "Error: " + e.message; }
 }
-document.querySelectorAll("[data-delkey]").forEach(b => b.onclick = async () => { if (await cf("This key is deleted.", "DELETE KEY", "Delete this key?")) delKeys([b.dataset.delkey]); });
+document.querySelectorAll("[data-delkey]").forEach(b => b.onclick = async () => { if (await cfk("This key is deleted.", "DELETE KEY", "Delete this key?")) delKeys([b.dataset.delkey]); });
 $("#btnDelAll").onclick = async () => {
-  if ((await cf("The AI stops working until you add new keys.", "CONTINUE", "Delete ALL keys?")) && (await cf("They cannot be brought back.", "DELETE ALL KEYS", "Are you sure?"))) delKeys(["apiKey", "apiKey2", "altKey", "altKey2", "backups", "voiceKeys", "sttKeys", "codeKey", "imageKey", "liveKey", "ttsList", "searchKeys"]);
+  if ((await cfk("The AI stops working until you add new keys.", "CONTINUE", "Delete ALL keys?")) && (await cfk("They cannot be brought back.", "DELETE ALL KEYS", "Are you sure?"))) delKeys(["apiKey", "apiKey2", "altKey", "altKey2", "backups", "voiceKeys", "sttKeys", "codeKey", "imageKey", "liveKey", "ttsList", "searchKeys"]);
 };
 
 
@@ -1583,7 +1590,7 @@ function addTtRow(e) {
   const r1 = document.createElement("div"); r1.className = "krow2"; r1.style.marginTop = "0";
   const k = document.createElement("input"); k.className = "tkin"; k.type = $("#showKeys").checked ? "text" : "password"; k.autocomplete = "off"; k.placeholder = "Fish Audio API key (sk-fish-...)"; k.value = e.k || "";
   const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.innerHTML = "&#10005;"; x.title = "remove";
-  x.onclick = async () => { if (!k.value || await cf("Removed for good only after you press SAVE VOICE.", "REMOVE", "Remove this key?")) d.remove(); };
+  x.onclick = async () => { if (!k.value || await cfk("Removed for good only after you press SAVE VOICE.", "REMOVE", "Remove this voice key?")) d.remove(); };
   r1.appendChild(k); r1.appendChild(x);
   const r2 = document.createElement("div"); r2.className = "krow2";
   const v = document.createElement("input"); v.className = "ttvoice"; v.type = "text"; v.autocomplete = "off"; v.placeholder = "voice model ID (empty = default voice)"; v.value = e.v || "";
@@ -1601,7 +1608,7 @@ function addWkRow(v) {
   const d = document.createElement("div"); d.className = "krow2 wkrow";
   const i = document.createElement("input"); i.className = "wkin"; i.type = $("#showKeys").checked ? "text" : "password"; i.autocomplete = "off"; i.placeholder = "keen_..."; i.value = v || "";
   const x = document.createElement("button"); x.type = "button"; x.className = "x"; x.innerHTML = "&#10005;"; x.title = "remove";
-  x.onclick = async () => { if (!i.value || await cf("Removed for good only after you press SAVE SEARCH KEYS.", "REMOVE", "Remove this search key?")) d.remove(); };
+  x.onclick = async () => { if (!i.value || await cfk("Removed for good only after you press SAVE SEARCH KEYS.", "REMOVE", "Remove this search key?")) d.remove(); };
   d.appendChild(i); d.appendChild(x); $("#wkList").appendChild(d);
 }
 $("#btnWkAdd").onclick = () => addWkRow("");
@@ -1613,12 +1620,12 @@ function fillVoiceSecrets(s) {
   const wl = lst(s.searchKeys).filter(Boolean);
   wl.forEach(addWkRow); if (!wl.length) addWkRow("");
 }
-function fillVoiceCfg(c) { $("#ttsOn").checked = c.ttsOn !== false; $("#gemTtsOn").checked = c.gemTtsOn !== false; $("#fishTtsOn").checked = c.fishTtsOn !== false; }
+function fillVoiceCfg(c) { $("#fishModel").value = (c.fishModel === "s3-pro-free") ? "s3-pro-free" : "s2.1-pro-free"; $("#ttsOn").checked = c.ttsOn !== false; $("#gemTtsOn").checked = c.gemTtsOn !== false; $("#fishTtsOn").checked = c.fishTtsOn !== false; }
 $("#btnTtsSave").onclick = async () => {
   try {
     const rows = ttValues();
     await db.ref("secrets").update({ ttsList: rows.length ? rows : null });
-    await db.ref("config").update({ ttsOn: $("#ttsOn").checked, gemTtsOn: $("#gemTtsOn").checked, fishTtsOn: $("#fishTtsOn").checked, ttsExt: rows.length > 0 && $("#fishTtsOn").checked, sttExt: null, ttsModel: null });
+    await db.ref("config").update({ ttsOn: $("#ttsOn").checked, gemTtsOn: $("#gemTtsOn").checked, fishTtsOn: $("#fishTtsOn").checked, fishModel: ($("#fishModel").value === "s3-pro-free" ? "s3-pro-free" : "s2.1-pro-free"), ttsExt: rows.length > 0 && $("#fishTtsOn").checked, sttExt: null, ttsModel: null });
     $("#ttsMsg").textContent = "Saved: " + new Date().toLocaleTimeString("hi-IN") + " (" + rows.length + " Fish key" + (rows.length === 1 ? "" : "s") + "; works within ~30 seconds)";
   } catch (e) { $("#ttsMsg").textContent = "Error: " + e.message + " (publish the new firebase_rules.json first)"; }
 };
@@ -1896,6 +1903,30 @@ $("#relGo").onclick = async () => {
     loadRelease();
   } catch (e) { pr.textContent = "Fail: " + e.message; }
   btn.disabled = false;
+};
+
+$("#btnClean").onclick = async () => {
+  const st = $("#cleanState"), btn = $("#btnClean");
+  btn.disabled = true;
+  try {
+    st.textContent = "Counting...";
+    const now = Date.now();
+    const dc = await db.ref("deletedChats").once("value");
+    const el = await db.ref("errlog").orderByChild("t").endAt(now - 3 * 86400000).once("value");
+    const pf = await db.ref("perf").orderByChild("t").endAt(now - 2 * 86400000).once("value");
+    const nD = dc.numChildren(), nE = el.numChildren(), nP = pf.numChildren();
+    if (nD + nE + nP === 0) { st.textContent = "Nothing to clean. All tidy."; return; }
+    const ok = await askBox({ title: "Clean old data?", ok: "YES, CLEAN", danger: true, wait: 8, text: "WARNING: deleted data cannot be brought back. Read the list first. The red button unlocks after 8 seconds.\n\n" + "These will be deleted for good:\n- " + nD + " leftover deleted-chat copies\n- " + nE + " old error lines\n- " + nP + " old speed records\n\nUsers, chats, keys, settings, bans and notices stay as they are." });
+    if (!ok) { st.textContent = "Cancelled. Nothing was deleted."; return; }
+    st.textContent = "Cleaning...";
+    const upd = {};
+    dc.forEach(c => { upd["deletedChats/" + c.key] = null; });
+    el.forEach(c => { upd["errlog/" + c.key] = null; });
+    pf.forEach(c => { upd["perf/" + c.key] = null; });
+    await db.ref().update(upd);
+    st.textContent = "Done. Removed " + (nD + nE + nP) + " old items.";
+  } catch (e) { st.textContent = "Error: " + e.message; }
+  finally { btn.disabled = false; }
 };
 </script>
 </body>
